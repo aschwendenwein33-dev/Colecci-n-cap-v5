@@ -397,11 +397,11 @@ input.invalid,select.invalid{border-color:var(--danger-dim)}
   <div class="panel active" id="tab-coleccion">
     <div class="coleccion-hero" id="coleccionHero"></div>
     <div class="filter-panel" id="filterPanel">
-      <select id="filterEstado" onchange="renderColeccion()">
+      <select id="filterEstado" onchange="renderColeccionList()">
         <option value="">Todos los estados</option>
         <option>Excelente</option><option>Muy bueno</option><option>Bueno</option><option>Regular</option>
       </select>
-      <select id="sortBy" onchange="renderColeccion()">
+      <select id="sortBy" onchange="renderColeccionList()">
         <option value="anio_asc">Ordenar: año (antiguo primero)</option>
         <option value="anio_desc">Ordenar: año (nuevo primero)</option>
         <option value="valor_desc">Ordenar: valor (mayor primero)</option>
@@ -547,7 +547,7 @@ input.invalid,select.invalid{border-color:var(--danger-dim)}
       </div>
 
       <div class="form-2col">
-        <div class="f-group"><label class="f-label">Modelo</label><input type="text" id="fModelo" placeholder="Ej. Topper · Auténtica"></div>
+        <div class="f-group"><label class="f-label">Marca</label><input type="text" id="fModelo" placeholder="Ej. Adidas, Puma, Topper…"></div>
         <div class="f-group"><label class="f-label">Torneo</label><input type="text" id="fTorneo" placeholder="Ej. Apertura · Libertadores"></div>
       </div>
 
@@ -926,7 +926,7 @@ function setVista(v){
   var bg=document.getElementById('btnGrid');
   if(bt) bt.className = v==='timeline' ? 'btn btn-gold btn-sm' : 'btn btn-ghost btn-sm';
   if(bg) bg.className = v==='grid' ? 'btn btn-gold btn-sm' : 'btn btn-ghost btn-sm';
-  renderColeccion();
+  renderColeccionList();
 }
 
 function setFilterVersion(v){
@@ -960,6 +960,7 @@ function filteredDB(){
 
 // ── COLECCIÓN HERO ──
 function renderColeccionHero(){
+  var prevSearchQ = document.getElementById('searchQ') ? document.getElementById('searchQ').value : '';
   var total = db.length;
   var valorTotal = db.reduce(function(s,j){ return s+(j.valor||0); }, 0);
   var years = db.map(function(j){ return parseInt(j.anio); }).filter(function(y){ return !isNaN(y); });
@@ -981,7 +982,7 @@ function renderColeccionHero(){
     + '<div class="stat-cell"><div class="v">'+(span||'—')+'</div><div class="l">Años</div></div>'
     + '</div>'
     + '<div class="search-row">'
-    + '<div class="search-pill">'+ICONS.search+'<input type="text" id="searchQ" placeholder="Buscar jugador, año, torneo…" oninput="renderColeccion()"></div>'
+    + '<div class="search-pill">'+ICONS.search+'<input type="text" id="searchQ" placeholder="Buscar jugador, año, torneo…" value="'+escHtml(prevSearchQ)+'" oninput="renderColeccionList()"></div>'
     + '<button class="icon-btn" onclick="toggleFilterPanel()">'+ICONS.filter+'</button>'
     + '</div>'
     + '<div class="chip-row">'+chips+'</div>';
@@ -990,6 +991,10 @@ function renderColeccionHero(){
 // ── COLECCIÓN VIEW ──
 function renderColeccion(){
   renderColeccionHero();
+  renderColeccionList();
+}
+
+function renderColeccionList(){
   var filtered = filteredDB();
   var con = document.getElementById('coleccionView');
   if(!con) return;
@@ -1186,13 +1191,13 @@ function renderStatsDetail() {
     }
   }
 
-  // Por torneo (adaptado — el modelo de datos no tiene "marca" separada; se usa torneo, que sí existe en el esquema)
-  var torneoMap = {};
-  db.forEach(function(j){ if (j.torneo) torneoMap[j.torneo]=(torneoMap[j.torneo]||0)+1; });
-  var torneosSorted = Object.entries(torneoMap).sort(function(a,b){ return b[1]-a[1]; }).slice(0,4);
-  var torneoMax = torneosSorted.length ? torneosSorted[0][1] : 1;
-  var brandHtml = torneosSorted.map(function(e){
-    return '<div class="'+(e[1]===torneoMax?'top':'')+'" style="flex:'+e[1]+'">'+escHtml(e[0].toUpperCase())+' '+e[1]+'</div>';
+  // Por marca
+  var marcaMap = {};
+  db.forEach(function(j){ if (j.modelo) marcaMap[j.modelo]=(marcaMap[j.modelo]||0)+1; });
+  var marcasSorted = Object.entries(marcaMap).sort(function(a,b){ return b[1]-a[1]; }).slice(0,4);
+  var marcaMax = marcasSorted.length ? marcasSorted[0][1] : 1;
+  var brandHtml = marcasSorted.map(function(e){
+    return '<div class="'+(e[1]===marcaMax?'top':'')+'" style="flex:'+e[1]+'">'+escHtml(e[0].toUpperCase())+' '+e[1]+'</div>';
   }).join('');
 
   // Top valiosas
@@ -1216,7 +1221,7 @@ function renderStatsDetail() {
     +   '<div><div class="dblock-title">Talle</div><div class="mini-list">'+(rowsFor(['XS','S','M','L','XL','XXL','Infantil'],'talle')||'<div class="row"><span>—</span></div>')+'</div></div>'
     + '</div></div>'
     + (gapsHtml ? '<div class="dblock full">'+gapsHtml+'</div>' : '')
-    + (brandHtml ? '<div class="dblock full"><div class="dblock-title">Por torneo</div><div class="brand-strip">'+brandHtml+'</div></div>' : '')
+    + (brandHtml ? '<div class="dblock full"><div class="dblock-title">Por marca</div><div class="brand-strip">'+brandHtml+'</div></div>' : '')
     + (topHtml ? '<div class="dblock full"><div class="dblock-title">Piezas más valiosas</div><div class="top-list">'+topHtml+'</div></div>' : '')
     + '<div class="dblock full" style="background:none;border:none;padding:4px 0;display:flex;justify-content:flex-end">'
     +   '<button class="btn btn-gold" onclick="exportarPDF()">Exportar inventario PDF</button>'
@@ -1274,7 +1279,7 @@ function exportarPDF() {
     +'</div></div>'
     +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:28px">'+vSummary+'</div>'
     +'<table><thead><tr>'
-    +'<th>ID</th><th>Año</th><th>Modelo</th><th>Versión</th><th>Talle</th><th>Torneo</th><th>Jugador</th><th>Estado</th><th style="text-align:right">Valor</th>'
+    +'<th>ID</th><th>Año</th><th>Marca</th><th>Versión</th><th>Talle</th><th>Torneo</th><th>Jugador</th><th>Estado</th><th style="text-align:right">Valor</th>'
     +'</tr></thead><tbody>'+rows+'</tbody>'
     +'<tfoot><tr><td colspan="8" style="padding:10px;color:#6e6a61;font-size:12px;border-top:1px solid #24221d">Total: <strong style="color:#EDE8DF">'+db.length+'</strong> camisetas</td>'
     +'<td style="padding:10px;color:#FFCB05;font-size:13px;font-weight:700;text-align:right;border-top:1px solid #24221d">USD '+valorTotal.toLocaleString()+'</td></tr></tfoot>'
@@ -1494,7 +1499,7 @@ function shareWhatsApp(id) {
   lines.push('');
   lines.push(j.id);
   if (j.anio) lines.push('Año: ' + j.anio);
-  if (j.modelo) lines.push('Modelo: ' + j.modelo);
+  if (j.modelo) lines.push('Marca: ' + j.modelo);
   if (j.version) lines.push('Versión: ' + j.version);
   if (j.torneo) lines.push('Torneo: ' + j.torneo);
   if (j.jugador) lines.push('Jugador: ' + (j.numero ? '#' + j.numero + ' ' : '') + j.jugador);
