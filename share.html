@@ -3,155 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>ColecciónCAP</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FFCB05">
+<title>Certificado · ColecciónCAP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Poppins:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <style>
-:root{--gold:#F5C400;--black:#0e0e0e;--surface:#161616;--card:#1e1e1e;--border:#2e2e2e;--text:#f0f0f0;--muted:#777;--success:#4ec994;--danger:#e05252;--radius:14px}
+:root{
+  --bg:#0C0B0A;--bg-bar:#0F0E0C;--surface:#141311;--cell:#121110;
+  --border-strong:#24221d;--border:#2b2924;--divider:#201f1b;
+  --gold:#FFCB05;--text:#EDE8DF;--text-2:#cfcabf;--text-3:#9b978d;
+  --label:#7d786d;--muted:#6e6a61;
+  --font-head:'Poppins',sans-serif;--font-mono:'IBM Plex Mono',monospace;--font-body:'Archivo',sans-serif;
+}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px}
-body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(-55deg,transparent,transparent 38px,rgba(245,196,0,0.022) 38px,rgba(245,196,0,0.022) 40px);pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;width:100%;max-width:520px;display:flex;flex-direction:column;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;padding-bottom:20px;border-bottom:1px solid var(--border)}
-.brand-dot{width:36px;height:36px;background:var(--gold);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 16px rgba(245,196,0,0.35);flex-shrink:0}
-.brand-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--gold)}
-.brand-sub{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.photo-box{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;transition:transform 0.2s}
-.photo-box:hover{transform:scale(1.03)}
-.photo-box.main{grid-column:1/-1;aspect-ratio:16/9}
-.photo-box img{width:100%;height:100%;object-fit:cover}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-.jersey-id{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
-.jersey-name{font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1.1;color:var(--text);margin-bottom:14px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:11px 13px}
-.field .lbl{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
-.field .val{font-size:14px;font-weight:700;color:var(--text)}
-.field.gold .val{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:20px}
-.field.full{grid-column:1/-1}
-.comment{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px;font-size:13px;line-height:1.6;color:var(--muted)}
-.footer{text-align:center;font-size:11px;font-family:'DM Mono',monospace;color:var(--muted);letter-spacing:1px;padding-top:8px}
-.tag{padding:3px 9px;border-radius:5px;font-size:11px;font-family:'DM Mono',monospace;font-weight:500;display:inline-block}
-.tag-gold{background:rgba(245,196,0,0.12);color:var(--gold);border:1px solid rgba(245,196,0,0.2)}
-.tag-green{background:rgba(78,201,148,0.12);color:var(--success);border:1px solid rgba(78,201,148,0.2)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.state{text-align:center;padding:60px 20px;font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);line-height:1.7}
-.state-icon{font-size:52px;display:block;margin-bottom:12px;opacity:0.5}
-.expired-title{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--danger);letter-spacing:1px;margin-bottom:8px}
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s}
-.lightbox.open{opacity:1;pointer-events:all}
-.lightbox img{max-width:95vw;max-height:90vh;object-fit:contain;border-radius:8px}
-.lightbox-close{position:absolute;top:16px;right:16px;width:40px;height:40px;background:rgba(255,255,255,0.1);border:none;border-radius:50%;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.lightbox-prev,.lightbox-next{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(255,255,255,0.1);border:none;border-radius:50%;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.lightbox-prev{left:12px}.lightbox-next{right:12px}
-.lightbox-counter{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.6)}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;display:flex;justify-content:center}
+.card{width:100%;max-width:460px;min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
+@media(min-width:520px){.card{min-height:auto;margin:40px 0;border-radius:22px;overflow:hidden;border:1px solid var(--border-strong);box-shadow:0 30px 70px rgba(0,0,0,0.5)}}
+
+.cert-header{flex:none;padding:40px 22px 18px;color:var(--bg);background-image:linear-gradient(180deg,rgba(255,203,5,0.82) 0%,rgba(255,203,5,0.94) 100%),url('assets/estadio.png');background-size:cover,cover;background-position:center,center;background-blend-mode:normal,luminosity}
+.cert-header .k{font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;display:flex;align-items:center;gap:6px}
+.cert-header .t{font-family:var(--font-head);font-weight:900;font-size:34px;line-height:0.98;text-transform:uppercase;margin-top:12px}
+.stripe{flex:none;height:10px;background:repeating-linear-gradient(90deg,#0C0B0A 0 14px,#FFCB05 14px 28px)}
+.cert-body{flex:1;background:var(--bg);padding:22px 22px 30px;display:flex;flex-direction:column;gap:18px}
+.cert-top{display:flex;gap:16px;align-items:flex-start}
+.cert-photo{width:92px;height:116px;border-radius:8px;flex:none;overflow:hidden;background:repeating-linear-gradient(90deg,#201e1a 0 12px,#100f0d 12px 24px);border:1px solid var(--border-strong)}
+.cert-photo img{width:100%;height:100%;object-fit:cover}
+.cert-top .k{font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;color:var(--gold)}
+.cert-top .t{font-family:var(--font-head);font-weight:900;font-size:24px;line-height:1;text-transform:uppercase;margin-top:8px}
+.cert-top .s{font-size:13px;color:var(--text-3);margin-top:6px}
+.cert-table{display:flex;flex-direction:column;gap:11px;font-family:var(--font-mono);font-size:11px;color:var(--text-2)}
+.cert-table .row{display:flex;justify-content:space-between;border-bottom:1px solid var(--divider);padding-bottom:9px}
+.cert-table .row:last-child{border-bottom:none;padding-bottom:0}
+.cert-table .row span:first-child{color:var(--label)}
+.cert-table .row span.gold{color:var(--gold)}
+.cert-prov{border-left:2px solid var(--gold);padding-left:13px;font-size:13px;line-height:1.55;color:var(--text-2)}
+.cert-actions{margin-top:auto;display:flex;flex-direction:column;gap:9px}
+.cert-share{background:var(--gold);color:var(--bg);border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:14px;border:none;cursor:pointer;font-family:var(--font-body);display:flex;align-items:center;justify-content:center;gap:9px}
+.cert-share:hover{background:#ffe066}
+.cert-foot{text-align:center;font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase}
+.state-msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px 24px;text-align:center}
+.state-msg .t{font-family:var(--font-head);font-weight:900;font-size:22px;text-transform:uppercase;color:var(--text)}
+.state-msg p{font-size:13px;color:var(--text-3);font-family:var(--font-mono);line-height:1.6}
+.spinner{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--gold);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
-<div class="wrap" id="wrap">
-  <div class="state"><span class="state-icon">⏳</span>Cargando camiseta...</div>
+<div class="card" id="card">
+  <div class="state-msg" id="loading">
+    <div class="spinner"></div>
+    <p>Cargando certificado…</p>
+  </div>
 </div>
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-  <button class="lightbox-prev" onclick="lbNav(-1)">‹</button>
-  <img id="lbImg" src="" alt="">
-  <button class="lightbox-next" onclick="lbNav(1)">›</button>
-  <div class="lightbox-counter" id="lbCounter"></div>
-</div>
+
 <script>
-var lbPhotos=[], lbIdx=0;
-function openLightbox(photos,idx){ lbPhotos=photos; lbIdx=idx||0; updateLb(); document.getElementById('lightbox').classList.add('open'); }
-function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
-function lbNav(d){ lbIdx=(lbIdx+d+lbPhotos.length)%lbPhotos.length; updateLb(); }
-function updateLb(){ document.getElementById('lbImg').src=lbPhotos[lbIdx]; document.getElementById('lbCounter').textContent=(lbIdx+1)+' / '+lbPhotos.length; }
-document.getElementById('lightbox').addEventListener('touchstart',function(e){window._tx=e.touches[0].clientX;});
-document.getElementById('lightbox').addEventListener('touchend',function(e){var d=(window._tx||0)-e.changedTouches[0].clientX;if(Math.abs(d)>50)lbNav(d>0?1:-1);});
+var firebaseConfig = {
+  apiKey: "AIzaSyB5SVHc7ZuW3SfydN5Z3Tkf6QYGmxgugYo",
+  authDomain: "coleccioncap.firebaseapp.com",
+  projectId: "coleccioncap",
+  storageBucket: "coleccioncap.firebasestorage.app",
+  messagingSenderId: "889091701271",
+  appId: "1:889091701271:web:53a8fa07c9d524c2a9fa52"
+};
+firebase.initializeApp(firebaseConfig);
+var fs = firebase.firestore();
 
-function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function showError(msg){ document.getElementById('wrap').innerHTML='<div class="state"><span class="state-icon">❌</span>'+msg+'</div>'; }
-function str(f){ return f&&f.stringValue||''; }
-function num(f){ return f&&(f.integerValue||f.doubleValue)||0; }
-function arr(f){ return f&&f.arrayValue&&f.arrayValue.values||[]; }
+function escHtml(str) {
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
-var params = new URLSearchParams(window.location.search);
-var uid = params.get('id');
-var exp = params.get('exp');
+function showState(title, text) {
+  document.getElementById('card').innerHTML = '<div class="state-msg"><div class="t">'+title+'</div><p>'+text+'</p></div>';
+}
 
-if (exp && Date.now() > parseInt(exp)) {
-  document.getElementById('wrap').innerHTML =
-    '<div class="state"><span class="state-icon">⏱️</span>'
-    +'<div class="expired-title">Link Expirado</div>'
-    +'<div>Este link venció.<br>Pedile al dueño que comparta uno nuevo.</div>'
-    +'</div>';
-} else if (!uid) {
-  showError('No se especificó ninguna camiseta.');
+function render(j) {
+  var photo = j.photos && j.photos[0] ? '<img src="'+j.photos[0]+'" alt="">' : '';
+  var edEsp = j.edicionEspecial === 'si' ? ('Sí' + (j.edicionDesc ? ' · ' + j.edicionDesc : '')) : 'No';
+  var rows = [
+    ['VERSIÓN', j.version || '—'],
+    ['ESTADO', j.estado || '—'],
+    ['MANGAS', j.mangas || '—'],
+    ['TALLE', j.talle || '—'],
+    ['ED. ESPECIAL', edEsp]
+  ];
+  if (j.valor) rows.push(['VALOR', 'USD ' + j.valor.toLocaleString(), true]);
+  var rowsHtml = rows.map(function(r){
+    return '<div class="row"><span>'+r[0]+'</span><span'+(r[2]?' class="gold"':'')+'>'+escHtml(r[1])+'</span></div>';
+  }).join('');
+  var provHtml = j.comentarios ? '<div class="cert-prov">'+escHtml(j.comentarios)+'</div>' : '';
+  document.getElementById('card').innerHTML =
+    '<div class="cert-header"><div class="k">⌁ CHIP LEÍDO · '+escHtml(j.id)+'</div><div class="t">Certificado<br>de pieza</div></div>'
+    + '<div class="stripe"></div>'
+    + '<div class="cert-body">'
+    +   '<div class="cert-top"><div class="cert-photo">'+photo+'</div><div><div class="k">'+escHtml(j.anio||'—')+(j.torneo?' · '+escHtml(j.torneo.toUpperCase()):'')+'</div><div class="t">'+escHtml(j.jugador||j.version||'Peñarol')+(j.numero?'<br>'+escHtml(j.numero):'')+'</div><div class="s">'+escHtml(j.modelo||'—')+'</div></div></div>'
+    +   '<div class="cert-table">'+rowsHtml+'</div>'
+    +   provHtml
+    +   '<div class="cert-actions"><button class="cert-share" onclick="shareThis()"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Compartir certificado</button>'
+    +     '<div class="cert-foot">Vista pública · sin edición</div></div>'
+    + '</div>';
+  window._currentJersey = j;
+}
+
+function shareThis() {
+  var j = window._currentJersey;
+  if (!j) return;
+  var lines = ['🏆 ColecciónCAP — Peñarol', '', j.id, 'Ver certificado: ' + window.location.href];
+  if (navigator.share) {
+    navigator.share({ title: 'ColecciónCAP', text: lines.join('\n'), url: window.location.href }).catch(function(){});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(window.location.href);
+    alert('Link copiado al portapapeles');
+  }
+}
+
+var uid = new URLSearchParams(window.location.search).get('uid');
+if (!uid) {
+  showState('Sin ID', 'Este enlace no incluye el identificador de la pieza.');
 } else {
-  var ENDPOINT = 'https://firestore.googleapis.com/v1/projects/coleccioncap/databases/(default)/documents/camisetas/' + encodeURIComponent(uid) + '?key=AIzaSyB5SVHc7ZuW3SfydN5Z3Tkf6QYGmxgugYo';
-  var timer = setTimeout(function(){ showError('No se pudo cargar. Verificá tu conexión.'); }, 10000);
-
-  fetch(ENDPOINT)
-    .then(function(r){
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(function(data) {
-      clearTimeout(timer);
-      var f = data.fields;
-      if (!f) { showError('Camiseta no encontrada.'); return; }
-
-      var photos = arr(f.photos).map(function(v){ return v.stringValue; }).filter(Boolean);
-      var photosHtml = '';
-      if (!photos.length) {
-        photosHtml = '<div class="photo-box main">👕</div>';
-      } else {
-        var ph = JSON.stringify(photos);
-        photosHtml = photos.map(function(p,i){
-          return '<div class="photo-box'+(i===0?' main':'')+'" onclick=\'openLightbox('+ph+','+i+')\' ><img src="'+p+'" alt=""></div>';
-        }).join('');
-      }
-
-      var version = str(f.version);
-      var edicionEspecial = str(f.edicionEspecial);
-      var edicionDesc = str(f.edicionDesc);
-      var jugador = str(f.jugador);
-      var numero = str(f.numero);
-      var jugStr = [numero?'#'+numero:'', jugador].filter(Boolean).join(' · ');
-
-      var tagsHtml = '';
-      if (version) tagsHtml += '<span class="tag tag-gold">'+escHtml(version)+'</span>';
-      if (edicionEspecial==='si') tagsHtml += '<span class="tag tag-green">Ed. Especial</span>';
-
-      var fieldsHtml = '';
-      var anio=str(f.anio), modelo=str(f.modelo), talle=str(f.talle), mangas=str(f.mangas);
-      var torneo=str(f.torneo), estado=str(f.estado), valor=num(f.valor);
-      if (anio) fieldsHtml += '<div class="field"><div class="lbl">Año</div><div class="val">'+escHtml(anio)+'</div></div>';
-      if (modelo) fieldsHtml += '<div class="field"><div class="lbl">Modelo</div><div class="val">'+escHtml(modelo)+'</div></div>';
-      if (talle) fieldsHtml += '<div class="field"><div class="lbl">Talle</div><div class="val">'+escHtml(talle)+'</div></div>';
-      if (mangas) fieldsHtml += '<div class="field"><div class="lbl">Mangas</div><div class="val">'+escHtml(mangas)+'</div></div>';
-      if (torneo) fieldsHtml += '<div class="field"><div class="lbl">Torneo</div><div class="val">'+escHtml(torneo)+'</div></div>';
-      if (estado) fieldsHtml += '<div class="field"><div class="lbl">Estado</div><div class="val">'+escHtml(estado)+'</div></div>';
-      if (jugStr) fieldsHtml += '<div class="field full"><div class="lbl">Jugador</div><div class="val">'+escHtml(jugStr)+'</div></div>';
-      if (edicionEspecial==='si'&&edicionDesc) fieldsHtml += '<div class="field full"><div class="lbl">Edición especial</div><div class="val">'+escHtml(edicionDesc)+'</div></div>';
-      if (valor) fieldsHtml += '<div class="field gold"><div class="lbl">Valor estimado</div><div class="val">USD '+valor.toLocaleString()+'</div></div>';
-
-      var comentarios = str(f.comentarios);
-      var commentHtml = comentarios ? '<div class="comment"><strong style="color:var(--muted);font-size:10px;font-family:\'DM Mono\',monospace;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px">Comentarios</strong>'+escHtml(comentarios)+'</div>' : '';
-
-      var id = str(f.id)||uid;
-      document.title = 'CAP · ' + id;
-      document.getElementById('wrap').innerHTML =
-        '<div class="brand"><div class="brand-dot">🏆</div><div><div class="brand-name">ColecciónCAP</div><div class="brand-sub">Colección de Camisetas Peñarol</div></div></div>'
-        +'<div class="photos">'+photosHtml+'</div>'
-        +'<div class="card">'
-        +'<div class="jersey-id">📡 '+escHtml(id)+'</div>'
-        +'<div class="jersey-name">'+escHtml(torneo||version||'Peñarol')+'</div>'
-        +(tagsHtml?'<div class="tags">'+tagsHtml+'</div>':'')
-        +'<div class="fields">'+fieldsHtml+'</div>'
-        +'</div>'
-        +commentHtml
-        +'<div class="footer">ColecciónCAP · Peñarol · Historia aurinegra</div>';
-    })
-    .catch(function(e){ clearTimeout(timer); showError('Error al cargar: '+e.message); });
+  fs.collection('camisetas').doc(uid).get().then(function(doc) {
+    if (!doc.exists) {
+      showState('No encontrada', 'No existe ninguna pieza registrada con el ID "' + escHtml(uid) + '".');
+      return;
+    }
+    render(doc.data());
+  }).catch(function(e) {
+    showState('No disponible', 'No se pudo cargar el certificado. Si el problema persiste, puede ser un permiso de acceso en Firestore.');
+  });
 }
 </script>
 </body>
