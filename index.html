@@ -1505,7 +1505,6 @@ function shareWhatsApp(id) {
   if (j.jugador) lines.push('Jugador: ' + (j.numero ? '#' + j.numero + ' ' : '') + j.jugador);
   if (j.talle) lines.push('Talle: ' + j.talle + ' · ' + j.mangas);
   if (j.estado) lines.push('Estado: ' + j.estado);
-  if (j.valor) lines.push('Valor: USD ' + j.valor.toLocaleString());
   lines.push('');
   lines.push('Ver ficha: ' + shareUrl);
   var text = encodeURIComponent(lines.join('\n'));
