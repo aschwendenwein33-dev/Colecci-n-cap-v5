@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -347,7 +347,76 @@ input.invalid,select.invalid{border-color:var(--danger-dim)}
 .denied-title{font-family:var(--font-head);font-weight:900;font-size:24px;color:var(--danger);text-transform:uppercase}
 .denied-text{font-size:13px;color:var(--text-3);font-family:var(--font-mono);line-height:1.7}
 
-@media(max-width:600px){.topbar-brand .wordmark{width:150px}}
+/* ── DATOS: subpestañas ── */
+.datos-subs{padding-top:14px}
+.datos-subs .chip{min-height:44px;padding:0 18px;font-size:12px}
+.datos-grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.datos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.datos-grid>.totals-strip,.datos-grid>.datos-nota,.datos-grid>.btn{grid-column:1/-1}}
+.dblock{min-width:0}
+.dblock-title{font-size:12px;letter-spacing:.06em;color:var(--text-3);font-weight:500}
+.totals-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.totals-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.totals-strip .l{font-size:11px;letter-spacing:.06em;color:var(--text-3)}
+.datos-nota{font-size:13px;color:var(--text-3);line-height:1.5}
+.bar-chart{height:auto;min-height:170px;overflow:visible}
+.bar-chart .bcol{min-width:0;cursor:default;height:auto}
+.bar-chart .bn{font-family:var(--font-mono);font-size:12px;color:var(--text-2)}
+.bar-chart .bcol .yl{font-size:11px;color:var(--text-3)}
+.pv-row .top{gap:12px}.pv-row .top span:first-child{min-width:0;overflow-wrap:anywhere}.pv-row .top .n{white-space:nowrap;font-size:12px}
+.anios{display:flex;flex-wrap:wrap;gap:8px}
+.anios span{font-family:var(--font-mono);font-size:13px;color:var(--text-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 10px}
+.top-list button.row{width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid var(--divider);color:var(--text);font:inherit;text-align:left;align-items:center}
+.top-list .row .nm{min-width:0;overflow-wrap:anywhere}.top-list .row .v{white-space:nowrap;font-size:12px}
+
+/* ── CELULAR ── */
+.photo-slot:not(.empty) .ph-icon,.photo-slot:not(.empty) .ph-lbl{display:none}
+.nfc-panel-title svg{width:22px;height:22px;flex:none}
+.photos-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.form-2col>*,.f-group,.search-pill,.search-pill input,.stat-cell{min-width:0}
+.stat-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:359px){.topbar-tag{display:none}.topbar .btn-gold{padding:0 12px;font-size:12px}.stat-strip .stat-cell .v{font-size:16px}.search-pill{padding:0 10px}}
+.search-pill{padding:0 14px}.search-pill input{padding:12px 0;width:auto}
+@media(max-width:700px){
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .shell{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .topbar{padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));flex-wrap:nowrap}
+  .topbar-brand{min-width:0;flex:1 1 auto}.topbar-brand>div{min-width:0;max-width:150px;width:100%}.topbar-brand .wordmark svg{width:100%;height:auto}
+  .icon-btn{width:44px;height:44px}
+  .btn{min-height:44px}
+  .panel{padding:0 16px}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;border-radius:0;border-width:1px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--bg-bar)}
+  .nav-item{min-height:52px;font-size:11px;letter-spacing:.02em;color:var(--text-3)}
+  .nav-item svg{width:20px;height:20px}
+  .coleccion-hero{margin:12px 0 0;padding:16px 14px;gap:14px}
+  .coleccion-hero-top{display:none}
+  .stat-cell{padding:10px 11px;min-width:0}.stat-cell .v{font-size:20px}.stat-cell .l{font-size:11px;letter-spacing:.02em;color:var(--text-3)}
+  .chip-row{gap:8px}.chip{display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.02em;padding:0 14px}
+  .coleccion-hero .chip-row{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}
+  .coleccion-hero .chip-row::-webkit-scrollbar{display:none}.chip{flex:none}
+  input,select,textarea,.search-pill input{font-size:16px}
+  .filter-panel select{min-width:100%}
+  .jcard-nfc{display:none}
+  .jcard-id{font-size:11px;letter-spacing:.04em;color:var(--text-3)}.jcard-title{font-size:16px;overflow-wrap:anywhere}.jcard-player .name{font-size:14px}
+  .jcard-tags span{font-size:11px}.jcard-foot .val{font-size:13px}.jcard-foot .est{font-size:11px;color:var(--text-3)}
+  .year-head .cnt,.jug-row .meta,.datos-head .s,.hero-brand-tag,.topbar-tag{font-size:11px;letter-spacing:.05em}
+  .jug-row{gap:12px;min-height:64px}.jug-row .num{font-size:30px;width:46px}
+  .overlay{padding:0;align-items:stretch}
+  .modal{border:0;border-radius:0;max-width:none;min-height:100%;margin:0;display:flex;flex-direction:column}
+  .form-body{max-height:none;flex:1}
+  .form-actions,.cedula-actions{position:sticky;bottom:0;z-index:3;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .modal-form .modal-header{padding:calc(16px + env(safe-area-inset-top)) 16px 0!important;margin-bottom:6px}
+  .f-label{font-size:12px;letter-spacing:.04em;color:var(--text-3)}
+  .seg-opt{min-height:46px;padding:0 10px;flex:1 0 auto}
+  .photo-del{display:flex;width:32px;height:32px}
+  .cedula-hero{height:min(118vw,62vh)}.cedula-hero img{object-fit:contain;background:#1c1b19}
+  .cedula-hero-bar{top:calc(14px + env(safe-area-inset-top))}
+  .cedula-back{width:44px;height:44px}.cedula-idbadge{font-size:11px}
+  .cedula-dots{gap:0}.cedula-dots span{width:38px;height:28px;background:none;position:relative}
+  .cedula-dots span::after{content:'';position:absolute;left:6px;right:6px;bottom:4px;height:4px;border-radius:2px;background:#77736a}.cedula-dots span.on{background:none}.cedula-dots span.on::after{background:var(--gold)}
+  .cedula-body{flex:1}.cedula-title .k,.plaqueta .lbl,.cedula-box .lbl{font-size:11px;letter-spacing:.05em;color:var(--text-3)}.cedula-title .t{overflow-wrap:anywhere}
+  .btn-square{width:48px;height:48px}
+  #toast{left:16px;right:16px;max-width:none;bottom:calc(84px + env(safe-area-inset-bottom));pointer-events:none}
+}
 </style>
 </head>
 <body>
@@ -690,6 +759,7 @@ var formPhotoPreviews = [null, null, null];
 var BASE_URL = 'https://aschwendenwein33-dev.github.io/Colecci-n-cap-v5/';
 var filterVersion = '';
 var vistaActual = 'timeline';
+var datosSubTab = 'resumen';
 
 // ── FIRESTORE ──
 function loadDB() {
@@ -1025,8 +1095,9 @@ function renderColeccionList(){
 }
 
 function jerseyCardHTML(j){
-  var thumb = j.photos && j.photos[0]
-    ? '<div class="jcard-thumb"><img src="'+j.photos[0]+'" alt="" loading="lazy"></div>'
+  var mini = fotoMini(j);
+  var thumb = mini
+    ? '<div class="jcard-thumb"><img src="'+escHtml(mini)+'" alt="" loading="lazy"></div>'
     : '<div class="jcard-thumb"><span class="ph-lbl">FOTO FRENTE</span></div>';
   var jugStr = [j.numero,j.jugador].filter(Boolean).join(' · ');
   var valStr = j.valor ? 'USD '+j.valor.toLocaleString() : '—';
@@ -1052,7 +1123,7 @@ function openDetail(id) {
   var j = db.find(function(x) { return x.id === id; });
   if (!j) return;
   currentDetailId = id;
-  var photos = (j.photos||[]).filter(Boolean);
+  var photos = fotosPublicas(j).length ? fotosPublicas(j) : (j.photos||[]).filter(Boolean);
   window.currentPhotos = photos;
   var heroImg = photos[0] ? '<img src="'+photos[0]+'" alt="">' : '';
   var dots = photos.length > 1 ? photos.map(function(_,i){ return '<span class="'+(i===0?'on':'')+'" onclick="event.stopPropagation();setCedulaPhoto('+i+')"></span>'; }).join('') : '';
@@ -1142,99 +1213,83 @@ function fallbackCopy(text, done) {
 // ── DATOS (ESTADÍSTICAS) ──
 function renderStats() { /* mantiene compatibilidad con loadDB(); las cifras viven en el hero de Colección y en Datos */ }
 
+function setDatosSub(t) { datosSubTab = t; renderStatsDetail(); }
+function miles(n) { return Math.round(n || 0).toLocaleString('es-UY'); }
+
 function renderStatsDetail() {
-  var total = db.length;
-  var con = document.getElementById('statsDetail');
+  var con = document.getElementById('statsDetail'), total = db.length;
   if (!total) { con.innerHTML = '<div class="empty">'+ICONS.chart+'<div>Agregá camisetas para ver estadísticas</div></div>'; return; }
-  var valorTotal = db.reduce(function(s,j) { return s+(j.valor||0); }, 0);
-  var valorProm = Math.round(valorTotal/total);
-  var valorMax = db.reduce(function(m,j) { return (j.valor||0)>(m.valor||0)?j:m; }, db[0]);
   var years = db.map(function(j){ return parseInt(j.anio); }).filter(function(y){ return !isNaN(y); });
-  var yMin = years.length ? Math.min.apply(null, years) : null;
-  var yMax = years.length ? Math.max.apply(null, years) : null;
+  var yMin = years.length ? Math.min.apply(null, years) : null, yMax = years.length ? Math.max.apply(null, years) : null;
+  var conValor = db.filter(function(j){ return j.valor > 0; });
+  var valorTotal = conValor.reduce(function(s,j){ return s + j.valor; }, 0);
 
-  function rowsFor(arr, key) {
-    return arr.map(function(v) {
-      var cnt = db.filter(function(j) { return j[key]===v; }).length;
-      if (!cnt) return '';
-      return '<div class="row"><span>'+v.toUpperCase()+'</span><span>'+cnt+'</span></div>';
-    }).join('');
+  function bloque(titulo, html) { return html ? '<section class="dblock"><h2 class="dblock-title">'+titulo+'</h2>'+html+'</section>' : ''; }
+  function contar(key, orden) {
+    var m = {};
+    // agrupa lo que solo cambia en mayúsculas, tildes, espacios o la palabra "Copa"; muestra la forma más usada
+    db.forEach(function(j){
+      var v = String(j[key]||'').replace(/\s+/g,' ').trim() || 'Sin dato';
+      var c = v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^copa /,'').replace(/\s*-\s*/g,' - ');
+      m[c] = m[c] || {n:0, v:0, f:{}}; m[c].n++; m[c].v += j.valor||0; m[c].f[v] = (m[c].f[v]||0) + 1;
+    });
+    return Object.keys(m).map(function(c){
+      return {k:Object.keys(m[c].f).sort(function(a,b){ return m[c].f[b]-m[c].f[a]; })[0], n:m[c].n, v:m[c].v};
+    }).sort(function(a,b){
+      if (a.k === 'Sin dato' || b.k === 'Sin dato') return a.k === 'Sin dato' ? 1 : -1;
+      return orden ? orden.indexOf(a.k) - orden.indexOf(b.k) : b.n - a.n;
+    });
+  }
+  function barras(lista, conUsd) {
+    var max = Math.max.apply(null, lista.map(function(x){ return x.n; }));
+    return '<div class="pv-block">' + lista.map(function(x){
+      return '<div class="pv-row"><div class="top"><span>'+escHtml(x.k)+'</span><span class="n">'+x.n+(conUsd && x.v ? ' · USD '+miles(x.v) : '')+'</span></div><div class="pv-rail"><div class="pv-fill'+(x.n===max?'':' dim')+'" style="width:'+(x.n/max*100)+'%"></div></div></div>';
+    }).join('') + '</div>';
   }
 
-  // Timeline bar chart: agrupado por año
-  var anioMap = {};
-  db.forEach(function(j) { if (j.anio) anioMap[j.anio]=(anioMap[j.anio]||0)+db.filter(function(x){return x.anio===j.anio;}).reduce(function(s,x){return s+(x.valor||0);},0)/ (anioMap[j.anio]?1:1); });
-  var anioCounts = {};
-  db.forEach(function(j) { if (j.anio) anioCounts[j.anio]=(anioCounts[j.anio]||0)+1; });
-  var anioYears = Object.keys(anioCounts).sort(function(a,b){ return a-b; });
-  var maxCnt = Math.max.apply(null, anioYears.map(function(y){ return anioCounts[y]; }).concat([1]));
-  var barChart = anioYears.map(function(y){
-    var h = Math.max(8, Math.round((anioCounts[y]/maxCnt)*88));
-    var isTop = anioCounts[y] === maxCnt;
-    return '<div class="bcol'+(isTop?' top':'')+'" title="'+y+' · '+anioCounts[y]+'"><div class="b" style="height:'+h+'px"></div><div class="yl">'+String(y).slice(-2)+'</div></div>';
-  }).join('');
-
-  // Por versión (barras de progreso)
-  var versions = ['Titular','Alternativa','Tercera','Aniversario'];
-  var pvHtml = versions.map(function(v,i){
-    var cnt = db.filter(function(j){return j.version===v;}).length;
-    if (!cnt) return '';
-    var val = db.filter(function(j){return j.version===v;}).reduce(function(s,j){return s+(j.valor||0);},0);
-    var pct = Math.round((cnt/total)*100);
-    return '<div class="pv-row"><div class="top"><span>'+v+'</span><span class="n">'+cnt+' · USD '+val.toLocaleString()+'</span></div><div class="pv-rail"><div class="pv-fill'+(i>0?' dim':'')+'" style="width:'+pct+'%"></div></div></div>';
-  }).join('');
-
-  // Huecos del archivo: décadas sin piezas dentro del rango
-  var gapsHtml = '';
-  if (yMin !== null && yMax !== null && yMax > yMin) {
-    var decStart = Math.floor(yMin/10)*10;
-    var decEnd = Math.floor(yMax/10)*10;
-    var missing = [];
-    for (var d = decStart; d <= decEnd; d += 10) {
-      var has = years.some(function(y){ return y >= d && y < d+10; });
-      if (!has) missing.push(d+'s');
+  var cuerpo = '';
+  if (datosSubTab === 'resumen') {
+    var masAlta = conValor.slice().sort(function(a,b){ return b.valor-a.valor; })[0];
+    cuerpo += '<div class="totals-strip">'
+      + '<div><div class="v">'+total+'</div><div class="l">Piezas</div></div>'
+      + '<div><div class="v">'+miles(valorTotal)+'</div><div class="l">USD total</div></div>'
+      + '<div><div class="v">'+(conValor.length?miles(valorTotal/conValor.length):'—')+'</div><div class="l">USD promedio</div></div>'
+      + '<div><div class="v">'+(masAlta?miles(masAlta.valor):'—')+'</div><div class="l">USD más alta</div></div></div>';
+    if (conValor.length < total) cuerpo += '<p class="datos-nota">El promedio cuenta las '+conValor.length+' piezas con valor cargado. '+(total-conValor.length)+' no lo tienen.</p>';
+    if (yMin !== null) {
+      var dec = [], d;
+      for (d = Math.floor(yMin/10)*10; d <= yMax; d += 10) dec.push({d:d, n:years.filter(function(y){ return y >= d && y < d+10; }).length});
+      var maxD = Math.max.apply(null, dec.map(function(x){ return x.n; }));
+      cuerpo += bloque('Piezas por década', '<div class="bar-chart">' + dec.map(function(x){
+        return '<div class="bcol'+(x.n===maxD?' top':'')+'"><div class="bn">'+x.n+'</div><div class="b" style="height:'+(x.n?Math.max(4, Math.round(x.n/maxD*120)):0)+'px"></div><div class="yl">'+x.d+'</div></div>';
+      }).join('') + '</div>');
+      var hay = {}, falta = [], ini = null, y;
+      years.forEach(function(a){ hay[a] = 1; });
+      for (y = yMin; y <= yMax + 1; y++) {
+        if (y <= yMax && !hay[y]) { if (ini === null) ini = y; }
+        else if (ini !== null) { falta.push(ini === y-1 ? ''+ini : ini+'–'+(y-1)); ini = null; }
+      }
+      if (falta.length) cuerpo += bloque('Años sin ninguna pieza', '<div class="anios">'+falta.map(function(f){ return '<span>'+f+'</span>'; }).join('')+'</div>');
     }
-    if (missing.length) {
-      gapsHtml = '<div class="gap-card"><div class="n">'+missing.length+'</div><p>década'+(missing.length>1?'s':'')+' sin piezas: '+missing.map(function(m){return '<b>'+m+'</b>';}).join(' y ')+' incompletas.</p></div>';
-    }
+  } else if (datosSubTab === 'detalle') {
+    cuerpo += bloque('Por versión', barras(contar('version'), true))
+      + bloque('Por marca', barras(contar('modelo'), true))
+      + bloque('Por torneo', barras(contar('torneo').slice(0, 10), false))
+      + bloque('Por estado', barras(contar('estado', ['Excelente','Muy bueno','Bueno','Regular']), false))
+      + bloque('Por talle', barras(contar('talle', ['XS','S','M','L','XL','XXL','Infantil']), false));
+  } else {
+    var top = conValor.slice().sort(function(a,b){ return b.valor-a.valor; }).slice(0, 10);
+    cuerpo += bloque('Piezas más valiosas', top.length ? '<div class="top-list">' + top.map(function(j, i){
+      return '<button type="button" class="row" onclick="openDetail(\''+escHtml(j.id)+'\')"><span class="n">'+(i+1)+'</span><span class="nm">'+escHtml(j.jugador||j.torneo||j.id)+(j.numero?' '+escHtml(j.numero):'')+' <span>'+escHtml(j.anio||'')+'</span></span><span class="v">USD '+miles(j.valor)+'</span></button>';
+    }).join('') + '</div>' : '')
+      + '<button class="btn btn-gold btn-block" onclick="exportarPDF()">Exportar inventario PDF</button>';
   }
 
-  // Por marca
-  var marcaMap = {};
-  db.forEach(function(j){ if (j.modelo) marcaMap[j.modelo]=(marcaMap[j.modelo]||0)+1; });
-  var marcasSorted = Object.entries(marcaMap).sort(function(a,b){ return b[1]-a[1]; }).slice(0,4);
-  var marcaMax = marcasSorted.length ? marcasSorted[0][1] : 1;
-  var brandHtml = marcasSorted.map(function(e){
-    return '<div class="'+(e[1]===marcaMax?'top':'')+'" style="flex:'+e[1]+'">'+escHtml(e[0].toUpperCase())+' '+e[1]+'</div>';
-  }).join('');
-
-  // Top valiosas
-  var topValiosas = db.filter(function(j){ return j.valor; }).sort(function(a,b){ return b.valor-a.valor; }).slice(0,5);
-  var topHtml = topValiosas.map(function(j){
-    return '<div class="row" onclick="openDetail(\''+j.id+'\')"><div class="n">'+escHtml(j.numero||'—')+'</div><div class="nm">'+escHtml(j.jugador||j.id)+' <span>· '+escHtml(j.anio||'')+'</span></div><div class="v">'+j.valor.toLocaleString()+'</div></div>';
-  }).join('');
-
-  con.innerHTML =
-    '<div class="datos-head"><div class="t">Datos</div><div class="s">'+(yMin!==null?yMin+' — '+yMax+' · ':'')+total+' PIEZA'+(total!==1?'S':'')+'</div></div>'
-    + '<div class="datos-grid">'
-    + '<div class="dblock full"><div class="totals-strip">'
-    +   '<div><div class="v">'+valorTotal.toLocaleString()+'</div><div class="l">USD total</div></div>'
-    +   '<div><div class="v">'+valorProm.toLocaleString()+'</div><div class="l">USD promedio</div></div>'
-    +   '<div><div class="v">'+(valorMax&&valorMax.valor?valorMax.valor.toLocaleString():'—')+'</div><div class="l">Más alta</div></div>'
-    + '</div></div>'
-    + '<div class="dblock full"><div class="dblock-title">Línea de tiempo</div><div class="bar-chart">'+barChart+'</div></div>'
-    + '<div class="dblock"><div class="dblock-title">Por versión</div><div class="pv-block">'+pvHtml+'</div></div>'
-    + '<div class="dblock"><div class="two-col-list">'
-    +   '<div><div class="dblock-title">Estado</div><div class="mini-list">'+(rowsFor(['Excelente','Muy bueno','Bueno','Regular'],'estado')||'<div class="row"><span>—</span></div>')+'</div></div>'
-    +   '<div><div class="dblock-title">Talle</div><div class="mini-list">'+(rowsFor(['XS','S','M','L','XL','XXL','Infantil'],'talle')||'<div class="row"><span>—</span></div>')+'</div></div>'
-    + '</div></div>'
-    + (gapsHtml ? '<div class="dblock full">'+gapsHtml+'</div>' : '')
-    + (brandHtml ? '<div class="dblock full"><div class="dblock-title">Por marca</div><div class="brand-strip">'+brandHtml+'</div></div>' : '')
-    + (topHtml ? '<div class="dblock full"><div class="dblock-title">Piezas más valiosas</div><div class="top-list">'+topHtml+'</div></div>' : '')
-    + '<div class="dblock full" style="background:none;border:none;padding:4px 0;display:flex;justify-content:flex-end">'
-    +   '<button class="btn btn-gold" onclick="exportarPDF()">Exportar inventario PDF</button>'
-    + '</div>'
-    + '</div>';
+  con.innerHTML = '<div class="datos-head"><div class="t">Datos</div><div class="s">'+(yMin!==null?yMin+' — '+yMax+' · ':'')+total+' pieza'+(total!==1?'s':'')+'</div></div>'
+    + '<div class="chip-row datos-subs">' + [['resumen','Resumen'],['detalle','Detalle'],['ranking','Ranking']].map(function(t){
+        return '<button type="button" class="chip'+(datosSubTab===t[0]?' active':'')+'" aria-pressed="'+(datosSubTab===t[0])+'" onclick="setDatosSub(\''+t[0]+'\')">'+t[1]+'</button>';
+      }).join('') + '</div>'
+    + '<div class="datos-grid">'+cuerpo+'</div>';
 }
 
 // ── PDF ──
@@ -1472,8 +1527,9 @@ function renderJugadores() {
   }
   var sorted = jugadores.slice().sort(function(a,b) { return (a.jugador||'').localeCompare(b.jugador||''); });
   var rows = sorted.map(function(j) {
-    var thumb = j.photos && j.photos[0]
-      ? '<div class="jug-thumb"><img src="'+j.photos[0]+'" loading="lazy"></div>'
+    var mini = fotoMini(j);
+    var thumb = mini
+      ? '<div class="jug-thumb"><img src="'+escHtml(mini)+'" loading="lazy"></div>'
       : '<div class="jug-thumb"></div>';
     return '<div class="jug-row" onclick="openDetail(\''+j.id+'\')">'
       + '<div class="num">'+escHtml(j.numero||'—')+'</div>'
@@ -1504,6 +1560,8 @@ function fotosPublicas(j) {
   var e = j.estudio;
   return e && Array.isArray(e.fotos) && JSON.stringify(e.originales) === JSON.stringify(j.photos) ? e.fotos : [];
 }
+// Versión liviana para las listas; si no hay foto de estudio, la original.
+function fotoMini(j) { return fotosPublicas(j).length && j.estudio.mini ? j.estudio.mini : (j.photos||[])[0]; }
 function datosPublicos(j) {
   var d = { fotos: fotosPublicas(j) };
   ['anio','modelo','version','edicionEspecial','edicionDesc','talle','mangas','torneo','estado','jugador','numero','fechaPartido']

@@ -75,6 +75,13 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .nota{margin-top:14px;white-space:pre-line;max-width:60ch;color:var(--texto2)}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
+.historia{margin-top:48px;border-top:1px solid #3a372f;padding-top:28px}
+.historia h2{font-size:24px;line-height:1.2;margin-bottom:18px}
+.historia .dato{padding:0 0 22px;max-width:62ch}
+.historia strong{font-size:19px}
+.historia p{color:var(--texto2)}
+.historia a{display:inline-flex;align-items:center;min-height:44px;color:var(--oro);font-weight:600}
+.historia .fuente{font-size:14px;color:var(--texto3)}
 .cabeza{margin-bottom:0}
 </style>
 </head>
@@ -84,6 +91,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <header class="cabeza"><span class="marca">Colección <b>CAP</b></span></header>
   <main id="vista"><p class="vacio" role="status">Cargando la ficha…</p></main>
 </div>
+<script src="1891.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script>
@@ -110,6 +118,7 @@ function mostrar(j){
     el('div',{},el('div',{class:'grande'},principal||'Sin foto'),tiras?el('div',{class:'tiras'},tiras):null),
     el('div',{},el('h1',{},t),el('p',{class:'sub'},[j.anio,j.jugador?j.torneo:null,j.modelo].filter(Boolean).join(', ')),
       el('dl',{class:'datos'},fila('Versión',j.version),fila('Marca',j.modelo),fila('Torneo',j.torneo),fila('Fecha del partido',fecha),fila('Talle',j.talle),fila('Mangas',j.mangas),fila('Estado',j.estado),fila('Edición especial',j.edicionEspecial==='si'?(j.edicionDesc||'Sí'):null)))));
+  if(window.Historia1891) vista.append(Historia1891.seccion(j));
 }
 var f=new URLSearchParams(location.search).get('f')||'';
 if(!/^[0-9a-f]{32}$/.test(f)){ aviso('Este link no es válido. Pedí que te lo envíen de nuevo.'); return; }
