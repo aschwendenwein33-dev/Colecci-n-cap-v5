@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0C0B0A">
+<meta property="og:title" content="Colección CAP">
+<meta property="og:description" content="Mirá esta camiseta de la colección.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aschwendenwein33-dev.github.io/Colecci-n-cap-v5/web/vista-previa.jpg">
+<title>Colección CAP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Poppins:wght@900&display=swap">
+<style>
+:root{--negro:#0C0B0A;--fondo:#050505;--campo:#171613;--borde:#5b574f;--oro:#FFCB05;--texto:#EDE8DF;--texto2:#cfcabf;--texto3:#a39f94}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--negro);color:var(--texto);font-family:Archivo,sans-serif;font-size:16px;line-height:1.45}
+h1,h2,p,dl,dd{margin:0}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--borde);border-radius:3px;background:transparent;font-weight:600;text-decoration:none;color:var(--texto);cursor:pointer}
+.boton:hover{border-color:var(--oro);color:var(--oro)}
+.boton[aria-pressed=true],.boton.lleno{background:var(--oro);border-color:var(--oro);color:var(--negro)}
+.boton.lleno:hover{background:#ffd93d}
+.boton:disabled{opacity:.6;cursor:wait}
+
+/* Interior */
+.raya{height:14px;background:repeating-linear-gradient(90deg,var(--oro) 0 28px,var(--negro) 28px 56px)}
+.marco{max-width:1320px;margin:0 auto;padding:28px clamp(20px,4vw,48px) 72px}
+.cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;margin-bottom:36px}
+.marca{font-family:Poppins,sans-serif;font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;text-decoration:none;color:var(--texto)}
+.marca b{color:var(--oro);font-weight:900}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}
+nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--texto);text-decoration:none;cursor:pointer;font-weight:600}
+nav a:hover,nav button:hover,nav a[aria-current]{color:var(--oro)}
+.controles{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.controles input,.controles select{min-height:48px;padding:0 16px;background:var(--campo);border:1px solid var(--borde);border-radius:3px;font-size:16px}
+.controles input{flex:1 1 260px;min-width:0}
+.controles input::placeholder{color:var(--texto3)}
+.filtros{display:flex;flex-wrap:wrap;gap:12px}
+.cuenta{margin-bottom:28px;color:var(--texto2)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:40px 24px;list-style:none;margin:0;padding:0}
+@media (max-width:640px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
+.pieza{display:block;color:inherit;text-decoration:none}
+.foto{display:grid;place-items:center;aspect-ratio:4/5;background:#24221d;border-radius:3px;overflow:hidden;color:var(--texto2);font-weight:600}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .35s ease}
+.pieza:hover .foto img{transform:scale(1.03)}
+.pieza h2{margin-top:12px;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.pieza:hover h2{color:var(--oro)}
+.pieza p{color:var(--texto2);font-size:15px;overflow-wrap:anywhere}
+.vacio{padding:56px 0;font-size:19px;color:var(--texto2);max-width:36em}
+.vacio .boton{margin-top:20px}
+
+.ficha{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:24px}
+@media (max-width:820px){.ficha{grid-template-columns:minmax(0,1fr)}}
+.grande{display:grid;place-items:center;width:100%;min-height:320px;background:#171613;border-radius:3px;overflow:hidden;color:var(--texto2)}
+.grande img{display:block;width:100%;max-height:78vh;object-fit:contain}
+.tiras{display:flex;gap:12px;margin-top:12px}
+.tiras button{width:84px;height:104px;padding:0;border:2px solid transparent;border-radius:3px;overflow:hidden;background:#24221d;cursor:pointer}
+.tiras button[aria-pressed=true]{border-color:var(--oro)}
+.tiras img{width:100%;height:100%;object-fit:cover}
+.ficha h1{font-family:Poppins,sans-serif;font-weight:900;font-size:clamp(34px,4.4vw,60px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.ficha .sub{margin-top:12px;font-size:20px;color:var(--oro);font-weight:600}
+.datos{margin-top:28px;border-top:1px solid #3a372f}
+.datos div{display:flex;justify-content:space-between;gap:24px;padding:13px 0;border-bottom:1px solid #3a372f}
+.datos dt{color:var(--texto2)}
+.datos dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
+details{margin-top:28px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--oro)}
+.nota{margin-top:14px;white-space:pre-line;max-width:60ch;color:var(--texto2)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+.cabeza{margin-bottom:0}
+</style>
+</head>
+<body>
+<div class="raya" aria-hidden="true"></div>
+<div class="marco">
+  <header class="cabeza"><span class="marca">Colección <b>CAP</b></span></header>
+  <main id="vista"><p class="vacio" role="status">Cargando la ficha…</p></main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+'use strict';
+var vista=document.getElementById('vista');
+function el(tag,attrs){
+  var n=document.createElement(tag);
+  Object.keys(attrs||{}).forEach(function(k){ if(k==='onclick') n.onclick=attrs[k]; else n.setAttribute(k,attrs[k]); });
+  for(var i=2;i<arguments.length;i++) [].concat(arguments[i]).forEach(function(h){ if(h!=null&&h!=='') n.append(h); });
+  return n;
+}
+function aviso(t){ vista.replaceChildren(el('p',{class:'vacio',role:'alert'},t)); }
+function mostrar(j){
+  var fs=(j.fotos||[]).filter(function(u){return /^https:\/\//.test(u);});
+  var t=j.jugador?[j.jugador,j.numero].filter(Boolean).join(' '):(j.torneo||j.version||'Camiseta');
+  var principal=fs.length?el('img',{src:fs[0],alt:'Camiseta '+t}):null;
+  var tiras=fs.length>1?fs.map(function(u,i){return el('button',{type:'button','aria-label':'Ver foto '+(i+1),'aria-pressed':String(i===0),onclick:function(){
+    principal.src=u;tiras.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i));});}},el('img',{src:u,alt:''}));}):null;
+  function fila(k,v){return v?el('div',{},el('dt',{},k),el('dd',{},String(v))):null;}
+  var fecha=/^\d{4}-\d{2}-\d{2}$/.test(j.fechaPartido||'')?j.fechaPartido.split('-').reverse().join('/'):j.fechaPartido;
+  document.title=t+' | Colección CAP';
+  vista.replaceChildren(el('article',{class:'ficha'},
+    el('div',{},el('div',{class:'grande'},principal||'Sin foto'),tiras?el('div',{class:'tiras'},tiras):null),
+    el('div',{},el('h1',{},t),el('p',{class:'sub'},[j.anio,j.jugador?j.torneo:null,j.modelo].filter(Boolean).join(', ')),
+      el('dl',{class:'datos'},fila('Versión',j.version),fila('Marca',j.modelo),fila('Torneo',j.torneo),fila('Fecha del partido',fecha),fila('Talle',j.talle),fila('Mangas',j.mangas),fila('Estado',j.estado),fila('Edición especial',j.edicionEspecial==='si'?(j.edicionDesc||'Sí'):null)))));
+}
+var f=new URLSearchParams(location.search).get('f')||'';
+if(!/^[0-9a-f]{32}$/.test(f)){ aviso('Este link no es válido. Pedí que te lo envíen de nuevo.'); return; }
+if(!window.firebase||!firebase.firestore){ aviso('No se pudo cargar la ficha. Revisá la conexión y probá de nuevo.'); return; }
+firebase.initializeApp({apiKey:"AIzaSyB5SVHc7ZuW3SfydN5Z3Tkf6QYGmxgugYo",authDomain:"coleccioncap.firebaseapp.com",projectId:"coleccioncap"});
+firebase.firestore().collection('compartidas').doc(f).get().then(function(d){
+  if(d.exists) mostrar(d.data()); else aviso('Esta ficha ya no está compartida.');
+}).catch(function(){ aviso('No se pudo cargar la ficha. Revisá la conexión y probá de nuevo.'); });
+})();
+</script>
+</body>
+</html>

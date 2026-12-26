@@ -587,8 +587,9 @@ input.invalid,select.invalid{border-color:var(--danger-dim)}
       <div class="cedula-dots" id="cedulaDots"></div>
     </div>
     <div class="cedula-body" id="detailBody"></div>
+    <div id="shareInfo" style="display:none;padding:14px 20px 0;font-size:13px;line-height:1.5;color:var(--text-2)"></div>
     <div class="cedula-actions">
-      <button class="btn btn-gold" style="flex:1" onclick="shareWhatsApp(currentDetailId)" id="SHARE_BTN"></button>
+      <button class="btn btn-gold" style="flex:1" onclick="compartir(currentDetailId)" id="SHARE_BTN"></button>
       <button class="btn-square btn-outline" onclick="editCurrent()" id="EDIT_BTN"></button>
       <button class="btn-square btn-danger" onclick="deleteCurrent()" id="DELETE_BTN"></button>
     </div>
@@ -903,7 +904,10 @@ function saveJersey() {
       photos: photoUrls,
       created: prevJersey ? prevJersey.created : new Date().toISOString()
     };
-    fs.collection('camisetas').doc(id).set(jersey, { merge: true })
+    var previa = db.find(function(j) { return j.id === id; }), lote = fs.batch();
+    lote.set(fs.collection('camisetas').doc(id), jersey, { merge: true });
+    if (previa && previa.compartida) lote.set(fs.collection('compartidas').doc(previa.compartida), datosPublicos(Object.assign({}, previa, jersey)));
+    lote.commit()
       .then(function() {
         saveBtn.disabled = false;
         saveBtn.textContent = 'Guardar pieza';
@@ -1077,6 +1081,7 @@ function openDetail(id) {
     + '<div class="s">'+escHtml(j.modelo||'—')+(j.mangas?' · Manga '+escHtml(j.mangas.toLowerCase()):'')+'</div></div>'
     + plaqueta + provBox + urlBox;
 
+  pintarCompartir(j);
   document.getElementById('detailOverlay').classList.add('open');
   document.addEventListener('keydown', detailKey);
 }
@@ -1103,7 +1108,10 @@ function deleteCurrent() {
   if (!confirm('¿Eliminar "' + currentDetailId + '"? Esta acción no se puede deshacer.')) return;
   var id = currentDetailId;
   closeDetail();
-  fs.collection('camisetas').doc(id).delete()
+  var borrada = db.find(function(x) { return x.id === id; }), lote = fs.batch();
+  lote.delete(fs.collection('camisetas').doc(id));
+  if (borrada && borrada.compartida) lote.delete(fs.collection('compartidas').doc(borrada.compartida));
+  lote.commit()
     .then(function() { showToast('info', 'Camiseta eliminada'); loadDB(); })
     .catch(function(e) { showToast('error', 'Error al eliminar'); });
 }
@@ -1489,26 +1497,75 @@ function renderJugadores() {
   }
 }
 
-// ── WHATSAPP ──
-function shareWhatsApp(id) {
+// ── COMPARTIR ──
+// Al compartir se copia a "compartidas" solo lo público de esa camiseta, con un código imposible de adivinar.
+// Nunca van el valor, la procedencia ni las fotos originales (pueden traer la ubicación GPS del celular).
+function fotosPublicas(j) {
+  var e = j.estudio;
+  return e && Array.isArray(e.fotos) && JSON.stringify(e.originales) === JSON.stringify(j.photos) ? e.fotos : [];
+}
+function datosPublicos(j) {
+  var d = { fotos: fotosPublicas(j) };
+  ['anio','modelo','version','edicionEspecial','edicionDesc','talle','mangas','torneo','estado','jugador','numero','fechaPartido']
+    .forEach(function(k) { d[k] = j[k] || ''; });
+  return d;
+}
+function nuevoCodigo() {
+  var b = new Uint8Array(16);
+  crypto.getRandomValues(b);
+  return Array.prototype.map.call(b, function(x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+}
+function pintarCompartir(j) {
+  var btn = document.getElementById('SHARE_BTN'), info = document.getElementById('shareInfo');
+  btn.disabled = false;
+  btn.innerHTML = ICONS.whatsapp + '<span>' + (j.compartida ? 'Enviar por WhatsApp' : 'Compartir ficha') + '</span>';
+  info.style.display = j.compartida ? 'block' : 'none';
+  info.innerHTML = j.compartida
+    ? 'Esta ficha está compartida: quien tenga el link la ve, sin precio ni procedencia.' + (fotosPublicas(j).length ? '' : ' <b>Va sin fotos</b> porque todavía no tiene las de estudio.')
+      + ' <button type="button" onclick="dejarDeCompartir(\'' + escHtml(j.id) + '\')" style="background:none;border:none;padding:8px 0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Dejar de compartir</button>'
+    : '';
+}
+function compartir(id) {
   var j = db.find(function(x) { return x.id === id; });
   if (!j) return;
-  var shareUrl = BASE_URL + 'share.html?uid=' + encodeURIComponent(id);
-  var lines = [];
-  lines.push('🏆 ColecciónCAP — Peñarol');
-  lines.push('');
-  lines.push(j.id);
+  if (j.compartida) { shareWhatsApp(j); return; }
+  var codigo = nuevoCodigo(), btn = document.getElementById('SHARE_BTN'), lote = fs.batch();
+  btn.disabled = true;
+  btn.innerHTML = '<span>Preparando link…</span>';
+  lote.set(fs.collection('compartidas').doc(codigo), datosPublicos(j));
+  lote.update(fs.collection('camisetas').doc(id), { compartida: codigo });
+  lote.commit().then(function() {
+    j.compartida = codigo;
+    showToast('success', 'Link listo');
+  }).catch(function(e) {
+    showToast('error', 'No se pudo compartir: ' + e.message);
+  }).then(function() { if (currentDetailId === id) pintarCompartir(j); });
+}
+function dejarDeCompartir(id) {
+  var j = db.find(function(x) { return x.id === id; });
+  if (!j || !j.compartida) return;
+  var lote = fs.batch();
+  lote.delete(fs.collection('compartidas').doc(j.compartida));
+  lote.update(fs.collection('camisetas').doc(id), { compartida: firebase.firestore.FieldValue.delete() });
+  lote.commit().then(function() {
+    delete j.compartida;
+    showToast('info', 'El link dejó de funcionar');
+    if (currentDetailId === id) pintarCompartir(j);
+  }).catch(function(e) { showToast('error', 'No se pudo quitar: ' + e.message); });
+}
+function shareWhatsApp(j) {
+  var lines = ['🏆 ColecciónCAP — Peñarol', ''];
   if (j.anio) lines.push('Año: ' + j.anio);
   if (j.modelo) lines.push('Marca: ' + j.modelo);
   if (j.version) lines.push('Versión: ' + j.version);
   if (j.torneo) lines.push('Torneo: ' + j.torneo);
   if (j.jugador) lines.push('Jugador: ' + (j.numero ? '#' + j.numero + ' ' : '') + j.jugador);
-  if (j.talle) lines.push('Talle: ' + j.talle + ' · ' + j.mangas);
+  if (j.talle) lines.push('Talle: ' + j.talle + (j.mangas ? ' · ' + j.mangas : ''));
   if (j.estado) lines.push('Estado: ' + j.estado);
-  lines.push('');
-  lines.push('Ver ficha: ' + shareUrl);
-  var text = encodeURIComponent(lines.join('\n'));
-  window.open('https://wa.me/?text=' + text, '_blank');
+  lines.push('', 'Ver ficha: ' + BASE_URL + 'web/ficha.html?f=' + j.compartida);
+  window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  // Se actualiza la copia por si la ficha o las fotos cambiaron desde la última vez.
+  fs.collection('compartidas').doc(j.compartida).set(datosPublicos(j)).catch(function(e) { console.error(e); });
 }
 
 // ── INIT ──
