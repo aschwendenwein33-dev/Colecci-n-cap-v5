@@ -243,7 +243,7 @@ function verPieza(id){
     el('div',{},el('h1',{},t),el('p',{class:'sub'},subtitulo(j)),
       el('dl',{class:'datos'},fila('Versión',j.version),fila('Marca',j.modelo),fila('Torneo',j.torneo),fila('Fecha del partido',fecha),fila('Talle',j.talle),fila('Mangas',j.mangas),fila('Estado',j.estado),fila('Edición especial',especial),fila('ID',j.id)),
       reservado,
-      el('div',{class:'acciones'},cambiar,el('a',{class:'boton',href:APP+'?uid='+encodeURIComponent(j.id),target:'_blank',rel:'noopener'},'Editar en la app'))),window.Historia1891?Historia1891.seccion(j):null);
+      el('div',{class:'acciones'},cambiar,el('a',{class:'boton',href:APP+'?uid='+encodeURIComponent(j.id),target:'_blank',rel:'noopener'},'Editar en la app')))),window.Historia1891?Historia1891.seccion(j):null);
 }
 
 function verJugadores(){
