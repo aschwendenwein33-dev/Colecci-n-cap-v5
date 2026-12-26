@@ -2,1648 +2,307 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<link rel="manifest" href="manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ColecciónCAP">
-<link rel="apple-touch-icon" href="icono.png">
-<meta name="theme-color" content="#FFCB05">
-<title>ColecciónCAP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Colección privada.">
+<title>Colección CAP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Poppins:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Poppins:wght@900&display=swap">
 <style>
-/* ── TOKENS ── */
-:root{
-  --bg:#0C0B0A;
-  --bg-bar:#0F0E0C;
-  --bg-canvas:#171613;
-  --surface:#141311;
-  --cell:#121110;
-  --border-strong:#24221d;
-  --border:#2b2924;
-  --border-dashed:#33302a;
-  --divider:#201f1b;
-  --gold:#FFCB05;
-  --gold-dim:#6b5a12;
-  --gold-border:#4a3f10;
-  --gold-wash:rgba(255,203,5,0.07);
-  --text:#EDE8DF;
-  --text-2:#cfcabf;
-  --text-3:#9b978d;
-  --label:#7d786d;
-  --muted:#6e6a61;
-  --ph-text:#5b574f;
-  --danger:#c96a6a;
-  --danger-dim:#8f5a5a;
-  --success:#8fae86;
-  --radius-sm:6px;
-  --radius-md:10px;
-  --radius-lg:12px;
-  --radius-xl:999px;
-  --font-head:'Poppins',sans-serif;
-  --font-mono:'IBM Plex Mono',monospace;
-  --font-body:'Archivo',sans-serif;
+:root{--negro:#0C0B0A;--fondo:#050505;--campo:#171613;--borde:#5b574f;--oro:#FFCB05;--texto:#EDE8DF;--texto2:#cfcabf;--texto3:#a39f94}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--negro);color:var(--texto);font-family:Archivo,sans-serif;font-size:16px;line-height:1.45}
+h1,h2,p,dl,dd{margin:0}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--borde);border-radius:3px;background:transparent;font-weight:600;text-decoration:none;color:var(--texto);cursor:pointer}
+.boton:hover{border-color:var(--oro);color:var(--oro)}
+.boton[aria-pressed=true],.boton.lleno{background:var(--oro);border-color:var(--oro);color:var(--negro)}
+.boton.lleno:hover{background:#ffd93d}
+.boton:disabled{opacity:.6;cursor:wait}
+
+/* Portada */
+.portada{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--fondo);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(24px,3.4vw,52px) clamp(24px,4.4vw,68px)}
+.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%}
+.portada picture{display:contents}.portada source{display:none}
+.portada>*:not(picture){position:relative}
+.portada .aviso{font-size:17px;font-weight:600}
+.portada h1{font-family:Poppins,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
+.portada h1 span{display:block}
+.portada .l1{font-size:clamp(46px,7.1vw,128px);line-height:1}
+.portada .l2{margin-left:-.04em;font-size:clamp(130px,21.5vw,390px);line-height:.8}
+.entrar{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:clamp(28px,3vw,44px)}
+.entrar .boton{min-height:60px;padding:0 34px;font-size:18px;font-weight:700}
+.entrar p{font-size:19px}
+.mensaje{flex-basis:100%;max-width:36em;font-size:16px!important;background:var(--negro);padding:12px 16px;border-radius:3px}
+.mensaje:empty{display:none}
+@media (max-aspect-ratio:3/4){
+ .portada .aviso{align-self:flex-start;background:var(--negro);padding:6px 12px;border-radius:3px;font-size:15px}
+ .portada img{object-position:50% 0}
+ .portada .l1{font-size:13.6vw}.portada .l2{font-size:40.5vw}
+ .entrar .boton{width:100%}.entrar p{order:-1}
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg-canvas)}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
-.mono{font-family:var(--font-mono)}
-.hnum{font-family:var(--font-head);font-weight:900;letter-spacing:0.01em}
 
-/* ── SHELL ── */
-.shell{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 0 90px}
-@media(min-width:900px){.shell{max-width:1320px}}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--divider)}
-.topbar-brand{display:flex;align-items:center;gap:12px}
-.wordmark{color:var(--text);display:block}
-.topbar-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;margin-top:4px}
-.topbar-actions{display:flex;gap:8px;align-items:center}
-.icon-btn{width:38px;height:38px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s;flex-shrink:0}
-.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
-.icon-btn svg{width:17px;height:17px}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:var(--radius-md);border:none;font-family:var(--font-body);font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;white-space:nowrap}
-.btn svg{width:15px;height:15px}
-.btn-gold{background:var(--gold);color:var(--bg)}
-.btn-gold:hover{background:#ffe066;box-shadow:0 4px 18px rgba(255,203,5,0.25);transform:translateY(-1px)}
-.btn-outline{background:transparent;color:var(--text-2);border:1px solid var(--border)}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-.btn-ghost{background:var(--surface);color:var(--text-3);border:1px solid var(--border)}
-.btn-ghost:hover{color:var(--text);border-color:#454138}
-.btn-danger{background:rgba(201,106,106,0.1);color:var(--danger);border:1px solid rgba(201,106,106,0.25)}
-.btn-danger:hover{background:rgba(201,106,106,0.18)}
-.btn-sm{padding:8px 14px;font-size:12px;border-radius:var(--radius-sm)}
-.btn-block{width:100%;justify-content:center}
-.btn-square{width:44px;height:44px;padding:0;justify-content:center;border-radius:var(--radius-md)}
-.btn-square svg{width:17px;height:17px}
+/* Interior */
+.raya{height:14px;background:repeating-linear-gradient(90deg,var(--oro) 0 28px,var(--negro) 28px 56px)}
+.marco{max-width:1320px;margin:0 auto;padding:28px clamp(20px,4vw,48px) 72px}
+.cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;margin-bottom:36px}
+.marca{font-family:Poppins,sans-serif;font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;text-decoration:none;color:var(--texto)}
+.marca b{color:var(--oro);font-weight:900}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}
+nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--texto);text-decoration:none;cursor:pointer;font-weight:600}
+nav a:hover,nav button:hover,nav a[aria-current]{color:var(--oro)}
+.controles{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.controles input,.controles select{min-height:48px;padding:0 16px;background:var(--campo);border:1px solid var(--borde);border-radius:3px;font-size:16px}
+.controles input{flex:1 1 260px;min-width:0}
+.controles input::placeholder{color:var(--texto3)}
+.filtros{display:flex;flex-wrap:wrap;gap:12px}
+.cuenta{margin-bottom:28px;color:var(--texto2)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:40px 24px;list-style:none;margin:0;padding:0}
+@media (max-width:640px){.grilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
+.pieza{display:block;color:inherit;text-decoration:none}
+.foto{display:grid;place-items:center;aspect-ratio:4/5;background:#24221d;border-radius:3px;overflow:hidden;color:var(--texto2);font-weight:600}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .35s ease}
+.pieza:hover .foto img{transform:scale(1.03)}
+.pieza h2{margin-top:12px;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.pieza:hover h2{color:var(--oro)}
+.pieza p{color:var(--texto2);font-size:15px;overflow-wrap:anywhere}
+.vacio{padding:56px 0;font-size:19px;color:var(--texto2);max-width:36em}
+.vacio .boton{margin-top:20px}
 
-/* ── NAV ── */
-.nav{display:flex;gap:4px;background:var(--surface);border-radius:12px;padding:4px;margin:16px 20px 0;border:1px solid var(--border-strong)}
-.nav-item{flex:1;padding:10px 6px;border-radius:8px;border:none;background:transparent;color:var(--muted);font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.nav-item svg{width:16px;height:16px}
-.nav-item.active{background:var(--cell);color:var(--gold)}
-.panel{display:none;padding:0 20px}
-.panel.active{display:block}
+.ficha{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:24px}
+@media (max-width:820px){.ficha{grid-template-columns:minmax(0,1fr)}}
+.grande{display:grid;place-items:center;width:100%;min-height:320px;background:#171613;border-radius:3px;overflow:hidden;color:var(--texto2)}
+.grande img{display:block;width:100%;max-height:78vh;object-fit:contain}
+.tiras{display:flex;gap:12px;margin-top:12px}
+.tiras button{width:84px;height:104px;padding:0;border:2px solid transparent;border-radius:3px;overflow:hidden;background:#24221d;cursor:pointer}
+.tiras button[aria-pressed=true]{border-color:var(--oro)}
+.tiras img{width:100%;height:100%;object-fit:cover}
+.ficha h1{font-family:Poppins,sans-serif;font-weight:900;font-size:clamp(34px,4.4vw,60px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.ficha .sub{margin-top:12px;font-size:20px;color:var(--oro);font-weight:600}
+.datos{margin-top:28px;border-top:1px solid #3a372f}
+.datos div{display:flex;justify-content:space-between;gap:24px;padding:13px 0;border-bottom:1px solid #3a372f}
+.datos dt{color:var(--texto2)}
+.datos dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
+details{margin-top:28px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--oro)}
+.nota{margin-top:14px;white-space:pre-line;max-width:60ch;color:var(--texto2)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
-/* ── COLECCIÓN HEADER ── */
-.coleccion-hero{margin:16px 20px 0;border-radius:16px;overflow:hidden;background-image:linear-gradient(180deg,rgba(12,11,10,0.55) 0%,rgba(12,11,10,0.9) 68%,var(--bg) 100%),url('assets/estadio.png');background-size:cover,140% auto;background-position:center,center 20%;background-repeat:no-repeat;padding:22px 20px 20px;display:flex;flex-direction:column;gap:16px}
-.coleccion-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.hero-brand .wordmark{width:170px}
-.hero-brand-tag{font-family:var(--font-mono);font-size:9px;letter-spacing:0.16em;color:var(--gold);margin-top:7px;text-transform:uppercase}
-.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat-cell{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:11px 13px}
-.stat-cell .v{font-family:var(--font-head);font-weight:900;font-size:22px;line-height:1;color:var(--text)}
-.stat-cell .v.gold{color:var(--gold)}
-.stat-cell .l{font-family:var(--font-mono);font-size:8px;letter-spacing:0.16em;color:var(--label);text-transform:uppercase;margin-top:5px}
-.search-row{display:flex;gap:8px;align-items:center}
-.search-pill{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-xl);padding:9px 14px}
-.search-pill svg{width:15px;height:15px;color:var(--muted);flex-shrink:0}
-.search-pill input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:var(--font-body);font-size:13px}
-.search-pill input::placeholder{color:var(--muted)}
-.chip-row{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;border-radius:var(--radius-xl);padding:7px 12px;border:1px solid var(--border);color:var(--text-3);background:transparent;cursor:pointer;transition:all .15s;white-space:nowrap}
-.chip.active{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:500}
-.chip:hover:not(.active){border-color:var(--gold-border);color:var(--gold)}
-.filter-panel{display:none;gap:10px;flex-wrap:wrap;padding:12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);margin-top:2px}
-.filter-panel.open{display:flex}
-.filter-panel select{flex:1;min-width:150px}
-
-/* ── FORM CONTROLS ── */
-input,select,textarea{width:100%;padding:11px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);color:var(--text);font-family:var(--font-body);font-size:14px;outline:none;transition:border-color .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-select option{background:var(--surface)}
-textarea{resize:vertical;min-height:80px}
-input.invalid,select.invalid{border-color:var(--danger-dim)}
-
-/* ── TIMELINE / LIST ── */
-.timeline{display:flex;flex-direction:column;padding-top:22px}
-.year-head{display:flex;align-items:center;gap:12px;padding:12px 0 14px;position:sticky;top:0;z-index:5;background:var(--bg)}
-.year-head .y{font-family:var(--font-head);font-weight:900;font-size:20px;color:var(--gold);white-space:nowrap}
-.year-head .rule{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--border-dashed) 0 4px,transparent 4px 8px)}
-.year-head .cnt{font-family:var(--font-mono);font-size:10px;color:var(--muted);white-space:nowrap}
-.year-group-cards{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:20px}
-@media(min-width:720px){.year-group-cards{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1120px){.year-group-cards{grid-template-columns:repeat(3,1fr)}}
-
-.jcard{display:flex;gap:14px;padding:12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);cursor:pointer;transition:all .2s;position:relative}
-.jcard:hover{border-color:var(--gold);transform:translateY(-2px)}
-.jcard-thumb{width:96px;height:118px;border-radius:var(--radius-md);flex:none;overflow:hidden;background:repeating-linear-gradient(90deg,#1b1a17 0 12px,#0f0e0c 12px 24px);border:1px solid var(--border-strong);position:relative}
-.jcard-thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-.jcard-thumb .ph-lbl{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:var(--font-mono);font-size:7px;letter-spacing:0.1em;color:var(--ph-text)}
-.jcard-body{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
-.jcard-id{font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jcard-title{font-family:var(--font-head);font-weight:900;font-size:17px;line-height:1.08;text-transform:uppercase;color:var(--text)}
-.jcard-player{display:flex;align-items:baseline;gap:7px;margin-top:1px}
-.jcard-player .num{font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--gold);line-height:1}
-.jcard-player .name{font-size:13px;font-weight:600;color:var(--text)}
-.jcard-tags{display:flex;gap:5px;flex-wrap:wrap}
-.jcard-tags span{font-family:var(--font-mono);font-size:8px;border:1px solid var(--border);border-radius:4px;padding:3px 6px;color:var(--text-3)}
-.jcard-tags span.auth{border-color:var(--gold-border);color:var(--gold)}
-.jcard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
-.jcard-foot .val{font-family:var(--font-mono);font-size:11px;color:var(--text)}
-.jcard-foot .est{font-family:var(--font-mono);font-size:9px;color:var(--label)}
-.jcard-nfc{position:absolute;top:8px;right:8px;background:rgba(12,11,10,0.85);border:1px solid var(--gold-border);border-radius:6px;padding:3px 7px;font-size:9px;font-family:var(--font-mono);color:var(--gold);display:flex;align-items:center;gap:3px}
-.jcard-nfc svg{width:9px;height:9px}
-
-.empty{text-align:center;padding:70px 20px;color:var(--muted);font-family:var(--font-mono);font-size:13px}
-.empty svg{width:46px;height:46px;margin-bottom:14px;opacity:.35;color:var(--muted)}
-
-/* ── MODALS ── */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.82);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:20px 16px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s}
-.overlay.open{opacity:1;pointer-events:all}
-.modal{background:var(--bg);border:1px solid var(--border-strong);border-radius:20px;width:100%;max-width:640px;transform:translateY(20px);transition:transform .25s;margin:auto;overflow:hidden}
-.overlay.open .modal{transform:translateY(0)}
-.modal-simple{background:var(--surface);padding:26px}
-.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.modal-title{font-family:var(--font-head);font-weight:900;font-size:22px;text-transform:uppercase;color:var(--text)}
-@media(min-width:720px){.modal-detail{max-width:760px}.modal-form{max-width:820px}}
-
-/* Detail modal (cédula) */
-.cedula-hero{height:230px;position:relative;flex:none;background:repeating-linear-gradient(90deg,#201e1a 0 22px,#100f0d 22px 44px)}
-.cedula-hero img{width:100%;height:100%;object-fit:cover;display:block}
-.cedula-hero-bar{z-index:2;position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
-.cedula-back{width:34px;height:34px;border-radius:999px;background:rgba(12,11,10,0.75);border:1px solid var(--border-dashed);display:flex;align-items:center;justify-content:center;color:var(--text);cursor:pointer}
-.cedula-back svg{width:15px;height:15px}
-.cedula-idbadge{font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--gold);background:rgba(12,11,10,0.75);border:1px solid var(--gold-border);border-radius:999px;padding:7px 11px;display:flex;align-items:center;gap:5px}
-.cedula-idbadge svg{width:10px;height:10px}
-.cedula-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
-.cedula-dots span{width:20px;height:3px;background:var(--border-dashed);border-radius:2px;cursor:pointer}
-.cedula-dots span.on{background:var(--gold)}
-.cedula-body{padding:20px;display:flex;flex-direction:column;gap:16px}
-.cedula-title .k{font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;color:var(--gold);text-transform:uppercase}
-.cedula-title .t{font-family:var(--font-head);font-weight:900;font-size:26px;text-transform:uppercase;color:var(--text);margin-top:7px;line-height:1.05}
-.cedula-title .s{font-size:13px;color:var(--text-3);margin-top:6px}
-.plaqueta{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border-strong);border:1px solid var(--border-strong);border-radius:var(--radius-lg);overflow:hidden}
-.plaqueta > div{background:var(--cell);padding:11px 13px}
-.plaqueta .lbl{font-family:var(--font-mono);font-size:8px;letter-spacing:0.14em;color:var(--label);text-transform:uppercase}
-.plaqueta .val{font-size:15px;font-weight:700;color:var(--text);margin-top:4px}
-.plaqueta .valwide{grid-column:span 2;display:flex;align-items:center;justify-content:space-between}
-.plaqueta .valwide .val{font-family:var(--font-head);font-weight:900;font-size:21px;color:var(--gold);margin-top:4px}
-.cedula-box{border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:13px;display:flex;flex-direction:column;gap:8px}
-.cedula-box .lbl{font-family:var(--font-mono);font-size:8px;letter-spacing:0.14em;color:var(--label);text-transform:uppercase}
-.cedula-box p{font-size:13px;line-height:1.55;color:var(--text-2)}
-.nfc-url-box{display:flex;gap:8px;align-items:center;border:1px solid var(--gold-border);background:var(--gold-wash);border-radius:var(--radius-lg);padding:11px 13px}
-.nfc-url-box svg{width:12px;height:12px;flex-shrink:0;vertical-align:-1px}
-.nfc-url-box .u{font-family:var(--font-mono);font-size:10px;color:var(--gold);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px}
-.nfc-url-box button{flex-shrink:0;font-family:var(--font-mono);font-size:9px;letter-spacing:0.08em;color:var(--bg);background:var(--gold);border:none;border-radius:var(--radius-sm);padding:6px 10px;cursor:pointer}
-.nfc-url-box button.copied{background:var(--success)}
-.cedula-actions{display:flex;gap:8px;padding:16px 20px 20px;border-top:1px solid var(--divider);background:var(--bg-bar)}
-
-/* Lightbox */
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.96);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
-.lightbox.open{opacity:1;pointer-events:all}
-.lightbox-img{max-width:95vw;max-height:90vh;object-fit:contain;border-radius:8px;user-select:none}
-.lightbox-close,.lightbox-prev,.lightbox-next{position:absolute;background:rgba(255,255,255,0.08);border:1px solid var(--border-dashed);border-radius:999px;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.lightbox-close{z-index:2;top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));width:52px;height:52px;background:rgba(12,11,10,0.85);border-color:#8a857a}
-.lightbox-prev,.lightbox-next{top:50%;transform:translateY(-50%);width:44px;height:44px}
-.lightbox-prev{left:12px}.lightbox-next{right:12px}
-.lightbox-close:hover,.lightbox-prev:hover,.lightbox-next:hover{background:rgba(255,255,255,0.18)}
-.lightbox-close svg{width:22px;height:22px}
-.lightbox-prev svg,.lightbox-next svg{width:16px;height:16px}
-.lightbox-counter{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.6)}
-
-/* ── FORM (alta de pieza) ── */
-.form-body{padding:20px;display:flex;flex-direction:column;gap:18px;max-height:70vh;overflow-y:auto}
-.f-label{font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--label);text-transform:uppercase;display:block;margin-bottom:8px}
-.f-group{display:flex;flex-direction:column}
-.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:560px){.form-2col{grid-template-columns:1fr}}
-@media(min-width:820px){.form-body{max-height:none}}
-.seg-row{display:flex;gap:7px;flex-wrap:wrap}
-.seg-opt{flex:1;min-width:56px;text-align:center;border:1px solid var(--border);color:var(--text-2);border-radius:var(--radius-md);padding:11px 8px;font-size:13px;cursor:pointer;transition:all .15s;background:transparent;font-family:var(--font-body)}
-.seg-opt:hover{border-color:var(--gold-border)}
-.seg-opt.selected{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
-.chip-select-row{display:flex;gap:6px;flex-wrap:wrap}
-.underline-field{border-bottom:1px solid var(--border);padding-bottom:9px}
-.underline-field input{border:none;background:none;padding:0;font-size:15px;color:var(--text)}
-.underline-field input:focus{border:none}
-.photo-drop{border:2px dashed var(--border);border-radius:var(--radius-lg);padding:18px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s;background:var(--surface)}
-.photo-drop:hover{border-color:var(--gold);background:var(--gold-wash)}
-.photo-drop svg{width:26px;height:26px;color:var(--muted);flex-shrink:0}
-.photos-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.photo-slot{aspect-ratio:3/4;border:1px dashed var(--border-dashed);border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;position:relative;background:repeating-linear-gradient(90deg,#1b1a17 0 10px,#0f0e0c 10px 20px)}
-.photo-slot.empty{background:none;border-style:dashed}
-.photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.photo-slot .ph-lbl{font-size:10px;color:var(--ph-text);font-family:var(--font-mono);z-index:1}
-.photo-slot .ph-icon{font-size:18px;z-index:1;color:var(--muted)}
-.photo-del{position:absolute;top:5px;right:5px;z-index:2;width:22px;height:22px;border-radius:6px;background:rgba(0,0,0,0.8);border:none;color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center}
-.photo-del svg{width:11px;height:11px}
-.photo-slot:hover .photo-del{display:flex}
-.upload-progress{margin-top:10px;background:var(--surface);border-radius:8px;padding:10px 14px;display:none}
-.upload-progress.show{display:block}
-.progress-bar{height:4px;background:var(--border);border-radius:2px;margin-top:6px;overflow:hidden}
-.progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .3s;width:0%}
-.form-actions{display:flex;gap:10px;padding:16px 20px 20px;border-top:1px solid var(--divider);background:var(--bg-bar)}
-
-/* ── DATOS (estadísticas) ── */
-.datos-head{padding:22px 0 6px}
-.datos-head .t{font-family:var(--font-head);font-weight:900;font-size:24px;text-transform:uppercase;color:var(--text)}
-.datos-head .s{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;color:var(--gold);margin-top:6px;text-transform:uppercase}
-.datos-grid{display:grid;grid-template-columns:1fr;gap:16px;padding:16px 0 30px}
-@media(min-width:860px){.datos-grid{grid-template-columns:1fr 1fr}}
-.dblock{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:18px}
-.dblock.full{grid-column:1/-1}
-.dblock-title{font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--label);text-transform:uppercase;margin-bottom:14px}
-.totals-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-strong);border:1px solid var(--border-strong);border-radius:var(--radius-lg);overflow:hidden}
-.totals-strip > div{background:var(--cell);padding:15px 12px;text-align:center}
-.totals-strip .v{font-family:var(--font-head);font-weight:900;font-size:24px;color:var(--gold);line-height:1}
-.totals-strip .l{font-family:var(--font-mono);font-size:8px;letter-spacing:0.14em;color:var(--label);margin-top:6px;text-transform:uppercase}
-.bar-chart{height:110px;display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding-bottom:2px}
-.bar-chart .bcol{flex:1;min-width:22px;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;cursor:pointer}
-.bar-chart .bcol .b{width:100%;background:var(--gold-dim);border-radius:3px 3px 0 0;transition:height .4s ease}
-.bar-chart .bcol.top .b{background:var(--gold)}
-.bar-chart .bcol .yl{font-family:var(--font-mono);font-size:8px;color:var(--label)}
-.pv-row{display:flex;flex-direction:column;gap:6px}
-.pv-row .top{display:flex;justify-content:space-between;font-size:13px;color:var(--text)}
-.pv-row .top .n{font-family:var(--font-mono);font-size:11px;color:var(--text-3)}
-.pv-rail{height:6px;background:var(--divider);border-radius:3px;overflow:hidden}
-.pv-fill{height:100%;background:var(--gold)}
-.pv-fill.dim{background:var(--gold-dim)}
-.pv-block{display:flex;flex-direction:column;gap:9px}
-.two-col-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.mini-list{display:flex;flex-direction:column;gap:7px;font-family:var(--font-mono);font-size:12px;color:var(--text-2)}
-.mini-list .row{display:flex;justify-content:space-between;border-bottom:1px solid var(--divider);padding-bottom:6px}
-.mini-list .row:last-child{border-bottom:none;padding-bottom:0}
-.mini-list .row span:last-child{color:var(--text)}
-.gap-card{border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:14px;display:flex;align-items:center;gap:13px}
-.gap-card .n{font-family:var(--font-head);font-weight:900;font-size:26px;color:var(--gold);line-height:1;flex-shrink:0}
-.gap-card p{font-size:12px;color:var(--text-3);line-height:1.4}
-.gap-card p b{color:var(--text)}
-.brand-strip{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--font-mono);font-size:10px}
-.brand-strip > div{flex:1;min-width:78px;border-radius:6px;padding:9px 8px;border:1px solid var(--border);color:var(--text-3)}
-.brand-strip > div.top{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
-.top-list{display:flex;flex-direction:column;gap:9px}
-.top-list .row{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--divider);padding-bottom:8px;cursor:pointer}
-.top-list .row:last-child{border-bottom:none;padding-bottom:0}
-.top-list .row .n{font-family:var(--font-head);font-weight:900;font-size:15px;color:var(--gold);width:24px;flex-shrink:0}
-.top-list .row .nm{flex:1;font-size:13px;color:var(--text)}
-.top-list .row .nm span{color:var(--muted)}
-.top-list .row .v{font-family:var(--font-mono);font-size:11px;color:var(--text-2)}
-.year-select{margin-top:2px}
-
-/* ── JUGADORES ── */
-.jug-list{display:flex;flex-direction:column;padding-top:6px}
-.jug-row{display:flex;align-items:center;gap:16px;padding:15px 0;border-top:1px solid var(--divider);cursor:pointer;transition:background .15s}
-.jug-row:hover{background:rgba(255,255,255,0.02)}
-.jug-row .num{font-family:var(--font-head);font-weight:900;font-size:34px;color:var(--gold);width:52px;flex-shrink:0;line-height:1}
-.jug-row .info{flex:1;min-width:0}
-.jug-row .name{font-size:16px;font-weight:700;color:var(--text)}
-.jug-row .meta{font-family:var(--font-mono);font-size:9px;color:var(--label);margin-top:4px;text-transform:uppercase}
-.jug-thumb{width:32px;height:40px;border-radius:5px;flex-shrink:0;background:repeating-linear-gradient(90deg,#201e1a 0 6px,#100f0d 6px 12px);border:1px solid var(--border-strong);overflow:hidden}
-.jug-thumb img{width:100%;height:100%;object-fit:cover}
-.callout{margin-top:20px;border:1px dashed var(--border-dashed);border-radius:var(--radius-lg);padding:15px;display:flex;flex-direction:column;gap:6px}
-.callout .k{font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase}
-.callout p{font-size:13px;color:var(--text-3);line-height:1.5}
-.dupe-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.dupe-card{flex:1;min-width:130px;border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:12px}
-.dupe-card .n{font-family:var(--font-head);font-weight:900;font-size:26px;color:var(--gold);line-height:1}
-.dupe-card .who{font-size:11px;color:var(--text-3);margin-top:6px;line-height:1.4}
-
-/* ── NFC TAB ── */
-.nfc-panel{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:22px;margin-top:20px}
-.nfc-panel-title{font-family:var(--font-head);font-weight:900;font-size:18px;text-transform:uppercase;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:9px}
-.nfc-zone{border:2px dashed var(--border);border-radius:var(--radius-lg);padding:26px 20px;text-align:center;cursor:pointer;transition:all .25s;margin-bottom:16px}
-.nfc-zone:hover,.nfc-zone.scanning{border-color:var(--gold);background:var(--gold-wash)}
-.nfc-zone.scanning{animation:nfc-pulse 1.5s ease-in-out infinite}
-@keyframes nfc-pulse{0%,100%{box-shadow:0 0 0 rgba(255,203,5,0)}50%{box-shadow:0 0 22px rgba(255,203,5,0.18)}}
-.nfc-zone svg{width:34px;height:34px;color:var(--gold);margin-bottom:10px}
-.nfc-lbl{font-size:14px;font-weight:600;color:var(--text)}
-.nfc-hint{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:4px}
-.ios-guide{background:var(--gold-wash);border:1px solid var(--gold-border);border-radius:var(--radius-md);padding:16px}
-.ios-guide-title{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:12px}
-.ios-steps{display:flex;flex-direction:column;gap:8px}
-.ios-step{display:flex;gap:10px;align-items:flex-start}
-.ios-step-num{width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--bg);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:var(--font-mono)}
-.ios-step-text{font-size:12px;line-height:1.5;color:var(--text-3)}
-
-/* ── TOAST ── */
-#toast{position:fixed;bottom:24px;right:20px;padding:12px 18px;border-radius:var(--radius-md);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;transform:translateY(70px);opacity:0;transition:all .28s;z-index:9999;min-width:220px;max-width:320px;box-shadow:0 6px 28px rgba(0,0,0,0.5);font-family:var(--font-body)}
-#toast.show{transform:translateY(0);opacity:1}
-#toast.success{background:#10190f;border:1px solid var(--success);color:var(--success)}
-#toast.error{background:#1d0f0f;border:1px solid var(--danger);color:var(--danger)}
-#toast.info{background:#1c1808;border:1px solid var(--gold);color:var(--gold)}
-
-/* ── LOGIN / DENIED ── */
-.login-screen{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
-.login-screen.hidden{display:none}
-.login-bg{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(12,11,10,0.35) 0%,rgba(12,11,10,0.96) 78%,var(--bg) 100%),url('assets/estadio.png');background-size:cover,cover;background-position:center,center 30%}
-.login-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;padding:40px 32px 52px;gap:16px;text-align:center}
-.login-content .wordmark{width:220px}
-.login-sub{font-size:13px;color:var(--text-3);font-family:var(--font-mono);letter-spacing:0.18em;text-transform:uppercase}
-.login-divider{width:52px;height:2px;background:var(--gold);margin:2px 0}
-.login-btn{display:flex;align-items:center;gap:12px;padding:14px 28px;background:#fff;color:#2a2a2a;border:none;border-radius:12px;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(0,0,0,0.3);margin-top:8px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.4)}
-.login-footer{font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:rgba(237,232,223,0.3);padding-bottom:6px;text-transform:uppercase}
-.denied-screen{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center}
-.denied-screen.hidden{display:none}
-.denied-screen svg{width:48px;height:48px;color:var(--danger)}
-.denied-title{font-family:var(--font-head);font-weight:900;font-size:24px;color:var(--danger);text-transform:uppercase}
-.denied-text{font-size:13px;color:var(--text-3);font-family:var(--font-mono);line-height:1.7}
-
-/* ── DATOS: subpestañas ── */
-.datos-subs{padding-top:14px}
-.datos-subs .chip{min-height:44px;padding:0 18px;font-size:12px}
-.datos-grid{grid-template-columns:minmax(0,1fr)}
-@media(min-width:860px){.datos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.datos-grid>.totals-strip,.datos-grid>.datos-nota,.datos-grid>.btn{grid-column:1/-1}}
-.dblock{min-width:0}
-.dblock-title{font-size:12px;letter-spacing:.06em;color:var(--text-3);font-weight:500}
-.totals-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:700px){.totals-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.totals-strip .l{font-size:11px;letter-spacing:.06em;color:var(--text-3)}
-.datos-nota{font-size:13px;color:var(--text-3);line-height:1.5}
-.bar-chart{height:auto;min-height:170px;overflow:visible}
-.bar-chart .bcol{min-width:0;cursor:default;height:auto}
-.bar-chart .bn{font-family:var(--font-mono);font-size:12px;color:var(--text-2)}
-.bar-chart .bcol .yl{font-size:11px;color:var(--text-3)}
-.pv-row .top{gap:12px}.pv-row .top span:first-child{min-width:0;overflow-wrap:anywhere}.pv-row .top .n{white-space:nowrap;font-size:12px}
-.anios{display:flex;flex-wrap:wrap;gap:8px}
-.anios span{font-family:var(--font-mono);font-size:13px;color:var(--text-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 10px}
-.top-list button.row{width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid var(--divider);color:var(--text);font:inherit;text-align:left;align-items:center}
-.top-list .row .nm{min-width:0;overflow-wrap:anywhere}.top-list .row .v{white-space:nowrap;font-size:12px}
-
-/* ── CELULAR ── */
-.photo-slot:not(.empty) .ph-icon,.photo-slot:not(.empty) .ph-lbl{display:none}
-.nfc-panel-title svg{width:22px;height:22px;flex:none}
-.photos-row{grid-template-columns:repeat(3,minmax(0,1fr))}
-.form-2col>*,.f-group,.search-pill,.search-pill input,.stat-cell{min-width:0}
-.stat-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:359px){.topbar-tag{display:none}.topbar .btn-gold{padding:0 12px;font-size:12px}.stat-strip .stat-cell .v{font-size:16px}.search-pill{padding:0 10px}}
-.search-pill{padding:0 14px}.search-pill input{padding:12px 0;width:auto}
-@media(max-width:700px){
-  body{padding-bottom:env(safe-area-inset-bottom)}
-  .shell{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-  .topbar{padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));flex-wrap:nowrap}
-  .topbar-brand{min-width:0;flex:1 1 auto}.topbar-brand>div{min-width:0;max-width:150px;width:100%}.topbar-brand .wordmark svg{width:100%;height:auto}
-  .icon-btn{width:44px;height:44px}
-  .btn{min-height:44px}
-  .panel{padding:0 16px}
-  .nav{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;border-radius:0;border-width:1px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--bg-bar)}
-  .nav-item{min-height:52px;font-size:11px;letter-spacing:.02em;color:var(--text-3)}
-  .nav-item svg{width:20px;height:20px}
-  .coleccion-hero{margin:12px 0 0;padding:16px 14px;gap:14px}
-  .coleccion-hero-top{display:none}
-  .stat-cell{padding:10px 11px;min-width:0}.stat-cell .v{font-size:20px}.stat-cell .l{font-size:11px;letter-spacing:.02em;color:var(--text-3)}
-  .chip-row{gap:8px}.chip{display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.02em;padding:0 14px}
-  .coleccion-hero .chip-row{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}
-  .coleccion-hero .chip-row::-webkit-scrollbar{display:none}.chip{flex:none}
-  input,select,textarea,.search-pill input{font-size:16px}
-  .filter-panel select{min-width:100%}
-  .year-group-cards{grid-template-columns:minmax(0,1fr)}.jcard{min-width:0}
-  .jcard-nfc{display:none}
-  .jcard-id{font-size:11px;letter-spacing:.04em;color:var(--text-3)}.jcard-title{font-size:16px;overflow-wrap:anywhere}.jcard-player .name{font-size:14px}
-  .jcard-tags span{font-size:11px}.jcard-foot .val{font-size:13px}.jcard-foot .est{font-size:11px;color:var(--text-3)}
-  .year-head .cnt,.jug-row .meta,.datos-head .s,.hero-brand-tag,.topbar-tag{font-size:11px;letter-spacing:.05em}
-  .jug-row{gap:12px;min-height:64px}.jug-row .num{font-size:30px;width:46px}
-  .overlay{padding:0;align-items:stretch}
-  .modal{border:0;border-radius:0;max-width:none;min-height:100%;margin:0;display:flex;flex-direction:column}
-  .form-body{max-height:none;flex:1}
-  .form-actions,.cedula-actions{position:sticky;bottom:0;z-index:3;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-  .modal-form .modal-header{padding:calc(16px + env(safe-area-inset-top)) 16px 0!important;margin-bottom:6px}
-  .f-label{font-size:12px;letter-spacing:.04em;color:var(--text-3)}
-  .seg-opt{min-height:46px;padding:0 10px;flex:1 0 auto}
-  .photo-del{display:flex;width:32px;height:32px}
-  .cedula-hero{height:min(118vw,62vh)}.cedula-hero img{object-fit:contain;background:#1c1b19}
-  .cedula-hero-bar{top:calc(14px + env(safe-area-inset-top))}
-  .cedula-back{width:44px;height:44px}.cedula-idbadge{font-size:11px}
-  .cedula-dots{gap:0}.cedula-dots span{width:38px;height:28px;background:none;position:relative}
-  .cedula-dots span::after{content:'';position:absolute;left:6px;right:6px;bottom:4px;height:4px;border-radius:2px;background:#77736a}.cedula-dots span.on{background:none}.cedula-dots span.on::after{background:var(--gold)}
-  .cedula-body{flex:1}.cedula-title .k,.plaqueta .lbl,.cedula-box .lbl{font-size:11px;letter-spacing:.05em;color:var(--text-3)}.cedula-title .t{overflow-wrap:anywhere}
-  .btn-square{width:48px;height:48px}
-  #toast{left:16px;right:16px;max-width:none;bottom:calc(84px + env(safe-area-inset-bottom));pointer-events:none}
-}
+.historia{margin-top:48px;border-top:1px solid #3a372f;padding-top:28px}
+.historia h2{font-size:24px;line-height:1.2;margin-bottom:18px}
+.historia .dato{padding:0 0 22px;max-width:62ch}
+.historia strong{font-size:19px}
+.historia p{color:var(--texto2)}
+.historia a{display:inline-flex;align-items:center;min-height:44px;color:var(--oro);font-weight:600}
+.historia .fuente{font-size:14px;color:var(--texto3)}
+.jugadores{list-style:none;margin:0;padding:0;border-top:1px solid #3a372f}
+.jugadores a{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #3a372f;color:inherit;text-decoration:none}
+.jugadores a:hover{color:var(--oro)}
+.jugadores b{font-family:Poppins,sans-serif;font-weight:900;font-size:34px;line-height:1;color:var(--oro)}
+.jugadores strong{font-size:19px;overflow-wrap:anywhere}
+.jugadores span{color:var(--texto2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
-<div class="login-screen" id="loginScreen">
-  <div class="login-bg"></div>
-  <div class="login-content">
-    <div id="loginWordmark"></div>
-    <div class="login-sub">Historia aurinegra en camisetas</div>
-    <div class="login-divider"></div>
-    <button class="login-btn" onclick="signInGoogle()">
-      <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-      Iniciar sesión con Google
-    </button>
-    <div class="login-footer">Colección privada · acceso restringido</div>
+<main id="portada" class="portada">
+  <picture>
+    <source media="(max-aspect-ratio:3/4)" srcset="web/tela-celular.jpg">
+    <img src="web/tela-portada.jpg" alt="">
+  </picture>
+  <p class="aviso">Colección privada</p>
+  <div>
+    <h1><span class="l1">Colección</span><span class="l2">CAP</span></h1>
+    <div class="entrar">
+      <button type="button" class="boton lleno" id="entrar" disabled>Cargando…</button>
+      <p>Historia aurinegra en camisetas.</p>
+      <p class="mensaje" id="mensaje" role="status"></p>
+    </div>
+  </div>
+</main>
+
+<div id="interior" hidden>
+  <div class="raya" aria-hidden="true"></div>
+  <div class="marco">
+    <header class="cabeza">
+      <a class="marca" href="#/">Colección <b>CAP</b></a>
+      <nav aria-label="Principal">
+        <a href="#/" data-nav="camisetas">Camisetas</a>
+        <a href="#/jugadores" data-nav="jugadores">Jugadores</a>
+        <button type="button" id="salir">Salir</button>
+      </nav>
+    </header>
+    <main id="vista"></main>
   </div>
 </div>
 
-<!-- DENIED -->
-<div class="denied-screen hidden" id="deniedScreen">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/></svg>
-  <div class="denied-title">Acceso Denegado</div>
-  <div class="denied-text">Esta colección es privada.<br>No tenés permisos para acceder.</div>
-  <button class="btn btn-ghost" onclick="auth.signOut()">Cerrar sesión</button>
-</div>
-
-<div class="shell" id="appShell" style="display:none">
-  <header class="topbar">
-    <div class="topbar-brand">
-      <div id="topWordmark"></div>
-    </div>
-    <div class="topbar-actions">
-      <button class="icon-btn" onclick="openNFCScan()" title="Escanear NFC" id="ICON_NFC_BTN"></button>
-      <button class="btn btn-gold" onclick="openForm(null)" id="ICON_PLUS_BTN">Nueva pieza</button>
-    </div>
-  </header>
-
-  <nav class="nav">
-    <button class="nav-item active" data-tab="coleccion" onclick="switchTab('coleccion')" id="NAV_COLECCION"></button>
-    <button class="nav-item" data-tab="jugadores" onclick="switchTab('jugadores')" id="NAV_JUGADORES"></button>
-    <button class="nav-item" data-tab="estadisticas" onclick="switchTab('estadisticas')" id="NAV_DATOS"></button>
-    <button class="nav-item" data-tab="nfc" onclick="switchTab('nfc')" id="NAV_NFC"></button>
-  </nav>
-
-  <!-- COLECCIÓN -->
-  <div class="panel active" id="tab-coleccion">
-    <div class="coleccion-hero" id="coleccionHero"></div>
-    <div class="filter-panel" id="filterPanel">
-      <select id="filterEstado" onchange="renderColeccionList()">
-        <option value="">Todos los estados</option>
-        <option>Excelente</option><option>Muy bueno</option><option>Bueno</option><option>Regular</option>
-      </select>
-      <select id="sortBy" onchange="renderColeccionList()">
-        <option value="anio_asc">Ordenar: año (antiguo primero)</option>
-        <option value="anio_desc">Ordenar: año (nuevo primero)</option>
-        <option value="valor_desc">Ordenar: valor (mayor primero)</option>
-        <option value="valor_asc">Ordenar: valor (menor primero)</option>
-      </select>
-      <div style="display:flex;gap:6px;flex-shrink:0">
-        <button id="btnTimeline" class="btn btn-gold btn-sm" onclick="setVista('timeline')">Línea de tiempo</button>
-        <button id="btnGrid" class="btn btn-ghost btn-sm" onclick="setVista('grid')">Grilla simple</button>
-      </div>
-    </div>
-    <div id="coleccionView"></div>
-  </div>
-
-  <!-- JUGADORES -->
-  <div class="panel" id="tab-jugadores">
-    <div class="datos-head">
-      <div class="t">Jugadores</div>
-      <div class="s" id="jugadoresSubtitle">—</div>
-    </div>
-    <div id="jugadoresList"></div>
-  </div>
-
-  <!-- DATOS -->
-  <div class="panel" id="tab-estadisticas"><div id="statsDetail"></div></div>
-
-  <!-- NFC -->
-  <div class="panel" id="tab-nfc">
-    <div class="datos-head">
-      <div class="t">NFC / iOS</div>
-      <div class="s">Lector de chips y atajos</div>
-    </div>
-    <div class="nfc-panel">
-      <div class="nfc-panel-title" id="NFC_PANEL_TITLE"></div>
-      <div class="nfc-zone" id="nfcZone" onclick="toggleNFC()">
-        <div id="NFC_ZONE_ICON"></div>
-        <div class="nfc-lbl" id="nfcLbl">Toca para activar escáner</div>
-        <div class="nfc-hint" id="nfcHint">Funciona con Web NFC en Chrome Android</div>
-      </div>
-      <div class="ios-guide">
-        <div class="ios-guide-title">🍎 Configurar en iPhone con Atajos de Siri</div>
-        <div class="ios-steps">
-          <div class="ios-step"><div class="ios-step-num">1</div><div class="ios-step-text">Abrí <strong style="color:var(--text)">Atajos</strong> → <strong style="color:var(--text)">＋</strong> → nueva automatización.</div></div>
-          <div class="ios-step"><div class="ios-step-num">2</div><div class="ios-step-text">Agregá <strong style="color:var(--text)">"Interactuar con tag NFC"</strong> → escaneá el tag → ponele el ID de la camiseta.</div></div>
-          <div class="ios-step"><div class="ios-step-num">3</div><div class="ios-step-text">Agregá <strong style="color:var(--text)">"Abrir URL"</strong> → pegá la URL copiada desde la ficha.</div></div>
-          <div class="ios-step"><div class="ios-step-num">4</div><div class="ios-step-text">Activá <strong style="color:var(--text)">"Ejecutar al escanear"</strong> → listo.</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL FORM -->
-<div class="overlay" id="formOverlay">
-  <div class="modal modal-form">
-    <div class="modal-header" style="padding:22px 20px 0">
-      <div class="modal-title" id="formTitle">Nueva Pieza</div>
-      <button class="icon-btn" onclick="closeForm()" id="FORM_CLOSE_BTN"></button>
-    </div>
-    <div class="form-body">
-      <div class="f-group">
-        <label class="f-label">Fotos (hasta 3 a la vez)</label>
-        <div class="photo-drop" onclick="document.getElementById('fileInputAll').click()">
-          <div id="PHOTO_DROP_ICON"></div>
-          <div>
-            <div style="font-size:14px;font-weight:700;color:var(--text)">Seleccionar fotos</div>
-            <div class="mono" style="font-size:11px;color:var(--muted);margin-top:3px">Tocá para elegir hasta 3 fotos a la vez</div>
-          </div>
-          <input type="file" id="fileInputAll" accept="image/*" multiple style="display:none" onchange="loadPhotosAll(this)">
-        </div>
-        <div class="photos-row">
-          <div class="photo-slot empty" id="slot0"><span class="ph-icon">▢</span><span class="ph-lbl">Foto 1</span><button class="photo-del" onclick="delPhoto(event,0)">✕</button></div>
-          <div class="photo-slot empty" id="slot1"><span class="ph-icon">▢</span><span class="ph-lbl">Foto 2</span><button class="photo-del" onclick="delPhoto(event,1)">✕</button></div>
-          <div class="photo-slot empty" id="slot2"><span class="ph-icon">▢</span><span class="ph-lbl">Foto 3</span><button class="photo-del" onclick="delPhoto(event,2)">✕</button></div>
-        </div>
-        <div class="upload-progress" id="uploadProgress">
-          <div class="mono" style="font-size:11px;color:var(--muted)" id="uploadLabel">Subiendo fotos...</div>
-          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        </div>
-      </div>
-
-      <div class="form-2col">
-        <div class="f-group"><label class="f-label">ID / UID NFC</label><input type="text" id="fId" placeholder="Ej. CAP-1964-1" oninput="autoURL()"></div>
-        <div class="f-group"><label class="f-label">Año / Temporada</label><input type="text" id="fAnio" placeholder="Ej. 1964"></div>
-      </div>
-
-      <div class="f-group">
-        <label class="f-label">Versión</label>
-        <input type="hidden" id="fVersion" value="Titular">
-        <div class="seg-row">
-          <button type="button" class="seg-opt" onclick="setChipValue('fVersion','Titular',this)">Titular</button>
-          <button type="button" class="seg-opt" onclick="setChipValue('fVersion','Alternativa',this)">Alternativa</button>
-          <button type="button" class="seg-opt" onclick="setChipValue('fVersion','Tercera',this)">Tercera</button>
-          <button type="button" class="seg-opt" onclick="setChipValue('fVersion','Aniversario',this)">Aniversario</button>
-        </div>
-      </div>
-
-      <div class="f-group">
-        <label class="f-label">Talle</label>
-        <input type="hidden" id="fTalle" value="M">
-        <div class="seg-row">
-          <button type="button" class="seg-opt" onclick="setChipValue('fTalle','XS',this)">XS</button>
-          <button type="button" class="seg-opt" onclick="setChipValue('fTalle','S',this)">S</button>
-          <button type="button" class="seg-opt" onclick="setChipValue('fTalle','M',this)">M</button>
-          <button type="button" class="seg-opt" onclick="setChipValue('fTalle','L',this)">L</button>
-          <button type="button" class="seg-opt" onclick="setChipValue('fTalle','XL',this)">XL</button>
-          <button type="button" class="seg-opt" onclick="setChipValue('fTalle','XXL',this)">XXL</button>
-          <button type="button" class="seg-opt" onclick="setChipValue('fTalle','Infantil',this)">Infantil</button>
-        </div>
-      </div>
-
-      <div class="form-2col">
-        <div class="f-group">
-          <label class="f-label">Mangas</label>
-          <input type="hidden" id="fMangas" value="Corta">
-          <div class="seg-row">
-            <button type="button" class="seg-opt" onclick="setChipValue('fMangas','Corta',this)">Corta</button>
-            <button type="button" class="seg-opt" onclick="setChipValue('fMangas','Larga',this)">Larga</button>
-          </div>
-        </div>
-        <div class="f-group">
-          <label class="f-label">Estado</label>
-          <input type="hidden" id="fEstado" value="Excelente">
-          <div class="seg-row">
-            <button type="button" class="seg-opt" onclick="setChipValue('fEstado','Excelente',this)">Excelente</button>
-            <button type="button" class="seg-opt" onclick="setChipValue('fEstado','Muy bueno',this)">Muy bueno</button>
-            <button type="button" class="seg-opt" onclick="setChipValue('fEstado','Bueno',this)">Bueno</button>
-            <button type="button" class="seg-opt" onclick="setChipValue('fEstado','Regular',this)">Regular</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="f-group">
-        <label class="f-label">Edición especial</label>
-        <input type="hidden" id="fEdicionEspecial" value="no">
-        <div class="seg-row">
-          <button type="button" class="seg-opt" onclick="setChipValue('fEdicionEspecial','no',this);toggleEdicionEspecial()">No</button>
-          <button type="button" class="seg-opt" onclick="setChipValue('fEdicionEspecial','si',this);toggleEdicionEspecial()">Sí</button>
-        </div>
-      </div>
-      <div class="f-group" id="campoEdicionEspecial" style="display:none">
-        <label class="f-label">Descripción edición especial</label>
-        <input type="text" id="fEdicionDesc" placeholder="Ej. Centenario del club">
-      </div>
-
-      <div class="form-2col">
-        <div class="f-group"><label class="f-label">Marca</label><input type="text" id="fModelo" placeholder="Ej. Adidas, Puma, Topper…"></div>
-        <div class="f-group"><label class="f-label">Torneo</label><input type="text" id="fTorneo" placeholder="Ej. Apertura · Libertadores"></div>
-      </div>
-
-      <div class="form-2col">
-        <div class="f-group"><label class="f-label">Jugador (espalda)</label><input type="text" id="fJugador" placeholder="Ej. Suárez"></div>
-        <div class="f-group"><label class="f-label">Número de dorsal</label><input type="text" id="fNumero" placeholder="Ej. 9"></div>
-      </div>
-
-      <div class="form-2col">
-        <div class="f-group"><label class="f-label">Valor estimado (USD)</label><input type="number" id="fValor" placeholder="0" min="0"></div>
-        <div class="f-group"><label class="f-label">Fecha del partido</label><input type="date" id="fFechaPartido"></div>
-      </div>
-
-      <div class="f-group">
-        <label class="f-label">URL del Atajo NFC</label>
-        <input type="text" id="fUrl" placeholder="Se genera automáticamente al ingresar el ID">
-        <span class="mono" style="font-size:10px;color:var(--muted);margin-top:5px;display:block">Se genera al escribir el ID · Podés editarla manualmente</span>
-      </div>
-
-      <div class="f-group"><label class="f-label">Comentarios / procedencia</label><textarea id="fComentarios" placeholder="Notas, historia, procedencia..."></textarea></div>
-    </div>
-    <div class="form-actions">
-      <button class="btn btn-outline" style="width:110px" onclick="closeForm()">Cancelar</button>
-      <button class="btn btn-gold btn-block" id="saveBtn" onclick="saveJersey()">Guardar pieza</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL DETALLE (cédula) -->
-<div class="overlay" id="detailOverlay">
-  <div class="modal modal-detail">
-    <div class="cedula-hero" id="cedulaHero">
-      <div class="cedula-hero-bar">
-        <button type="button" class="cedula-back" onclick="event.stopPropagation();closeDetail()" id="CEDULA_BACK_BTN" aria-label="Volver"></button>
-        <div class="cedula-idbadge" id="cedulaIdBadge"></div>
-      </div>
-      <div class="cedula-dots" id="cedulaDots"></div>
-    </div>
-    <div class="cedula-body" id="detailBody"></div>
-    <div id="shareInfo" style="display:none;padding:14px 20px 0;font-size:13px;line-height:1.5;color:var(--text-2)"></div>
-    <div class="cedula-actions">
-      <button class="btn btn-gold" style="flex:1" onclick="compartir(currentDetailId)" id="SHARE_BTN"></button>
-      <button class="btn-square btn-outline" onclick="editCurrent()" id="EDIT_BTN"></button>
-      <button class="btn-square btn-danger" onclick="deleteCurrent()" id="DELETE_BTN"></button>
-    </div>
-  </div>
-</div>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <button type="button" class="lightbox-close" onclick="closeLightbox()" id="LB_CLOSE" aria-label="Cerrar foto"></button>
-  <button class="lightbox-prev" onclick="lightboxNav(-1)" id="LB_PREV" aria-label="Foto anterior"></button>
-  <img class="lightbox-img" id="lightboxImg" src="" alt="">
-  <button class="lightbox-next" onclick="lightboxNav(1)" id="LB_NEXT" aria-label="Foto siguiente"></button>
-  <div class="lightbox-counter" id="lightboxCounter"></div>
-</div>
-
-<div id="toast"></div>
-
+<script src="web/1891.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script>
-// ══════════════════════════════════════════════
-// ICONOGRAFÍA — set mínimo, coherente con la identidad de archivo (sin emoji decorativo en la interfaz principal)
-// ══════════════════════════════════════════════
-var ICONS = {
-  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
-  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
-  nfc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M10 6.5a8 8 0 0 1 0 11"/><path d="M13.2 3.3a12.5 12.5 0 0 1 0 17.4"/></svg>',
-  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
-  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>',
-  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>',
-  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
-  filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>',
-  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
-  image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
-  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-  whatsapp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
-};
+(function(){
+'use strict';
+var CONFIG={apiKey:"AIzaSyB5SVHc7ZuW3SfydN5Z3Tkf6QYGmxgugYo",authDomain:"coleccioncap.firebaseapp.com",projectId:"coleccioncap",storageBucket:"coleccioncap.firebasestorage.app",messagingSenderId:"889091701271",appId:"1:889091701271:web:53a8fa07c9d524c2a9fa52"};
+// Este control solo decide qué pantalla se muestra. Lo que protege los datos son las reglas de Firestore.
+var DUENO="Ku9YuEA0A0O9kipjh1FNsesz3a62";
+var APP='app/';
+var $=function(id){return document.getElementById(id);};
+var piezas=null,filtro='',texto='',orden='asc',auth;
 
-function wordmarkSVG(width){
-  return '<svg viewBox="-4 -40 826 144" width="'+width+'" style="display:block" role="img" aria-label="Colección"><g fill="currentColor">'
-    +'<path d="M89.4 19.2 A50 50 0 1 0 89.4 80.8 L65.8 62.3 A20 20 0 1 1 65.8 37.7 Z"></path>'
-    +'<circle cx="151.4" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="30"></circle>'
-    +'<path d="M213.4 0 h30 v70 h40 v30 h-70 Z"></path>'
-    +'<path d="M295.4 0 h70 v26 h-40 v11 h32 v26 h-32 v11 h40 v26 h-70 Z"></path>'
-    +'<path d="M466.8 19.2 A50 50 0 1 0 466.8 80.8 L443.2 62.3 A20 20 0 1 1 443.2 37.7 Z"></path>'
-    +'<path d="M568.2 19.2 A50 50 0 1 0 568.2 80.8 L544.6 62.3 A20 20 0 1 1 544.6 37.7 Z"></path>'
-    +'<path d="M580.2 0 h30 v100 h-30 Z"></path>'
-    +'<circle cx="672.2" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="30"></circle>'
-    +'<path d="M670.2 -6 L694.2 -34 L718.2 -34 L694.2 -6 Z"></path>'
-    +'<path d="M734.2 0 h28 l28 60 v-60 h28 v100 h-28 l-28 -60 v60 h-28 Z"></path>'
-    +'</g></svg>';
-}
+// Un chip NFC o link viejo (?uid=ID) abre directamente esa pieza.
+var uid=new URLSearchParams(location.search).get('uid');
+if(uid) history.replaceState(null,'',location.pathname+'#/pieza/'+encodeURIComponent(uid));
 
-function paintChrome(){
-  document.getElementById('loginWordmark').innerHTML = '<div class="wordmark">'+wordmarkSVG(220)+'</div>';
-  document.getElementById('topWordmark').innerHTML = '<div class="wordmark">'+wordmarkSVG(150)+'</div><div class="topbar-tag">Camisetas Peñarol</div>';
-  document.getElementById('ICON_NFC_BTN').innerHTML = ICONS.nfc;
-  document.getElementById('ICON_PLUS_BTN').innerHTML = ICONS.plus + 'Nueva pieza';
-  document.getElementById('NAV_COLECCION').innerHTML = ICONS.grid + '<span>Colección</span>';
-  document.getElementById('NAV_JUGADORES').innerHTML = ICONS.users + '<span>Jugadores</span>';
-  document.getElementById('NAV_DATOS').innerHTML = ICONS.chart + '<span>Datos</span>';
-  document.getElementById('NAV_NFC').innerHTML = ICONS.nfc + '<span>NFC</span>';
-  document.getElementById('NFC_PANEL_TITLE').innerHTML = ICONS.nfc + ' Lector NFC';
-  document.getElementById('NFC_ZONE_ICON').innerHTML = ICONS.nfc;
-  document.getElementById('FORM_CLOSE_BTN').innerHTML = ICONS.close;
-  document.getElementById('PHOTO_DROP_ICON').innerHTML = ICONS.image;
-  document.getElementById('CEDULA_BACK_BTN').innerHTML = ICONS.back;
-  document.getElementById('SHARE_BTN').innerHTML = ICONS.whatsapp + '<span>Compartir ficha</span>';
-  document.getElementById('EDIT_BTN').innerHTML = ICONS.edit;
-  document.getElementById('DELETE_BTN').innerHTML = ICONS.trash;
-  document.getElementById('LB_CLOSE').innerHTML = ICONS.close;
-  document.getElementById('LB_PREV').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="15 18 9 12 15 6"/></svg>';
-  document.getElementById('LB_NEXT').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>';
-}
-
-// ── FIREBASE ──
-var firebaseConfig = {
-  apiKey: "AIzaSyB5SVHc7ZuW3SfydN5Z3Tkf6QYGmxgugYo",
-  authDomain: "coleccioncap.firebaseapp.com",
-  projectId: "coleccioncap",
-  storageBucket: "coleccioncap.firebasestorage.app",
-  messagingSenderId: "889091701271",
-  appId: "1:889091701271:web:53a8fa07c9d524c2a9fa52"
-};
-firebase.initializeApp(firebaseConfig);
-var fs = firebase.firestore();
-var storage = firebase.storage();
-var auth = firebase.auth();
-var currentUser = null;
-var OWNER_UID = "Ku9YuEA0A0O9kipjh1FNsesz3a62";
-
-// ── STATE ──
-var db = [];
-var editingId = null;
-var currentDetailId = null;
-var formPhotoFiles = [null, null, null];
-var formPhotoPreviews = [null, null, null];
-var BASE_URL = 'https://aschwendenwein33-dev.github.io/Colecci-n-cap-v5/';
-var filterVersion = '';
-var vistaActual = 'timeline';
-var datosSubTab = 'resumen';
-
-// ── FIRESTORE ──
-function loadDB() {
-  showToast('info', 'Cargando colección...');
-  fs.collection('camisetas').orderBy('created', 'desc').get()
-    .then(function(snap) {
-      db = [];
-      snap.forEach(function(doc) { db.push(doc.data()); });
-      renderColeccion();
-      renderStats();
-      showToast('success', db.length + ' camisetas cargadas');
-      checkURLParam();
-    })
-    .catch(function(e) {
-      showToast('error', 'Error conectando: ' + e.message);
-    });
-}
-
-// ── FORM ──
-function setChipValue(fieldId, value, el) {
-  var input = document.getElementById(fieldId);
-  input.value = value;
-  var group = el.parentElement;
-  Array.prototype.forEach.call(group.children, function(c) { c.classList.remove('selected'); });
-  el.classList.add('selected');
-}
-
-function syncChipGroups() {
-  ['fVersion','fTalle','fMangas','fEstado','fEdicionEspecial'].forEach(function(fieldId) {
-    var input = document.getElementById(fieldId);
-    if (!input) return;
-    var group = input.nextElementSibling;
-    if (!group) return;
-    Array.prototype.forEach.call(group.children, function(btn) {
-      btn.classList.toggle('selected', btn.textContent.trim().toLowerCase() === String(input.value).trim().toLowerCase() || (fieldId === 'fEdicionEspecial' && ((input.value === 'si' && btn.textContent.trim() === 'Sí') || (input.value === 'no' && btn.textContent.trim() === 'No'))));
-    });
+function el(tag,attrs){
+  var n=document.createElement(tag);
+  Object.keys(attrs||{}).forEach(function(k){
+    var v=attrs[k];
+    if(v===false||v==null) return;
+    if(k==='onclick'||k==='oninput'||k==='onchange') n[k]=v; else n.setAttribute(k,v);
   });
+  for(var i=2;i<arguments.length;i++) [].concat(arguments[i]).forEach(function(h){ if(h!=null&&h!==false&&h!=='') n.append(h); });
+  return n;
+}
+// Fotos de estudio: valen solo mientras las originales sean las mismas con las que se hicieron.
+function estudio(j){var e=j.estudio;return e&&Array.isArray(e.fotos)&&JSON.stringify(e.originales)===JSON.stringify(j.photos)&&e.fotos.every(function(u){return /^https:\/\//.test(u);})?e:null;}
+function mini(j){var e=estudio(j);return e?e.mini:originales(j)[0];}
+function fotos(j){var e=estudio(j);return e?e.fotos:originales(j);}
+function originales(j){return (Array.isArray(j.photos)?j.photos:[]).filter(function(u){return /^https:\/\//.test(u);});}
+function titulo(j){return j.jugador?[j.jugador,j.numero].filter(Boolean).join(' '):(j.torneo||j.version||j.id);}
+function subtitulo(j){return [j.anio,j.jugador?j.torneo:null,j.modelo].filter(Boolean).join(', ');}
+function anio(j,si){return parseInt(j.anio,10)||si;}
+function limpio(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function enlace(j){return '#/pieza/'+encodeURIComponent(j.id);}
+function plural(n){return n===1?'1 camiseta':n+' camisetas';}
+
+function verPortada(msg){
+  piezas=null;$('vista').replaceChildren();
+  $('interior').hidden=true;$('portada').hidden=false;document.title='Colección CAP';
+  $('entrar').disabled=false;$('entrar').textContent='Ingresar con Google';
+  $('mensaje').textContent=msg||'';
 }
 
-function openForm(id) {
-  editingId = id || null;
-  formPhotoFiles = [null, null, null];
-  formPhotoPreviews = [null, null, null];
-  var j = id ? db.find(function(x) { return x.id === id; }) : null;
-  document.getElementById('formTitle').textContent = j ? 'Editar Pieza' : 'Nueva Pieza';
-  var defaults = {fVersion:'Titular',fTalle:'M',fMangas:'Corta',fEstado:'Excelente',fEdicionEspecial:'no'};
-  var fields = {fId:'id',fAnio:'anio',fModelo:'modelo',fVersion:'version',fEdicionEspecial:'edicionEspecial',fEdicionDesc:'edicionDesc',fTalle:'talle',fMangas:'mangas',fTorneo:'torneo',fEstado:'estado',fJugador:'jugador',fNumero:'numero',fValor:'valor',fUrl:'url',fFechaPartido:'fechaPartido',fComentarios:'comentarios'};
-  Object.keys(fields).forEach(function(fId) {
-    var el = document.getElementById(fId);
-    if (!el) return;
-    if (j) { el.value = j[fields[fId]] || (defaults[fId] || ''); }
-    else { el.value = defaults[fId] || ''; }
+function verColeccion(){
+  var cuenta=el('p',{class:'cuenta',role:'status'}),lista=el('ul',{class:'grilla'}),vacio=el('div',{class:'vacio',hidden:''},'Ninguna camiseta coincide con la búsqueda.');
+  function pintar(){
+    var q=limpio(texto).split(/\s+/).filter(Boolean);
+    var r=piezas.filter(function(j){
+      var t=limpio([j.id,j.anio,j.modelo,j.version,j.torneo,j.jugador,j.numero].join(' '));
+      return (!filtro||j.version===filtro)&&q.every(function(p){return t.includes(p);});
+    }).sort(function(a,b){return orden==='asc'?anio(a,9999)-anio(b,9999):anio(b,0)-anio(a,0);});
+    cuenta.textContent=plural(r.length);
+    lista.replaceChildren.apply(lista,r.map(function(j){
+      var f=mini(j);
+      return el('li',{},el('a',{class:'pieza',href:enlace(j)},
+        el('div',{class:'foto'},f?el('img',{src:f,alt:'',loading:'lazy'}):'Sin foto'),
+        el('h2',{},titulo(j)),el('p',{},subtitulo(j))));
+    }));
+    vacio.hidden=r.length>0;
+  }
+  if(!piezas.length) return el('p',{class:'vacio'},'Todavía no hay camisetas cargadas. Agregá la primera desde la app.');
+  var versiones=['Titular','Alternativa','Tercera','Aniversario'].filter(function(v){return piezas.some(function(j){return j.version===v;});});
+  var botones=[''].concat(versiones).map(function(v){
+    return el('button',{type:'button',class:'boton','aria-pressed':String(filtro===v),onclick:function(){
+      filtro=v;botones.forEach(function(b){b.setAttribute('aria-pressed',String(b===this));},this);pintar();
+    }},v||'Todas');
   });
-  if (j && j.photos) {
-    j.photos.forEach(function(url, i) {
-      if (i < 3) formPhotoPreviews[i] = url;
-    });
-  }
-  renderPhotoSlots();
-  syncChipGroups();
-  toggleEdicionEspecial();
-  document.getElementById('uploadProgress').classList.remove('show');
-  document.getElementById('formOverlay').classList.add('open');
+  var buscar=el('input',{type:'search',id:'buscar',placeholder:'Buscar jugador, año o torneo',oninput:function(){texto=this.value;pintar();}});buscar.value=texto;
+  var sel=el('select',{id:'orden',onchange:function(){orden=this.value;pintar();}},el('option',{value:'asc'},'Más antiguas primero'),el('option',{value:'desc'},'Más nuevas primero'));sel.value=orden;
+  var caja=el('div',{},el('h1',{class:'oculto'},'Camisetas'),
+    el('div',{class:'controles'},el('label',{class:'oculto',for:'buscar'},'Buscar en la colección'),buscar,el('label',{class:'oculto',for:'orden'},'Ordenar'),sel,el('div',{class:'filtros'},botones)),
+    cuenta,lista,vacio);
+  pintar();return caja;
 }
 
-function closeForm() {
-  document.getElementById('formOverlay').classList.remove('open');
-  editingId = null;
+function verPieza(id){
+  var j=piezas.find(function(x){return String(x.id)===id;})||piezas.find(function(x){return String(x.id).toUpperCase()===id.toUpperCase();});
+  var volver=el('a',{class:'boton',href:'#/'},'Volver a la colección');
+  if(!j) return el('div',{class:'vacio'},el('p',{},'No hay ninguna camiseta con el ID "'+id+'".'),volver);
+  var fs=fotos(j),t=titulo(j),actual=0,verOrig=false;
+  var principal=fs.length?el('img',{src:fs[0],alt:'Camiseta '+t}):null;
+  var tiras=fs.length>1?fs.map(function(u,i){return el('button',{type:'button','aria-label':'Ver foto '+(i+1),'aria-pressed':String(i===0),onclick:function(){
+    actual=i;principal.src=(verOrig?originales(j):fs)[i];tiras.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i));});}},el('img',{src:u,alt:''}));}):null;
+  var cambiar=estudio(j)?el('button',{type:'button',class:'boton','aria-pressed':'false',onclick:function(){
+    verOrig=!verOrig;principal.src=(verOrig?originales(j):fs)[actual];this.setAttribute('aria-pressed',String(verOrig));}},'Ver foto original'):null;
+  function fila(k,v){return v?el('div',{},el('dt',{},k),el('dd',{},String(v))):null;}
+  var fecha=/^\d{4}-\d{2}-\d{2}$/.test(j.fechaPartido||'')?j.fechaPartido.split('-').reverse().join('/'):j.fechaPartido;
+  var especial=j.edicionEspecial==='si'?(j.edicionDesc||'Sí'):null;
+  var reservado=(j.valor||j.comentarios)?el('details',{},el('summary',{},'Mostrar valor y procedencia'),
+    j.valor?el('p',{},'Valor estimado: USD '+Number(j.valor).toLocaleString('es-UY')):null,
+    j.comentarios?el('p',{class:'nota'},j.comentarios):null):null;
+  document.title=t+' | Colección CAP';
+  return el('div',{},volver,el('article',{class:'ficha'},
+    el('div',{},el('div',{class:'grande'},principal||'Sin foto'),tiras?el('div',{class:'tiras'},tiras):null),
+    el('div',{},el('h1',{},t),el('p',{class:'sub'},subtitulo(j)),
+      el('dl',{class:'datos'},fila('Versión',j.version),fila('Marca',j.modelo),fila('Torneo',j.torneo),fila('Fecha del partido',fecha),fila('Talle',j.talle),fila('Mangas',j.mangas),fila('Estado',j.estado),fila('Edición especial',especial),fila('ID',j.id)),
+      reservado,
+      el('div',{class:'acciones'},cambiar,el('a',{class:'boton',href:APP+'?uid='+encodeURIComponent(j.id),target:'_blank',rel:'noopener'},'Editar en la app'))),window.Historia1891?Historia1891.seccion(j):null);
 }
 
-function toggleEdicionEspecial() {
-  var val = document.getElementById('fEdicionEspecial').value;
-  document.getElementById('campoEdicionEspecial').style.display = val === 'si' ? 'flex' : 'none';
+function verJugadores(){
+  var r=piezas.filter(function(j){return String(j.jugador||'').trim();}).sort(function(a,b){return a.jugador.localeCompare(b.jugador,'es')||anio(a,9999)-anio(b,9999);});
+  if(!r.length) return el('p',{class:'vacio'},'Ninguna camiseta tiene jugador cargado.');
+  return el('div',{},el('h1',{class:'oculto'},'Jugadores'),el('ul',{class:'jugadores'},r.map(function(j){
+    return el('li',{},el('a',{href:enlace(j)},el('b',{},String(j.numero||'')),el('strong',{},j.jugador),el('span',{},String(j.anio||''))));
+  })));
 }
 
-function autoURL() {
-  if (editingId) return;
-  var idVal = (document.getElementById('fId').value || '').trim();
-  document.getElementById('fUrl').value = idVal ? BASE_URL + 'share.html?uid=' + idVal : '';
+function ruta(){
+  if(!piezas) return;
+  var h=location.hash.replace(/^#\/?/,''),nodo,activa='camisetas',id;
+  document.title='Colección CAP';
+  if(h.indexOf('pieza/')===0){ try{id=decodeURIComponent(h.slice(6));}catch(e){id=h.slice(6);} nodo=verPieza(id); activa=''; }
+  else if(h==='jugadores'){ nodo=verJugadores(); activa='jugadores'; }
+  else nodo=verColeccion();
+  document.querySelectorAll('[data-nav]').forEach(function(a){ if(a.dataset.nav===activa) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  $('vista').replaceChildren(nodo);
 }
-
-// ── PHOTOS ──
-function loadPhotosAll(input) {
-  var files = Array.from(input.files).slice(0, 3);
-  var emptySlots = [];
-  for (var i = 0; i < 3; i++) { if (!formPhotoFiles[i] && !formPhotoPreviews[i]) emptySlots.push(i); }
-  var targets = emptySlots.length >= files.length ? emptySlots : [0,1,2];
-  if (targets.length === 3 && targets[0] === 0 && targets[1] === 1 && targets[2] === 2 && emptySlots.length < files.length) {
-    formPhotoFiles = [null,null,null];
-    formPhotoPreviews = [null,null,null];
-  }
-  files.forEach(function(file, fi) {
-    var slot = targets[fi];
-    if (slot === undefined) return;
-    formPhotoFiles[slot] = file;
-    var reader = new FileReader();
-    reader.onload = (function(s) { return function(e) { formPhotoPreviews[s] = e.target.result; renderPhotoSlots(); }; })(slot);
-    reader.readAsDataURL(file);
-  });
-  input.value = '';
-}
-
-function delPhoto(e, i) {
-  e.stopPropagation();
-  formPhotoFiles[i] = null;
-  formPhotoPreviews[i] = null;
-  renderPhotoSlots();
-}
-
-function renderPhotoSlots() {
-  for (var i = 0; i < 3; i++) {
-    var slot = document.getElementById('slot' + i);
-    var ex = slot.querySelector('img');
-    if (ex) ex.remove();
-    if (formPhotoPreviews[i]) {
-      slot.classList.remove('empty');
-      var img = document.createElement('img');
-      img.src = formPhotoPreviews[i];
-      slot.insertBefore(img, slot.firstChild);
-    } else {
-      slot.classList.add('empty');
-    }
-  }
-}
-
-// ── UPLOAD ──
-function uploadPhotos(jerseyId, callback) {
-  var filesToUpload = formPhotoFiles.filter(Boolean);
-  if (filesToUpload.length === 0) {
-    var allUrls = formPhotoPreviews.filter(Boolean);
-    callback(allUrls);
-    return;
-  }
-  var urls = [];
-  var uploaded = 0;
-  var total = filesToUpload.length;
-  document.getElementById('uploadProgress').classList.add('show');
-  document.getElementById('uploadLabel').textContent = 'Subiendo fotos (0/' + total + ')...';
-  formPhotoFiles.forEach(function(file, i) {
-    if (!file) {
-      if (formPhotoPreviews[i]) urls[i] = formPhotoPreviews[i];
-      return;
-    }
-    var ext = file.name.split('.').pop() || 'jpg';
-    var path = 'camisetas/' + jerseyId + '/foto-' + i + '-' + Date.now() + '.' + ext;
-    var ref = storage.ref(path);
-    var task = ref.put(file);
-    task.on('state_changed',
-      function(snap) {
-        var pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
-        document.getElementById('progressFill').style.width = pct + '%';
-      },
-      function(err) { showToast('error', 'Error subiendo foto: ' + err.message); },
-      (function(idx) { return function() {
-        task.snapshot.ref.getDownloadURL().then(function(url) {
-          urls[idx] = url;
-          uploaded++;
-          document.getElementById('uploadLabel').textContent = 'Subiendo fotos (' + uploaded + '/' + total + ')...';
-          if (uploaded === total) {
-            document.getElementById('uploadProgress').classList.remove('show');
-            var finalUrls = [];
-            for (var k = 0; k < 3; k++) {
-              if (urls[k]) finalUrls.push(urls[k]);
-              else if (formPhotoPreviews[k] && !formPhotoFiles[k]) finalUrls.push(formPhotoPreviews[k]);
-            }
-            callback(finalUrls.filter(Boolean));
-          }
-        });
-      }; })(i)
-    );
-  });
-}
-
-// ── SAVE ──
-function gv(id) {
-  var el = document.getElementById(id);
-  return el ? (el.value || '').trim() : '';
-}
-
-function saveJersey() {
-  var id = gv('fId');
-  var idInput = document.getElementById('fId');
-  var anioInput = document.getElementById('fAnio');
-  idInput.classList.remove('invalid'); anioInput.classList.remove('invalid');
-  if (!id) { idInput.classList.add('invalid'); showToast('error', 'El ID es obligatorio'); return; }
-  if (!gv('fAnio')) { anioInput.classList.add('invalid'); showToast('error', 'El año es obligatorio'); return; }
-  if (!editingId && db.find(function(j){ return j.id === id; })) {
-    if (!confirm('Ya existe una camiseta con el ID "' + id + '". ¿Querés reemplazarla?')) return;
-  }
-  var saveBtn = document.getElementById('saveBtn');
-  saveBtn.disabled = true;
-  saveBtn.textContent = 'Guardando...';
-  uploadPhotos(id, function(photoUrls) {
-    var prevJersey = db.find(function(j) { return j.id === editingId; });
-    var jersey = {
-      id: id,
-      anio: gv('fAnio'),
-      modelo: gv('fModelo'),
-      version: gv('fVersion'),
-      edicionEspecial: gv('fEdicionEspecial') || 'no',
-      edicionDesc: gv('fEdicionDesc'),
-      talle: gv('fTalle'),
-      mangas: gv('fMangas'),
-      torneo: gv('fTorneo'),
-      estado: gv('fEstado'),
-      jugador: gv('fJugador'),
-      numero: gv('fNumero'),
-      valor: parseFloat(gv('fValor')) || 0,
-      url: gv('fUrl'),
-      fechaPartido: gv('fFechaPartido'),
-      comentarios: gv('fComentarios'),
-      photos: photoUrls,
-      created: prevJersey ? prevJersey.created : new Date().toISOString()
-    };
-    var previa = db.find(function(j) { return j.id === id; }), lote = fs.batch();
-    lote.set(fs.collection('camisetas').doc(id), jersey, { merge: true });
-    if (previa && previa.compartida) lote.set(fs.collection('compartidas').doc(previa.compartida), datosPublicos(Object.assign({}, previa, jersey)));
-    lote.commit()
-      .then(function() {
-        saveBtn.disabled = false;
-        saveBtn.textContent = 'Guardar pieza';
-        closeForm();
-        showToast('success', 'Camiseta "' + id + '" guardada');
-        loadDB();
-      })
-      .catch(function(e) {
-        saveBtn.disabled = false;
-        saveBtn.textContent = 'Guardar pieza';
-        showToast('error', 'Error al guardar: ' + e.message);
-      });
-  });
-}
-
-// ── VISTA / FILTROS ──
-function setVista(v){
-  vistaActual = v;
-  var bt=document.getElementById('btnTimeline');
-  var bg=document.getElementById('btnGrid');
-  if(bt) bt.className = v==='timeline' ? 'btn btn-gold btn-sm' : 'btn btn-ghost btn-sm';
-  if(bg) bg.className = v==='grid' ? 'btn btn-gold btn-sm' : 'btn btn-ghost btn-sm';
-  renderColeccionList();
-}
-
-function setFilterVersion(v){
-  filterVersion = v;
-  renderColeccion();
-}
-
-function toggleFilterPanel(){
-  document.getElementById('filterPanel').classList.toggle('open');
-}
-
-function vTag(v) { return v==='Titular' ? 'gold' : (v==='Alternativa' ? 'auth' : ''); }
-function eTag(e) { return e || '—'; }
-
-function filteredDB(){
-  var q = document.getElementById('searchQ') ? document.getElementById('searchQ').value.toLowerCase() : '';
-  var fe = document.getElementById('filterEstado') ? document.getElementById('filterEstado').value : '';
-  var list = db.filter(function(j) {
-    var txt = [j.id,j.anio,j.modelo,j.jugador,j.torneo,j.numero].join(' ').toLowerCase();
-    return (!q || txt.includes(q)) && (!filterVersion || j.version===filterVersion) && (!fe || j.estado===fe);
-  });
-  var sortBy = document.getElementById('sortBy') ? document.getElementById('sortBy').value : 'anio_asc';
-  list = list.slice().sort(function(a,b){
-    if (sortBy === 'anio_desc') return (parseInt(b.anio)||0)-(parseInt(a.anio)||0);
-    if (sortBy === 'valor_desc') return (b.valor||0)-(a.valor||0);
-    if (sortBy === 'valor_asc') return (a.valor||0)-(b.valor||0);
-    return (parseInt(a.anio)||9999)-(parseInt(b.anio)||9999);
-  });
-  return list;
-}
-
-// ── COLECCIÓN HERO ──
-function renderColeccionHero(){
-  var prevSearchQ = document.getElementById('searchQ') ? document.getElementById('searchQ').value : '';
-  var total = db.length;
-  var valorTotal = db.reduce(function(s,j){ return s+(j.valor||0); }, 0);
-  var years = db.map(function(j){ return parseInt(j.anio); }).filter(function(y){ return !isNaN(y); });
-  var span = years.length ? (Math.max.apply(null, years) - Math.min.apply(null, years)) : 0;
-  var versions = ['Titular','Alternativa','Tercera','Aniversario'];
-  var chips = '<div class="chip'+(filterVersion===''?' active':'')+'" onclick="setFilterVersion(\'\')">TODAS · '+total+'</div>'
-    + versions.map(function(v){
-        var cnt = db.filter(function(j){ return j.version===v; }).length;
-        if (!cnt) return '';
-        return '<div class="chip'+(filterVersion===v?' active':'')+'" onclick="setFilterVersion(\''+v+'\')">'+v.toUpperCase()+' · '+cnt+'</div>';
-      }).join('');
-  document.getElementById('coleccionHero').innerHTML =
-    '<div class="coleccion-hero-top">'
-    + '<div class="hero-brand"><div class="wordmark">'+wordmarkSVG(190)+'</div><div class="hero-brand-tag">CAP · Camisetas Peñarol</div></div>'
-    + '</div>'
-    + '<div class="stat-strip">'
-    + '<div class="stat-cell"><div class="v">'+total+'</div><div class="l">Piezas</div></div>'
-    + '<div class="stat-cell"><div class="v gold">'+(valorTotal?valorTotal.toLocaleString():'0')+'</div><div class="l">USD valor</div></div>'
-    + '<div class="stat-cell"><div class="v">'+(span||'—')+'</div><div class="l">Años</div></div>'
-    + '</div>'
-    + '<div class="search-row">'
-    + '<div class="search-pill">'+ICONS.search+'<input type="text" id="searchQ" placeholder="Buscar jugador, año, torneo…" value="'+escHtml(prevSearchQ)+'" oninput="renderColeccionList()"></div>'
-    + '<button class="icon-btn" onclick="toggleFilterPanel()">'+ICONS.filter+'</button>'
-    + '</div>'
-    + '<div class="chip-row">'+chips+'</div>';
-}
-
-// ── COLECCIÓN VIEW ──
-function renderColeccion(){
-  renderColeccionHero();
-  renderColeccionList();
-}
-
-function renderColeccionList(){
-  var filtered = filteredDB();
-  var con = document.getElementById('coleccionView');
-  if(!con) return;
-  if(!filtered.length){
-    con.innerHTML = '<div class="empty">'+ICONS.image+'<div>Sin camisetas. ¡Agregá la primera!</div></div>';
-    return;
-  }
-
-  if(vistaActual==='grid'){
-    con.innerHTML = '<div class="year-group-cards" style="padding-top:20px">' + filtered.map(jerseyCardHTML).join('') + '</div>';
-    return;
-  }
-
-  var sorted = filtered.slice().sort(function(a,b){ return (parseInt(a.anio)||9999)-(parseInt(b.anio)||9999); });
-  var groups = {}, order = [];
-  sorted.forEach(function(j){ var y=j.anio||'Sin año'; if(!groups[y]){groups[y]=[];order.push(y);} groups[y].push(j); });
-  con.innerHTML = '<div class="timeline">' + order.map(function(year){
-    var cnt = groups[year].length;
-    return '<div>'
-      + '<div class="year-head"><div class="y">'+year+'</div><div class="rule"></div><div class="cnt">'+cnt+' pieza'+(cnt>1?'s':'')+'</div></div>'
-      + '<div class="year-group-cards">'+groups[year].map(jerseyCardHTML).join('')+'</div>'
-      + '</div>';
-  }).join('') + '</div>';
-}
-
-function jerseyCardHTML(j){
-  var mini = fotoMini(j);
-  var thumb = mini
-    ? '<div class="jcard-thumb"><img src="'+escHtml(mini)+'" alt="" loading="lazy"></div>'
-    : '<div class="jcard-thumb"><span class="ph-lbl">FOTO FRENTE</span></div>';
-  var jugStr = [j.numero,j.jugador].filter(Boolean).join(' · ');
-  var valStr = j.valor ? 'USD '+j.valor.toLocaleString() : '—';
-  var authTag = j.edicionEspecial==='si' ? '<span class="auth">ED. ESPECIAL</span>' : '';
-  return '<div class="jcard" onclick="openDetail(\''+j.id+'\')">'
-    + '<div class="jcard-nfc">'+ICONS.nfc+' '+j.id+'</div>'
-    + thumb
-    + '<div class="jcard-body">'
-    + '<div class="jcard-id">'+escHtml(j.id)+' · '+escHtml(j.modelo||'—')+'</div>'
-    + '<div class="jcard-title">'+escHtml(j.torneo||j.version||'Peñarol')+'</div>'
-    + (j.jugador ? '<div class="jcard-player"><span class="num">'+escHtml(j.numero||'')+'</span><span class="name">'+escHtml(j.jugador)+'</span></div>' : '')
-    + '<div class="jcard-tags"><span>'+escHtml(j.version||'')+'</span><span>'+escHtml(j.talle||'')+'</span>'+authTag+'</div>'
-    + '<div class="jcard-foot"><span class="val">'+valStr+'</span><span class="est">'+eTag(j.estado).toUpperCase()+'</span></div>'
-    + '</div></div>';
-}
-
-// ── DETAIL (CÉDULA) ──
-function escHtml(str) {
-  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function openDetail(id) {
-  var j = db.find(function(x) { return x.id === id; });
-  if (!j) return;
-  currentDetailId = id;
-  var photos = fotosPublicas(j).length ? fotosPublicas(j) : (j.photos||[]).filter(Boolean);
-  window.currentPhotos = photos;
-  window.cedulaFoto = 0;
-  var heroImg = photos[0] ? '<img src="'+photos[0]+'" alt="">' : '';
-  var dots = photos.length > 1 ? photos.map(function(_,i){ return '<span class="'+(i===0?'on':'')+'" onclick="event.stopPropagation();setCedulaPhoto('+i+')"></span>'; }).join('') : '';
-  document.getElementById('cedulaHero').querySelector('img') && document.getElementById('cedulaHero').querySelector('img').remove();
-  if (heroImg) document.getElementById('cedulaHero').insertAdjacentHTML('afterbegin', heroImg);
-  document.getElementById('cedulaIdBadge').innerHTML = ICONS.nfc + ' ' + escHtml(j.id);
-  document.getElementById('cedulaDots').innerHTML = dots;
-  document.getElementById('cedulaHero').onclick = photos.length ? function(){ openLightbox(photos, window.cedulaFoto || 0); } : null;
-
-  var edEsp = j.edicionEspecial === 'si' ? ('Sí' + (j.edicionDesc ? ' · ' + j.edicionDesc : '')) : 'No';
-  var valorTotal = db.reduce(function(s,x){ return s+(x.valor||0); }, 0);
-  var pct = valorTotal ? Math.round(((j.valor||0)/valorTotal)*100) : 0;
-  var plaqueta = '<div class="plaqueta">'
-    + '<div><div class="lbl">Talle</div><div class="val">'+escHtml(j.talle||'—')+'</div></div>'
-    + '<div><div class="lbl">Versión</div><div class="val">'+escHtml(j.version||'—')+'</div></div>'
-    + '<div><div class="lbl">Estado</div><div class="val">'+escHtml(j.estado||'—')+'</div></div>'
-    + '<div><div class="lbl">Ed. especial</div><div class="val">'+escHtml(edEsp)+'</div></div>'
-    + '<div class="valwide"><div><div class="lbl">Valor estimado</div><div class="val">USD '+(j.valor?j.valor.toLocaleString():'—')+'</div></div><div class="mono" style="font-size:9px;color:var(--muted);text-align:right">'+(j.valor?pct+'% DEL<br>VALOR TOTAL':'')+'</div></div>'
-    + '</div>';
-  var provBox = j.comentarios ? '<div class="cedula-box"><div class="lbl">Procedencia</div><p>'+escHtml(j.comentarios)+'</p></div>' : '';
-  var urlBox = j.url ? '<div class="nfc-url-box"><div class="u">'+ICONS.nfc+' '+escHtml(j.url)+'</div><button id="urlCopyBtn" onclick="copyDetailURL()">COPIAR</button></div>' : '';
-
-  document.getElementById('detailBody').innerHTML =
-    '<div class="cedula-title"><div class="k">'+escHtml(j.anio||'—')+(j.torneo?' · '+escHtml(j.torneo.toUpperCase()):'')+'</div>'
-    + '<div class="t">'+escHtml(j.jugador||j.version||'Peñarol')+(j.numero?' · '+escHtml(j.numero):'')+'</div>'
-    + '<div class="s">'+escHtml(j.modelo||'—')+(j.mangas?' · Manga '+escHtml(j.mangas.toLowerCase()):'')+'</div></div>'
-    + plaqueta + provBox + urlBox;
-
-  pintarCompartir(j);
-  document.getElementById('detailOverlay').classList.add('open');
-  document.addEventListener('keydown', detailKey);
-}
-
-function setCedulaPhoto(i){
-  var photos = window.currentPhotos || [];
-  if (!photos[i]) return;
-  window.cedulaFoto = i;
-  var hero = document.getElementById('cedulaHero');
-  var img = hero.querySelector('img');
-  if (img) img.src = photos[i];
-  document.querySelectorAll('#cedulaDots span').forEach(function(d,idx){ d.classList.toggle('on', idx===i); });
-}
-
-function detailKey(e){ if (e.key === 'Escape') closeDetail(); }
-
-function closeDetail() {
-  document.getElementById('detailOverlay').classList.remove('open');
-  document.removeEventListener('keydown', detailKey);
-  currentDetailId = null;
-}
-function editCurrent() { var id = currentDetailId; closeDetail(); setTimeout(function() { openForm(id); }, 80); }
-function deleteCurrent() {
-  if (!currentDetailId) return;
-  if (!confirm('¿Eliminar "' + currentDetailId + '"? Esta acción no se puede deshacer.')) return;
-  var id = currentDetailId;
-  closeDetail();
-  var borrada = db.find(function(x) { return x.id === id; }), lote = fs.batch();
-  lote.delete(fs.collection('camisetas').doc(id));
-  if (borrada && borrada.compartida) lote.delete(fs.collection('compartidas').doc(borrada.compartida));
-  lote.commit()
-    .then(function() { showToast('info', 'Camiseta eliminada'); loadDB(); })
-    .catch(function(e) { showToast('error', 'Error al eliminar'); });
-}
-
-function copyDetailURL() {
-  var j = db.find(function(x) { return x.id === currentDetailId; });
-  if (!j || !j.url) return;
-  var btn = document.getElementById('urlCopyBtn');
-  var done = function() {
-    if (btn) { btn.textContent = 'COPIADA'; btn.classList.add('copied'); }
-    showToast('success', 'URL copiada');
-    setTimeout(function() { if (btn) { btn.textContent = 'COPIAR'; btn.classList.remove('copied'); } }, 2500);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(j.url).then(done).catch(function() { fallbackCopy(j.url, done); });
-  } else {
-    fallbackCopy(j.url, done);
-  }
-}
-function fallbackCopy(text, done) {
-  var ta = document.createElement('textarea');
-  ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); done(); } catch(e) {}
-  document.body.removeChild(ta);
-}
-
-// ── DATOS (ESTADÍSTICAS) ──
-function renderStats() { /* mantiene compatibilidad con loadDB(); las cifras viven en el hero de Colección y en Datos */ }
-
-function setDatosSub(t) { datosSubTab = t; renderStatsDetail(); }
-function miles(n) { return Math.round(n || 0).toLocaleString('es-UY'); }
-
-function renderStatsDetail() {
-  var con = document.getElementById('statsDetail'), total = db.length;
-  if (!total) { con.innerHTML = '<div class="empty">'+ICONS.chart+'<div>Agregá camisetas para ver estadísticas</div></div>'; return; }
-  var years = db.map(function(j){ return parseInt(j.anio); }).filter(function(y){ return !isNaN(y); });
-  var yMin = years.length ? Math.min.apply(null, years) : null, yMax = years.length ? Math.max.apply(null, years) : null;
-  var conValor = db.filter(function(j){ return j.valor > 0; });
-  var valorTotal = conValor.reduce(function(s,j){ return s + j.valor; }, 0);
-
-  function bloque(titulo, html) { return html ? '<section class="dblock"><h2 class="dblock-title">'+titulo+'</h2>'+html+'</section>' : ''; }
-  function contar(key, orden) {
-    var m = {};
-    // agrupa lo que solo cambia en mayúsculas, tildes, espacios o la palabra "Copa"; muestra la forma más usada
-    db.forEach(function(j){
-      var v = String(j[key]||'').replace(/\s+/g,' ').trim() || 'Sin dato';
-      var c = v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^copa /,'').replace(/\s*-\s*/g,' - ');
-      m[c] = m[c] || {n:0, v:0, f:{}}; m[c].n++; m[c].v += j.valor||0; m[c].f[v] = (m[c].f[v]||0) + 1;
-    });
-    return Object.keys(m).map(function(c){
-      return {k:Object.keys(m[c].f).sort(function(a,b){ return m[c].f[b]-m[c].f[a]; })[0], n:m[c].n, v:m[c].v};
-    }).sort(function(a,b){
-      if (a.k === 'Sin dato' || b.k === 'Sin dato') return a.k === 'Sin dato' ? 1 : -1;
-      return orden ? orden.indexOf(a.k) - orden.indexOf(b.k) : b.n - a.n;
-    });
-  }
-  function barras(lista, conUsd) {
-    var max = Math.max.apply(null, lista.map(function(x){ return x.n; }));
-    return '<div class="pv-block">' + lista.map(function(x){
-      return '<div class="pv-row"><div class="top"><span>'+escHtml(x.k)+'</span><span class="n">'+x.n+(conUsd && x.v ? ' · USD '+miles(x.v) : '')+'</span></div><div class="pv-rail"><div class="pv-fill'+(x.n===max?'':' dim')+'" style="width:'+(x.n/max*100)+'%"></div></div></div>';
-    }).join('') + '</div>';
-  }
-
-  var cuerpo = '';
-  if (datosSubTab === 'resumen') {
-    var masAlta = conValor.slice().sort(function(a,b){ return b.valor-a.valor; })[0];
-    cuerpo += '<div class="totals-strip">'
-      + '<div><div class="v">'+total+'</div><div class="l">Piezas</div></div>'
-      + '<div><div class="v">'+miles(valorTotal)+'</div><div class="l">USD total</div></div>'
-      + '<div><div class="v">'+(conValor.length?miles(valorTotal/conValor.length):'—')+'</div><div class="l">USD promedio</div></div>'
-      + '<div><div class="v">'+(masAlta?miles(masAlta.valor):'—')+'</div><div class="l">USD más alta</div></div></div>';
-    if (conValor.length < total) cuerpo += '<p class="datos-nota">El promedio cuenta las '+conValor.length+' piezas con valor cargado. '+(total-conValor.length)+' no lo tienen.</p>';
-    if (yMin !== null) {
-      var dec = [], d;
-      for (d = Math.floor(yMin/10)*10; d <= yMax; d += 10) dec.push({d:d, n:years.filter(function(y){ return y >= d && y < d+10; }).length});
-      var maxD = Math.max.apply(null, dec.map(function(x){ return x.n; }));
-      cuerpo += bloque('Piezas por década', '<div class="bar-chart">' + dec.map(function(x){
-        return '<div class="bcol'+(x.n===maxD?' top':'')+'"><div class="bn">'+x.n+'</div><div class="b" style="height:'+(x.n?Math.max(4, Math.round(x.n/maxD*120)):0)+'px"></div><div class="yl">'+x.d+'</div></div>';
-      }).join('') + '</div>');
-      var hay = {}, falta = [], ini = null, y;
-      years.forEach(function(a){ hay[a] = 1; });
-      for (y = yMin; y <= yMax + 1; y++) {
-        if (y <= yMax && !hay[y]) { if (ini === null) ini = y; }
-        else if (ini !== null) { falta.push(ini === y-1 ? ''+ini : ini+'–'+(y-1)); ini = null; }
-      }
-      if (falta.length) cuerpo += bloque('Años sin ninguna pieza', '<div class="anios">'+falta.map(function(f){ return '<span>'+f+'</span>'; }).join('')+'</div>');
-    }
-  } else if (datosSubTab === 'detalle') {
-    cuerpo += bloque('Por versión', barras(contar('version'), true))
-      + bloque('Por marca', barras(contar('modelo'), true))
-      + bloque('Por torneo', barras(contar('torneo').slice(0, 10), false))
-      + bloque('Por estado', barras(contar('estado', ['Excelente','Muy bueno','Bueno','Regular']), false))
-      + bloque('Por talle', barras(contar('talle', ['XS','S','M','L','XL','XXL','Infantil']), false));
-  } else {
-    var top = conValor.slice().sort(function(a,b){ return b.valor-a.valor; }).slice(0, 10);
-    cuerpo += bloque('Piezas más valiosas', top.length ? '<div class="top-list">' + top.map(function(j, i){
-      return '<button type="button" class="row" onclick="openDetail(\''+escHtml(j.id)+'\')"><span class="n">'+(i+1)+'</span><span class="nm">'+escHtml(j.jugador||j.torneo||j.id)+(j.numero?' '+escHtml(j.numero):'')+' <span>'+escHtml(j.anio||'')+'</span></span><span class="v">USD '+miles(j.valor)+'</span></button>';
-    }).join('') + '</div>' : '')
-      + '<button class="btn btn-gold btn-block" onclick="exportarPDF()">Exportar inventario PDF</button>';
-  }
-
-  con.innerHTML = '<div class="datos-head"><div class="t">Datos</div><div class="s">'+(yMin!==null?yMin+' — '+yMax+' · ':'')+total+' pieza'+(total!==1?'s':'')+'</div></div>'
-    + '<div class="chip-row datos-subs">' + [['resumen','Resumen'],['detalle','Detalle'],['ranking','Ranking']].map(function(t){
-        return '<button type="button" class="chip'+(datosSubTab===t[0]?' active':'')+'" aria-pressed="'+(datosSubTab===t[0])+'" onclick="setDatosSub(\''+t[0]+'\')">'+t[1]+'</button>';
-      }).join('') + '</div>'
-    + '<div class="datos-grid">'+cuerpo+'</div>';
-}
-
-// ── PDF ──
-function exportarPDF() {
-  var valorTotal = db.reduce(function(s,j){ return s+(j.valor||0); }, 0);
-  var fechaHoy = new Date().toLocaleDateString('es-UY',{day:'2-digit',month:'2-digit',year:'numeric'});
-  var sorted = db.slice().sort(function(a,b){ return (parseInt(a.anio)||9999)-(parseInt(b.anio)||9999); });
-  var versions = ['Titular','Alternativa','Tercera','Aniversario'];
-  var vSummary = versions.map(function(v){
-    var cnt = db.filter(function(j){return j.version===v;}).length;
-    if(!cnt) return '';
-    var val = db.filter(function(j){return j.version===v;}).reduce(function(s,j){return s+(j.valor||0);},0);
-    return '<div style="background:#141311;border:1px solid #24221d;border-radius:10px;padding:14px 18px;text-align:center">'
-      +'<div style="font-family:Poppins,sans-serif;font-weight:900;font-size:28px;color:#FFCB05">'+cnt+'</div>'
-      +'<div style="font-size:10px;color:#7d786d;text-transform:uppercase;letter-spacing:1px">'+v+'</div>'
-      +(val?'<div style="font-size:11px;color:#9b978d;margin-top:3px">USD '+val.toLocaleString()+'</div>':'')
-      +'</div>';
-  }).join('');
-  var rows = sorted.map(function(j,i){
-    var jug = [j.numero?'#'+j.numero:'', j.jugador].filter(Boolean).join(' ');
-    var bg = i%2===0?'#141311':'#0F0E0C';
-    return '<tr style="background:'+bg+'">'
-      +'<td style="padding:7px 10px;color:#cfcabf;font-family:monospace;font-size:11px">'+escHtml(j.id||'')+'</td>'
-      +'<td style="padding:7px 10px;color:#cfcabf;font-size:12px">'+escHtml(j.anio||'—')+'</td>'
-      +'<td style="padding:7px 10px;color:#cfcabf;font-size:12px">'+escHtml(j.modelo||'—')+'</td>'
-      +'<td style="padding:7px 10px;font-size:12px"><span style="background:rgba(255,203,5,0.15);color:#FFCB05;padding:2px 7px;border-radius:4px">'+escHtml(j.version||'')+'</span></td>'
-      +'<td style="padding:7px 10px;color:#cfcabf;font-size:12px">'+escHtml(j.talle||'—')+' · '+escHtml(j.mangas||'—')+'</td>'
-      +'<td style="padding:7px 10px;color:#cfcabf;font-size:12px">'+escHtml(j.torneo||'—')+'</td>'
-      +'<td style="padding:7px 10px;color:#cfcabf;font-size:12px">'+escHtml(jug||'—')+'</td>'
-      +'<td style="padding:7px 10px;color:#cfcabf;font-size:12px">'+escHtml(j.estado||'—')+'</td>'
-      +'<td style="padding:7px 10px;color:'+(j.valor?'#FFCB05':'#555')+';font-size:12px;text-align:right;font-weight:700">'+(j.valor?'USD '+j.valor.toLocaleString():'—')+'</td>'
-      +'</tr>';
-  }).join('');
-  var html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">'
-    +'<title>ColecciónCAP · Inventario '+fechaHoy+'</title>'
-    +'<style>@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@800;900&family=Archivo:wght@400;700&family=IBM+Plex+Mono&display=swap");'
-    +'body{margin:0;padding:28px;background:#0C0B0A;color:#EDE8DF;font-family:Archivo,sans-serif}'
-    +'table{width:100%;border-collapse:collapse;margin-top:20px}'
-    +'th{background:#141311;color:#FFCB05;font-family:"IBM Plex Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:9px 10px;text-align:left;border-bottom:2px solid #FFCB05}'
-    +'@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'
-    +'</style></head><body>'
-    +'<div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid #24221d">'
-    +'<div><div style="font-family:Poppins,sans-serif;font-weight:900;font-size:30px;color:#FFCB05;letter-spacing:1px">ColecciónCAP</div>'
-    +'<div style="font-size:11px;color:#6e6a61;font-family:\'IBM Plex Mono\',monospace;letter-spacing:1px;text-transform:uppercase">Inventario · '+fechaHoy+'</div></div>'
-    +'<div style="margin-left:auto;text-align:right">'
-    +'<div style="font-family:Poppins,sans-serif;font-weight:900;font-size:36px;color:#FFCB05;line-height:1">'+db.length+'</div>'
-    +'<div style="font-size:10px;color:#6e6a61;font-family:\'IBM Plex Mono\',monospace;text-transform:uppercase">Total</div>'
-    +'<div style="font-family:Poppins,sans-serif;font-weight:900;font-size:20px;color:#FFCB05;margin-top:2px">USD '+valorTotal.toLocaleString()+'</div>'
-    +'<div style="font-size:10px;color:#6e6a61;font-family:\'IBM Plex Mono\',monospace;text-transform:uppercase">Valor Total</div>'
-    +'</div></div>'
-    +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:28px">'+vSummary+'</div>'
-    +'<table><thead><tr>'
-    +'<th>ID</th><th>Año</th><th>Marca</th><th>Versión</th><th>Talle</th><th>Torneo</th><th>Jugador</th><th>Estado</th><th style="text-align:right">Valor</th>'
-    +'</tr></thead><tbody>'+rows+'</tbody>'
-    +'<tfoot><tr><td colspan="8" style="padding:10px;color:#6e6a61;font-size:12px;border-top:1px solid #24221d">Total: <strong style="color:#EDE8DF">'+db.length+'</strong> camisetas</td>'
-    +'<td style="padding:10px;color:#FFCB05;font-size:13px;font-weight:700;text-align:right;border-top:1px solid #24221d">USD '+valorTotal.toLocaleString()+'</td></tr></tfoot>'
-    +'</table>'
-    +'<div style="margin-top:32px;text-align:center;font-size:10px;color:#333;font-family:\'IBM Plex Mono\',monospace">ColecciónCAP · '+fechaHoy+'</div>'
-    +'</body></html>';
-  var win = window.open('','_blank');
-  if(win){ win.document.write(html); win.document.close(); setTimeout(function(){win.print();},800); }
-  else { showToast('error','Habilitá los popups para exportar el PDF'); }
-}
-
-// ── NFC ──
-var scanning = false, nfcReader = null;
-function openNFCScan() { switchTab('nfc'); if (!scanning) toggleNFC(); }
-function toggleNFC() {
-  if (scanning) { stopNFC(); return; }
-  if ('NDEFReader' in window) {
-    try {
-      nfcReader = new NDEFReader();
-      nfcReader.scan().then(function() {
-        scanning = true; setNFCUI(true);
-        nfcReader.onreading = function(evt) { processNFC(evt.serialNumber.toUpperCase()); };
-        nfcReader.onreadingerror = function() { showToast('error','Error leyendo tag'); };
-      }).catch(function(e) { showToast('error', e.message); });
-    } catch(e) { showToast('error', e.message); }
-  } else {
-    scanning = true; setNFCUI(true);
-    showToast('info','Web NFC no disponible en este navegador.');
-  }
-}
-function stopNFC() { scanning = false; nfcReader = null; setNFCUI(false); }
-function setNFCUI(on) {
-  document.getElementById('nfcZone').className = 'nfc-zone'+(on?' scanning':'');
-  document.getElementById('nfcLbl').textContent = on ? 'Escaneando…' : 'Toca para activar escáner';
-  document.getElementById('nfcHint').textContent = on ? 'Acercá un tag NFC' : 'Funciona con Web NFC en Chrome Android';
-}
-function processNFC(uid) {
-  var j = db.find(function(x) { return x.id.toUpperCase()===uid.toUpperCase(); });
-  if (j) { showToast('success', j.id+' encontrada'); openDetail(j.id); }
-  else {
-    showToast('error', 'Tag no registrado: '+uid);
-    openForm(null);
-    setTimeout(function() { document.getElementById('fId').value=uid; autoURL(); }, 100);
-  }
-}
-
-function checkURLParam() {
-  var uid = new URLSearchParams(window.location.search).get('uid');
-  if (uid) {
-    history.replaceState({},'',window.location.pathname);
-    setTimeout(function() { processNFC(uid); }, 300);
-  }
-}
-
-// ── TABS ──
-function switchTab(name) {
-  var names = ['coleccion','jugadores','estadisticas','nfc'];
-  document.querySelectorAll('.nav-item').forEach(function(t,i) { t.classList.toggle('active', names[i]===name); });
-  document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
-  document.getElementById('tab-'+name).classList.add('active');
-  if (name==='estadisticas') renderStatsDetail();
-  if (name==='jugadores') renderJugadores();
-}
-
-// ── TOAST ──
-var toastTmr;
-function showToast(type, msg) {
-  var t = document.getElementById('toast');
-  t.textContent = msg; t.className = 'show '+type;
-  clearTimeout(toastTmr);
-  toastTmr = setTimeout(function() { t.classList.remove('show'); }, 3400);
-}
-
-// ── OVERLAYS ──
-document.getElementById('formOverlay').addEventListener('click', function(e) { if (e.target.id==='formOverlay') closeForm(); });
-document.getElementById('detailOverlay').addEventListener('click', function(e) { if (e.target.id==='detailOverlay') closeDetail(); });
-
-// ── AUTH ──
-function signInGoogle() {
-  var btn = document.querySelector('.login-btn');
-  if (btn) {
-    btn.style.opacity = '0.7';
-    btn.lastChild.textContent = ' Conectando…';
-  }
-  var provider = new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: 'select_account' });
-  auth.signInWithPopup(provider)
-    .then(function(result) { /* handled by onAuthStateChanged */ })
-    .catch(function(popupError) {
-      auth.signInWithRedirect(provider).catch(function(redirectError) {
-        if (btn) { btn.style.opacity = '1'; btn.lastChild.textContent = ' Iniciar sesión con Google'; }
-        showToast('error', 'Error: ' + redirectError.message);
-      });
-    });
-}
-
-auth.getRedirectResult().then(function(result) {
-  /* handled by onAuthStateChanged */
-}).catch(function(e) {
-  if (e && e.code && e.code !== 'auth/no-current-user') {
-    console.error('Redirect error:', e);
-  }
+var alturaLista=0,rutaPrevia=location.hash;
+window.addEventListener('scroll',function(){ if(!/pieza|jugadores/.test(location.hash)&&!/pieza|jugadores/.test(rutaPrevia)) alturaLista=scrollY; },{passive:true});
+window.addEventListener('hashchange',function(){
+  var esLista=!/pieza|jugadores/.test(location.hash),venia=/pieza/.test(rutaPrevia);
+  ruta();window.scrollTo(0,esLista&&venia?alturaLista:0);rutaPrevia=location.hash;
 });
 
-function showLoginScreen() {
-  document.getElementById('loginScreen').classList.remove('hidden');
-  document.getElementById('deniedScreen').classList.add('hidden');
-  document.getElementById('appShell').style.display = 'none';
-}
-
-function showDeniedScreen() {
-  document.getElementById('loginScreen').classList.add('hidden');
-  document.getElementById('deniedScreen').classList.remove('hidden');
-  document.getElementById('appShell').style.display = 'none';
-}
-
-function showApp() {
-  document.getElementById('loginScreen').classList.add('hidden');
-  document.getElementById('deniedScreen').classList.add('hidden');
-  document.getElementById('appShell').style.display = 'block';
-}
-
-auth.onAuthStateChanged(function(user) {
-  if (!user) { showLoginScreen(); return; }
-  currentUser = user;
-  if (user.uid === OWNER_UID) {
-    showApp(); loadDB();
-  } else {
-    showDeniedScreen();
-  }
-});
-
-// ── LIGHTBOX ──
-var lightboxPhotos = [];
-var lightboxIndex = 0;
-
-function openLightbox(photos, index) {
-  lightboxPhotos = photos;
-  lightboxIndex = index || 0;
-  updateLightbox();
-  document.getElementById('lightbox').classList.add('open');
-  document.addEventListener('keydown', lightboxKey);
-}
-
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('open');
-  document.removeEventListener('keydown', lightboxKey);
-}
-
-function lightboxNav(dir) {
-  lightboxIndex = (lightboxIndex + dir + lightboxPhotos.length) % lightboxPhotos.length;
-  updateLightbox();
-}
-
-function updateLightbox() {
-  document.getElementById('lightboxImg').src = lightboxPhotos[lightboxIndex];
-  document.getElementById('lightboxCounter').textContent = (lightboxIndex + 1) + ' / ' + lightboxPhotos.length;
-}
-
-function lightboxKey(e) {
-  if (e.key === 'ArrowRight') lightboxNav(1);
-  if (e.key === 'ArrowLeft') lightboxNav(-1);
-  if (e.key === 'Escape') closeLightbox();
-}
-
-// Se cierra con la X, tocando fuera de la foto o deslizando hacia abajo; hacia los costados cambia de foto.
-(function() {
-  var caja = document.getElementById('lightbox'), x = 0, y = 0, uno = false;
-  caja.addEventListener('click', function(e) { if (e.target === caja) closeLightbox(); });
-  caja.addEventListener('touchstart', function(e) {
-    uno = e.touches.length === 1 && (!window.visualViewport || visualViewport.scale < 1.05); // con zoom, el dedo mueve la foto
-    x = e.touches[0].clientX; y = e.touches[0].clientY;
-  }, { passive: true });
-  caja.addEventListener('touchend', function(e) {
-    if (!uno || e.touches.length) return;
-    uno = false;
-    var dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
-    if (dy > 80 && dy > Math.abs(dx) * 1.3) closeLightbox();
-    else if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) lightboxNav(dx < 0 ? 1 : -1);
+function cargar(){
+  $('portada').hidden=true;$('interior').hidden=false;
+  $('vista').replaceChildren(el('p',{class:'vacio',role:'status'},'Cargando la colección…'));
+  var sesion=auth.currentUser;
+  firebase.firestore().collection('camisetas').get().then(function(s){
+    if(auth.currentUser!==sesion) return;
+    piezas=[];s.forEach(function(d){var j=d.data();if(!j.id) j.id=d.id;piezas.push(j);});ruta();
+  }).catch(function(e){
+    if(auth.currentUser!==sesion) return;
+    var m=e.code==='permission-denied'?'Las reglas de Firebase no permiten leer la colección con esta cuenta.':'No se pudo cargar la colección. Revisá la conexión y probá de nuevo.';
+    $('vista').replaceChildren(el('div',{class:'vacio',role:'alert'},el('p',{},m),el('button',{type:'button',class:'boton',onclick:cargar},'Reintentar')));
   });
+}
+
+if(!window.firebase||!firebase.auth){ verPortada('No se pudo conectar con el servicio de ingreso. Revisá la conexión y recargá la página.'); $('entrar').disabled=true; return; }
+firebase.initializeApp(CONFIG);auth=firebase.auth();
+var rechazo='';
+$('entrar').onclick=function(){
+  var b=this,p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  b.disabled=true;b.textContent='Conectando…';$('mensaje').textContent='';rechazo='';
+  auth.signInWithPopup(p).catch(function(e){
+    var m={'auth/popup-blocked':'El navegador bloqueó la ventana de Google. Permití las ventanas emergentes y probá de nuevo.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/unauthorized-domain':'Falta autorizar esta dirección en Firebase: Authentication, Settings, Authorized domains.','auth/network-request-failed':'No hay conexión. Probá de nuevo.'};
+    verPortada(e.code in m?m[e.code]:'No se pudo ingresar. Probá de nuevo.');
+  });
+};
+$('salir').onclick=function(){auth.signOut();};
+auth.onAuthStateChanged(function(u){
+  if(!u){ verPortada(rechazo);rechazo='';return; }
+  if(u.uid!==DUENO){ rechazo='Esta colección es privada y esa cuenta no tiene acceso.';auth.signOut();return; }
+  cargar();
+});
 })();
-
-// ── JUGADORES ──
-function renderJugadores() {
-  var con = document.getElementById('jugadoresList');
-  var jugadores = db.filter(function(j) { return j.jugador && j.jugador.trim(); });
-  var sinJugador = db.filter(function(j) { return !j.jugador || !j.jugador.trim(); });
-  document.getElementById('jugadoresSubtitle').textContent = jugadores.length + ' PIEZA' + (jugadores.length!==1?'S':'') + ' CON JUGADOR ASIGNADO';
-  if (!jugadores.length) {
-    con.innerHTML = '<div class="empty">'+ICONS.users+'<div>No hay camisetas con jugador registrado.</div></div>';
-    return;
-  }
-  var sorted = jugadores.slice().sort(function(a,b) { return (a.jugador||'').localeCompare(b.jugador||''); });
-  var rows = sorted.map(function(j) {
-    var mini = fotoMini(j);
-    var thumb = mini
-      ? '<div class="jug-thumb"><img src="'+escHtml(mini)+'" loading="lazy"></div>'
-      : '<div class="jug-thumb"></div>';
-    return '<div class="jug-row" onclick="openDetail(\''+j.id+'\')">'
-      + '<div class="num">'+escHtml(j.numero||'—')+'</div>'
-      + '<div class="info"><div class="name">'+escHtml(j.jugador)+'</div><div class="meta">'+escHtml(j.anio||'')+(j.torneo?' · '+escHtml(j.torneo.toUpperCase()):'')+'</div></div>'
-      + thumb
-      + '</div>';
-  }).join('');
-  con.innerHTML = '<div class="jug-list">' + rows + '</div>';
-
-  if (sinJugador.length) {
-    con.innerHTML += '<div class="callout"><div class="k">Sin dorsal</div><p>'+sinJugador.length+' pieza'+(sinJugador.length>1?'s':'')+' sin jugador asignado ('+sinJugador.map(function(j){return escHtml(j.id);}).slice(0,3).join(', ')+(sinJugador.length>3?'…':'')+'). Completá la ficha para que aparezca acá.</p></div>';
-  }
-
-  var numMap = {};
-  jugadores.forEach(function(j){ if (j.numero) { if (!numMap[j.numero]) numMap[j.numero]=[]; numMap[j.numero].push(j.jugador); } });
-  var repetidos = Object.keys(numMap).filter(function(n){ return numMap[n].length > 1; });
-  if (repetidos.length) {
-    con.innerHTML += '<div style="margin-top:22px"><div class="dblock-title" style="padding:0 0 4px">Dorsales repetidos</div><div class="dupe-row">'
-      + repetidos.map(function(n){ return '<div class="dupe-card"><div class="n">'+escHtml(n)+'</div><div class="who">'+numMap[n].map(escHtml).join(' · ')+'</div></div>'; }).join('')
-      + '</div></div>';
-  }
-}
-
-// ── COMPARTIR ──
-// Al compartir se copia a "compartidas" solo lo público de esa camiseta, con un código imposible de adivinar.
-// Nunca van el valor, la procedencia ni las fotos originales (pueden traer la ubicación GPS del celular).
-function fotosPublicas(j) {
-  var e = j.estudio;
-  return e && Array.isArray(e.fotos) && JSON.stringify(e.originales) === JSON.stringify(j.photos) ? e.fotos : [];
-}
-// Versión liviana para las listas; si no hay foto de estudio, la original.
-function fotoMini(j) { return fotosPublicas(j).length && j.estudio.mini ? j.estudio.mini : (j.photos||[])[0]; }
-function datosPublicos(j) {
-  var d = { fotos: fotosPublicas(j) };
-  ['anio','modelo','version','edicionEspecial','edicionDesc','talle','mangas','torneo','estado','jugador','numero','fechaPartido']
-    .forEach(function(k) { d[k] = j[k] || ''; });
-  return d;
-}
-function nuevoCodigo() {
-  var b = new Uint8Array(16);
-  crypto.getRandomValues(b);
-  return Array.prototype.map.call(b, function(x) { return ('0' + x.toString(16)).slice(-2); }).join('');
-}
-function pintarCompartir(j) {
-  var btn = document.getElementById('SHARE_BTN'), info = document.getElementById('shareInfo');
-  btn.disabled = false;
-  btn.innerHTML = ICONS.whatsapp + '<span>' + (j.compartida ? 'Enviar por WhatsApp' : 'Compartir ficha') + '</span>';
-  info.style.display = j.compartida ? 'block' : 'none';
-  info.innerHTML = j.compartida
-    ? 'Esta ficha está compartida: quien tenga el link la ve, sin precio ni procedencia.' + (fotosPublicas(j).length ? '' : ' <b>Va sin fotos</b> porque todavía no tiene las de estudio.')
-      + ' <button type="button" onclick="dejarDeCompartir(\'' + escHtml(j.id) + '\')" style="background:none;border:none;padding:8px 0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Dejar de compartir</button>'
-    : '';
-}
-function compartir(id) {
-  var j = db.find(function(x) { return x.id === id; });
-  if (!j) return;
-  if (j.compartida) { shareWhatsApp(j); return; }
-  var codigo = nuevoCodigo(), btn = document.getElementById('SHARE_BTN'), lote = fs.batch();
-  btn.disabled = true;
-  btn.innerHTML = '<span>Preparando link…</span>';
-  lote.set(fs.collection('compartidas').doc(codigo), datosPublicos(j));
-  lote.update(fs.collection('camisetas').doc(id), { compartida: codigo });
-  lote.commit().then(function() {
-    j.compartida = codigo;
-    showToast('success', 'Link listo');
-  }).catch(function(e) {
-    showToast('error', 'No se pudo compartir: ' + e.message);
-  }).then(function() { if (currentDetailId === id) pintarCompartir(j); });
-}
-function dejarDeCompartir(id) {
-  var j = db.find(function(x) { return x.id === id; });
-  if (!j || !j.compartida) return;
-  var lote = fs.batch();
-  lote.delete(fs.collection('compartidas').doc(j.compartida));
-  lote.update(fs.collection('camisetas').doc(id), { compartida: firebase.firestore.FieldValue.delete() });
-  lote.commit().then(function() {
-    delete j.compartida;
-    showToast('info', 'El link dejó de funcionar');
-    if (currentDetailId === id) pintarCompartir(j);
-  }).catch(function(e) { showToast('error', 'No se pudo quitar: ' + e.message); });
-}
-function shareWhatsApp(j) {
-  var lines = ['🏆 ColecciónCAP — Peñarol', ''];
-  if (j.anio) lines.push('Año: ' + j.anio);
-  if (j.modelo) lines.push('Marca: ' + j.modelo);
-  if (j.version) lines.push('Versión: ' + j.version);
-  if (j.torneo) lines.push('Torneo: ' + j.torneo);
-  if (j.jugador) lines.push('Jugador: ' + (j.numero ? '#' + j.numero + ' ' : '') + j.jugador);
-  if (j.talle) lines.push('Talle: ' + j.talle + (j.mangas ? ' · ' + j.mangas : ''));
-  if (j.estado) lines.push('Estado: ' + j.estado);
-  lines.push('', 'Ver ficha: ' + BASE_URL + 'web/ficha.html?f=' + j.compartida);
-  window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
-  // Se actualiza la copia por si la ficha o las fotos cambiaron desde la última vez.
-  fs.collection('compartidas').doc(j.compartida).set(datosPublicos(j)).catch(function(e) { console.error(e); });
-}
-
-// ── INIT ──
-paintChrome();
-document.getElementById('sortBy') && (document.getElementById('sortBy').value = 'anio_asc');
 </script>
-
 </body>
 </html>
