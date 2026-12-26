@@ -1,6 +1,6 @@
 {
-  "name": "ColecciónCAP",
-  "short_name": "ColecciónCAP",
+  "name": "Colección CAP",
+  "short_name": "Colección CAP",
   "description": "Colección de Camisetas Peñarol",
   "start_url": "./",
   "display": "standalone",

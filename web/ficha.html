@@ -33,8 +33,7 @@ button,input,select{font:inherit;color:inherit}
 .raya{height:14px;background:repeating-linear-gradient(90deg,var(--oro) 0 28px,var(--negro) 28px 56px)}
 .marco{max-width:1320px;margin:0 auto;padding:28px clamp(20px,4vw,48px) 72px}
 .cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;margin-bottom:36px}
-.marca{font-family:Poppins,sans-serif;font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;text-decoration:none;color:var(--texto)}
-.marca b{color:var(--oro);font-weight:900}
+.marca{display:block;flex:none}.marca img{display:block;width:234px;height:auto}
 nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}
 nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--texto);text-decoration:none;cursor:pointer;font-weight:600}
 nav a:hover,nav button:hover,nav a[aria-current]{color:var(--oro)}
@@ -81,7 +80,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <body>
 <div class="raya" aria-hidden="true"></div>
 <div class="marco">
-  <header class="cabeza"><span class="marca">Colección <b>CAP</b></span></header>
+  <header class="cabeza"><span class="marca"><img src="logo.svg" alt="Colección CAP" width="234" height="48"></span></header>
   <main id="vista"><p class="vacio" role="status">Cargando la ficha…</p></main>
 </div>
 <script src="1891.js"></script>

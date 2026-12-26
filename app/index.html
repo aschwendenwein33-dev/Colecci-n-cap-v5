@@ -6,10 +6,10 @@
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ColecciónCAP">
+<meta name="apple-mobile-web-app-title" content="Colección CAP">
 <link rel="apple-touch-icon" href="../icono.png">
 <meta name="theme-color" content="#FFCB05">
-<title>ColecciónCAP</title>
+<title>Colección CAP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Poppins:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -97,7 +97,7 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-hei
 /* ── COLECCIÓN HEADER ── */
 .coleccion-hero{margin:16px 20px 0;border-radius:16px;overflow:hidden;background-image:linear-gradient(180deg,rgba(12,11,10,0.55) 0%,rgba(12,11,10,0.9) 68%,var(--bg) 100%),url('../assets/estadio.png');background-size:cover,140% auto;background-position:center,center 20%;background-repeat:no-repeat;padding:22px 20px 20px;display:flex;flex-direction:column;gap:16px}
 .coleccion-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.hero-brand .wordmark{width:170px}
+.hero-brand .wordmark{width:230px;max-width:100%}
 .hero-brand-tag{font-family:var(--font-mono);font-size:9px;letter-spacing:0.16em;color:var(--gold);margin-top:7px;text-transform:uppercase}
 .stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stat-cell{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:11px 13px}
@@ -338,7 +338,7 @@ input.invalid,select.invalid{border-color:var(--danger-dim)}
 .login-screen.hidden{display:none}
 .login-bg{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(12,11,10,0.35) 0%,rgba(12,11,10,0.96) 78%,var(--bg) 100%),url('../assets/estadio.png');background-size:cover,cover;background-position:center,center 30%}
 .login-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;padding:40px 32px 52px;gap:16px;text-align:center}
-.login-content .wordmark{width:220px}
+.login-content .wordmark{width:290px;max-width:100%}
 .login-sub{font-size:13px;color:var(--text-3);font-family:var(--font-mono);letter-spacing:0.18em;text-transform:uppercase}
 .login-divider{width:52px;height:2px;background:var(--gold);margin:2px 0}
 .login-btn{display:flex;align-items:center;gap:12px;padding:14px 28px;background:#fff;color:#2a2a2a;border:none;border-radius:12px;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(0,0,0,0.3);margin-top:8px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -383,7 +383,7 @@ input.invalid,select.invalid{border-color:var(--danger-dim)}
   body{padding-bottom:env(safe-area-inset-bottom)}
   .shell{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
   .topbar{padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));flex-wrap:nowrap}
-  .topbar-brand{min-width:0;flex:1 1 auto}.topbar-brand>div{min-width:0;max-width:150px;width:100%}.topbar-brand .wordmark svg{width:100%;height:auto}
+  .topbar-brand{min-width:0;flex:1 1 auto}.topbar-brand>div{min-width:0;max-width:176px;width:100%}.topbar-brand .wordmark svg{width:100%;height:auto}
   .icon-btn{width:44px;height:44px}
   .btn{min-height:44px}
   .panel{padding:0 16px}
@@ -701,24 +701,14 @@ var ICONS = {
   whatsapp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
 };
 
+// Logo Tres rayas, siempre en dorado sobre negro.
 function wordmarkSVG(width){
-  return '<svg viewBox="-4 -40 826 144" width="'+width+'" style="display:block" role="img" aria-label="Colección"><g fill="currentColor">'
-    +'<path d="M89.4 19.2 A50 50 0 1 0 89.4 80.8 L65.8 62.3 A20 20 0 1 1 65.8 37.7 Z"></path>'
-    +'<circle cx="151.4" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="30"></circle>'
-    +'<path d="M213.4 0 h30 v70 h40 v30 h-70 Z"></path>'
-    +'<path d="M295.4 0 h70 v26 h-40 v11 h32 v26 h-32 v11 h40 v26 h-70 Z"></path>'
-    +'<path d="M466.8 19.2 A50 50 0 1 0 466.8 80.8 L443.2 62.3 A20 20 0 1 1 443.2 37.7 Z"></path>'
-    +'<path d="M568.2 19.2 A50 50 0 1 0 568.2 80.8 L544.6 62.3 A20 20 0 1 1 544.6 37.7 Z"></path>'
-    +'<path d="M580.2 0 h30 v100 h-30 Z"></path>'
-    +'<circle cx="672.2" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="30"></circle>'
-    +'<path d="M670.2 -6 L694.2 -34 L718.2 -34 L694.2 -6 Z"></path>'
-    +'<path d="M734.2 0 h28 l28 60 v-60 h28 v100 h-28 l-28 -60 v60 h-28 Z"></path>'
-    +'</g></svg>';
+  return '<svg viewBox="0 0 1461.42 300" width="'+width+'" style="display:block;max-width:100%;height:auto" role="img" aria-label="Colección CAP"><path d="M67.74 149.61Q85.55 149.61 99.58 156.29Q113.61 162.97 122.42 175.16Q131.23 187.35 134.13 203.61H88.84Q85.74 196.84 80.03 193.06Q74.32 189.29 66.97 189.29Q56.13 189.29 49.84 197.42Q43.55 205.55 43.55 219.29Q43.55 233.03 49.84 241.16Q56.13 249.29 66.97 249.29Q74.32 249.29 80.03 245.52Q85.74 241.74 88.84 234.97H134.13Q131.23 251.23 122.42 263.42Q113.61 275.61 99.58 282.29Q85.55 288.97 67.74 288.97Q47.03 288.97 31.74 280.16Q16.45 271.35 8.23 255.48Q0 239.61 0 219.29Q0 198.97 8.23 183.1Q16.45 167.23 31.74 158.42Q47.03 149.61 67.74 149.61ZM142.74 218.9Q142.74 198.77 152.23 182.71Q161.71 166.65 177.87 157.65Q194.03 148.65 213.39 148.65Q232.74 148.65 248.81 157.65Q264.87 166.65 274.26 182.71Q283.65 198.77 283.65 218.9Q283.65 239.03 274.26 255.1Q264.87 271.16 248.71 280.26Q232.55 289.35 213.39 289.35Q194.03 289.35 177.87 280.26Q161.71 271.16 152.23 255.1Q142.74 239.03 142.74 218.9ZM240.1 218.9Q240.1 204.77 233.13 196.55Q226.16 188.32 213.39 188.32Q200.42 188.32 193.45 196.55Q186.48 204.77 186.48 218.9Q186.48 232.84 193.45 241.06Q200.42 249.29 213.39 249.29Q226.16 249.29 233.13 241.06Q240.1 232.84 240.1 218.9ZM339.1 255.48H380.52V288H296.13V150.97H339.1ZM434.03 185.23V202.06H476.61V234.39H434.03V253.74H482.42V288H391.06V150.97H482.42V185.23ZM559.55 149.61Q577.35 149.61 591.39 156.29Q605.42 162.97 614.23 175.16Q623.03 187.35 625.94 203.61H580.65Q577.55 196.84 571.84 193.06Q566.13 189.29 558.77 189.29Q547.94 189.29 541.65 197.42Q535.35 205.55 535.35 219.29Q535.35 233.03 541.65 241.16Q547.94 249.29 558.77 249.29Q566.13 249.29 571.84 245.52Q577.55 241.74 580.65 234.97H625.94Q623.03 251.23 614.23 263.42Q605.42 275.61 591.39 282.29Q577.35 288.97 559.55 288.97Q538.84 288.97 523.55 280.16Q508.26 271.35 500.03 255.48Q491.81 239.61 491.81 219.29Q491.81 198.97 500.03 183.1Q508.26 167.23 523.55 158.42Q538.84 149.61 559.55 149.61ZM702.29 149.61Q720.1 149.61 734.13 156.29Q748.16 162.97 756.97 175.16Q765.77 187.35 768.68 203.61H723.39Q720.29 196.84 714.58 193.06Q708.87 189.29 701.52 189.29Q690.68 189.29 684.39 197.42Q678.1 205.55 678.1 219.29Q678.1 233.03 684.39 241.16Q690.68 249.29 701.52 249.29Q708.87 249.29 714.58 245.52Q720.29 241.74 723.39 234.97H768.68Q765.77 251.23 756.97 263.42Q748.16 275.61 734.13 282.29Q720.1 288.97 702.29 288.97Q681.58 288.97 666.29 280.16Q651 271.35 642.77 255.48Q634.55 239.61 634.55 219.29Q634.55 198.97 642.77 183.1Q651 167.23 666.29 158.42Q681.58 149.61 702.29 149.61ZM824.13 150.97V288H781.16V150.97ZM836.61 218.9Q836.61 198.77 846.1 182.71Q855.58 166.65 871.74 157.65Q887.9 148.65 907.26 148.65Q926.61 148.65 942.68 157.65Q958.74 166.65 968.13 182.71Q977.52 198.77 977.52 218.9Q977.52 239.03 968.13 255.1Q958.74 271.16 942.58 280.26Q926.42 289.35 907.26 289.35Q887.9 289.35 871.74 280.26Q855.58 271.16 846.1 255.1Q836.61 239.03 836.61 218.9ZM933.97 218.9Q933.97 204.77 927 196.55Q920.03 188.32 907.26 188.32Q894.29 188.32 887.32 196.55Q880.35 204.77 880.35 218.9Q880.35 232.84 887.32 241.06Q894.29 249.29 907.26 249.29Q920.03 249.29 927 241.06Q933.97 232.84 933.97 218.9ZM932.03 124.84 881.9 143.03V114.39L932.03 93.1ZM1121.42 288H1078.45L1032.97 219.1V288H990V150.97H1032.97L1078.45 221.03V150.97H1121.42Z" fill="#FFCB05" fill-rule="evenodd"/><path d="M1223.2 199.68V190.47Q1223.2 184.57 1219.03 180.39Q1215.75 177.12 1211.42 176.41Q1207.08 177.12 1203.81 180.39Q1199.64 184.57 1199.64 190.47V247.53Q1199.64 253.43 1203.81 257.61Q1207.08 260.88 1211.42 261.59Q1215.75 260.88 1219.03 257.61Q1223.2 253.43 1223.2 247.53V238.32H1249.42V247.53Q1249.42 264.29 1237.57 276.15Q1227.5 286.21 1213.89 287.73V288H1208.95V287.73Q1195.34 286.21 1185.27 276.15Q1173.42 264.29 1173.42 247.53V190.47Q1173.42 173.71 1185.27 161.85Q1195.34 151.79 1208.95 150.27V150H1213.89V150.27Q1227.5 151.79 1237.57 161.85Q1249.42 173.71 1249.42 190.47V199.68Z" fill="#FFCB05" fill-rule="evenodd"/><path d="M1261.42 0H1361.42V300H1261.42ZM1273.42 288H1299.64V245.91H1323.2V288H1349.42V190.47Q1349.42 173.71 1337.57 161.85Q1327.5 151.79 1313.89 150.27V150H1308.95V150.27Q1295.34 151.79 1285.27 161.85Q1273.42 173.71 1273.42 190.47ZM1311.42 176.41Q1315.75 177.12 1319.03 180.39Q1323.2 184.57 1323.2 190.47V219.69H1299.64V190.47Q1299.64 184.57 1303.81 180.39Q1307.08 177.12 1311.42 176.41Z" fill="#FFCB05" fill-rule="evenodd"/><path d="M1373.42 288V150H1408.95Q1425.71 150 1437.57 161.85Q1449.42 173.71 1449.42 190.47V205.44Q1449.42 222.2 1437.57 234.06Q1425.71 245.91 1408.95 245.91H1399.64V288ZM1399.64 219.69H1408.95Q1414.85 219.69 1419.03 215.52Q1423.2 211.34 1423.2 205.44V190.47Q1423.2 184.57 1419.03 180.39Q1414.85 176.22 1408.95 176.22H1399.64V219.69Z" fill="#FFCB05" fill-rule="evenodd"/></svg>';
 }
 
 function paintChrome(){
-  document.getElementById('loginWordmark').innerHTML = '<div class="wordmark">'+wordmarkSVG(220)+'</div>';
-  document.getElementById('topWordmark').innerHTML = '<div class="wordmark">'+wordmarkSVG(150)+'</div><div class="topbar-tag">Camisetas Peñarol</div>';
+  document.getElementById('loginWordmark').innerHTML = '<div class="wordmark">'+wordmarkSVG(290)+'</div>';
+  document.getElementById('topWordmark').innerHTML = '<div class="wordmark">'+wordmarkSVG(180)+'</div><div class="topbar-tag">Camisetas Peñarol</div>';
   document.getElementById('ICON_NFC_BTN').innerHTML = ICONS.nfc;
   document.getElementById('ICON_PLUS_BTN').innerHTML = ICONS.plus + 'Nueva pieza';
   document.getElementById('NAV_COLECCION').innerHTML = ICONS.grid + '<span>Colección</span>';
@@ -1055,7 +1045,7 @@ function renderColeccionHero(){
       }).join('');
   document.getElementById('coleccionHero').innerHTML =
     '<div class="coleccion-hero-top">'
-    + '<div class="hero-brand"><div class="wordmark">'+wordmarkSVG(190)+'</div><div class="hero-brand-tag">CAP · Camisetas Peñarol</div></div>'
+    + '<div class="hero-brand"><div class="wordmark">'+wordmarkSVG(230)+'</div><div class="hero-brand-tag">Camisetas Peñarol</div></div>'
     + '</div>'
     + '<div class="stat-strip">'
     + '<div class="stat-cell"><div class="v">'+total+'</div><div class="l">Piezas</div></div>'

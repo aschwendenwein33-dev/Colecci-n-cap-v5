@@ -30,6 +30,9 @@ button,input,select{font:inherit;color:inherit}
 .portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%}
 .portada picture{display:contents}.portada source{display:none}
 .portada>*:not(picture){position:relative}
+.portada::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(5,5,5,.8) 0%,rgba(5,5,5,.74) 44%,rgba(5,5,5,0) 68%)}
+.portada>div,.portada>.aviso{z-index:1}
+.portada h1,.portada .aviso{color:var(--oro)}
 .portada .aviso{font-size:17px;font-weight:600}
 .portada h1{font-family:Poppins,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
 .portada h1 span{display:block}
@@ -43,6 +46,7 @@ button,input,select{font:inherit;color:inherit}
 @media (max-aspect-ratio:3/4){
  .portada .aviso{align-self:flex-start;background:var(--negro);padding:6px 12px;border-radius:3px;font-size:15px}
  .portada img{object-position:50% 0}
+ .portada::after{background:linear-gradient(0deg,rgba(5,5,5,.86) 0%,rgba(5,5,5,.8) 50%,rgba(5,5,5,0) 74%)}
  .portada .l1{font-size:13.6vw}.portada .l2{font-size:40.5vw}
  .entrar .boton{width:100%}.entrar p{order:-1}
 }
@@ -51,8 +55,7 @@ button,input,select{font:inherit;color:inherit}
 .raya{height:14px;background:repeating-linear-gradient(90deg,var(--oro) 0 28px,var(--negro) 28px 56px)}
 .marco{max-width:1320px;margin:0 auto;padding:28px clamp(20px,4vw,48px) 72px}
 .cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;margin-bottom:36px}
-.marca{font-family:Poppins,sans-serif;font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;text-decoration:none;color:var(--texto)}
-.marca b{color:var(--oro);font-weight:900}
+.marca{display:block;flex:none}.marca img{display:block;width:234px;height:auto}
 nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}
 nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--texto);text-decoration:none;cursor:pointer;font-weight:600}
 nav a:hover,nav button:hover,nav a[aria-current]{color:var(--oro)}
@@ -124,7 +127,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div class="raya" aria-hidden="true"></div>
   <div class="marco">
     <header class="cabeza">
-      <a class="marca" href="#/">Colección <b>CAP</b></a>
+      <a class="marca" href="#/"><img src="web/logo.svg" alt="Colección CAP" width="234" height="48"></a>
       <nav aria-label="Principal">
         <a href="#/" data-nav="camisetas">Camisetas</a>
         <a href="#/jugadores" data-nav="jugadores">Jugadores</a>
