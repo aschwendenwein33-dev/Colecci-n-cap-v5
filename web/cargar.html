@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cargar fotos de estudio | Colección CAP</title>
+<style>
+body{margin:0;background:#0C0B0A;color:#EDE8DF;font:17px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 24px}
+h1{font-size:30px;line-height:1.15;margin:0 0 12px}
+button,.archivos{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border:0;border-radius:3px;background:#FFCB05;color:#0C0B0A;font:700 17px system-ui,sans-serif;cursor:pointer}
+input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+input:focus-visible+.archivos,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+progress{width:100%;height:18px;margin-top:28px;accent-color:#FFCB05}
+#estado{white-space:pre-line;margin-top:14px}
+a{color:#FFCB05}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Cargar fotos de estudio</h1>
+<p>Elegí los cuatro archivos zip juntos, sin descomprimirlos. Tus fotos originales no se borran ni se modifican. Si se corta, volvé a elegir los mismos archivos y sigue donde quedó.</p>
+<button type="button" id="entrar">Ingresar con Google</button>
+<div id="zona" hidden><input type="file" id="zips" accept=".zip,application/zip" multiple><label class="archivos" for="zips">Elegir los zip</label></div>
+<progress id="barra" max="1" value="0" hidden aria-label="Avance"></progress>
+<p id="estado" role="status"></p>
+<p><a href="./">Volver a la colección</a></p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<script>
+(function(){
+'use strict';
+firebase.initializeApp({apiKey:"AIzaSyB5SVHc7ZuW3SfydN5Z3Tkf6QYGmxgugYo",authDomain:"coleccioncap.firebaseapp.com",projectId:"coleccioncap",storageBucket:"coleccioncap.firebasestorage.app",messagingSenderId:"889091701271",appId:"1:889091701271:web:53a8fa07c9d524c2a9fa52"});
+var DUENO="Ku9YuEA0A0O9kipjh1FNsesz3a62",VERSION='grafito-1',auth=firebase.auth(),$=function(i){return document.getElementById(i);};
+function decir(t){$('estado').textContent=t;}
+$('entrar').onclick=function(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){decir('No se pudo ingresar ('+e.code+').');});};
+auth.onAuthStateChanged(function(u){
+  var ok=!!u&&u.uid===DUENO;$('entrar').hidden=ok;$('zona').hidden=!ok;
+  if(u&&!ok){decir('Esa cuenta no tiene acceso.');auth.signOut();}
+});
+// Los zip vienen sin comprimir: se lee el índice y se recorta cada foto sin cargar todo en memoria.
+async function indice(f){
+  var t=Math.min(f.size,65557),v=new DataView(await f.slice(f.size-t).arrayBuffer()),p=-1;
+  for(var i=t-22;i>=0;i--) if(v.getUint32(i,true)===0x06054b50){p=i;break;}
+  if(p<0) throw new Error(f.name+' no es un zip válido');
+  var n=v.getUint16(p+10,true),tam=v.getUint32(p+12,true),ini=v.getUint32(p+16,true),d=new DataView(await f.slice(ini,ini+tam).arrayBuffer()),r=[],o=0;
+  for(var k=0;k<n;k++){
+    var m=d.getUint16(o+10,true),s=d.getUint32(o+20,true),ln=d.getUint16(o+28,true),le=d.getUint16(o+30,true),lc=d.getUint16(o+32,true),h=d.getUint32(o+42,true);
+    var nombre=new TextDecoder().decode(new Uint8Array(d.buffer,o+46,ln));if(m!==0) throw new Error(f.name+' fue modificado; usá el original');
+    r.push({f:f,nombre:nombre,h:h,s:s});o+=46+ln+le+lc;
+  }
+  return r;
+}
+async function foto(e){
+  var c=new DataView(await e.f.slice(e.h,e.h+30).arrayBuffer()),i=e.h+30+c.getUint16(26,true)+c.getUint16(28,true);
+  return e.f.slice(i,i+e.s,'image/webp');
+}
+async function subir(id,parte,e){
+  var ref=firebase.storage().ref('camisetas/'+id+'/estudio-'+VERSION+'-'+parte+'.webp');
+  for(var n=1;;n++){ try{ await ref.put(await foto(e),{contentType:'image/webp',cacheControl:'private, max-age=31536000'});return await ref.getDownloadURL(); }catch(x){ if(n===3) throw x; await new Promise(function(r){setTimeout(r,1500*n);}); } }
+}
+var trabajando=false;
+addEventListener('beforeunload',function(e){if(trabajando) e.preventDefault();});
+$('zips').onchange=async function(){
+  var archivos=[].slice.call(this.files);this.value='';if(!archivos.length||trabajando) return;
+  trabajando=true;$('zona').hidden=true;$('barra').hidden=false;$('barra').value=0;decir('Leyendo los archivos…');
+  try{
+    var g={};for(var f of archivos) for(var e of await indice(f)){var m=e.nombre.match(/^(.+)__(0|1|2|mini)\.webp$/);if(m)(g[m[1]]=g[m[1]]||{})[m[2]]=e;}
+    var col=firebase.firestore().collection('camisetas'),docs={};(await col.get()).forEach(function(d){docs[d.id]=d.data();});
+    var ids=Object.keys(g),faltan=ids.filter(function(i){return !docs[i];}),cola=ids.filter(function(i){var d=docs[i];return d&&g[i][0]&&g[i][1]&&g[i][2]&&g[i].mini&&!(d.estudio&&d.estudio.version===VERSION);});
+    var total=cola.length,listas=0,errores=[];
+    async function obrero(){
+      for(var id;(id=cola.shift());){
+        try{
+          var u=await Promise.all(['0','1','2','mini'].map(function(p){return subir(id,p,g[id][p]);}));
+          await col.doc(id).update({estudio:{version:VERSION,fotos:u.slice(0,3),mini:u[3],originales:docs[id].photos||[]}});
+        }catch(x){errores.push(id+' ('+(x.code||x.message)+')');}
+        listas++;$('barra').value=listas/total;decir('Camisetas cargadas: '+(listas-errores.length)+' de '+total+'. No cierres esta página.');
+      }
+    }
+    await Promise.all([obrero(),obrero(),obrero()]);
+    $('barra').value=1;
+    decir((total?'Listo: '+(total-errores.length)+' camisetas cargadas.':'No había fotos nuevas para cargar.')+(errores.length?'\nFallaron '+errores.length+': '+errores.slice(0,8).join(', ')+'\nVolvé a elegir los zip para reintentar.':'')+(faltan.length?'\nSin ficha en la base: '+faltan.join(', '):''));
+  }catch(x){decir('No se pudo completar: '+(x.message||x));}
+  trabajando=false;$('zona').hidden=false;
+};
+})();
+</script>
+</body>
+</html>

@@ -162,7 +162,11 @@ function el(tag,attrs){
   for(var i=2;i<arguments.length;i++) [].concat(arguments[i]).forEach(function(h){ if(h!=null&&h!==false&&h!=='') n.append(h); });
   return n;
 }
-function fotos(j){return (Array.isArray(j.photos)?j.photos:[]).filter(function(u){return /^https:\/\//.test(u);});}
+// Fotos de estudio: valen solo mientras las originales sean las mismas con las que se hicieron.
+function estudio(j){var e=j.estudio;return e&&Array.isArray(e.fotos)&&JSON.stringify(e.originales)===JSON.stringify(j.photos)&&e.fotos.every(function(u){return /^https:\/\//.test(u);})?e:null;}
+function mini(j){var e=estudio(j);return e?e.mini:originales(j)[0];}
+function fotos(j){var e=estudio(j);return e?e.fotos:originales(j);}
+function originales(j){return (Array.isArray(j.photos)?j.photos:[]).filter(function(u){return /^https:\/\//.test(u);});}
 function titulo(j){return j.jugador?[j.jugador,j.numero].filter(Boolean).join(' '):(j.torneo||j.version||j.id);}
 function subtitulo(j){return [j.anio,j.jugador?j.torneo:null,j.modelo].filter(Boolean).join(', ');}
 function anio(j,si){return parseInt(j.anio,10)||si;}
@@ -187,7 +191,7 @@ function verColeccion(){
     }).sort(function(a,b){return orden==='asc'?anio(a,9999)-anio(b,9999):anio(b,0)-anio(a,0);});
     cuenta.textContent=plural(r.length);
     lista.replaceChildren.apply(lista,r.map(function(j){
-      var f=fotos(j)[0];
+      var f=mini(j);
       return el('li',{},el('a',{class:'pieza',href:enlace(j)},
         el('div',{class:'foto'},f?el('img',{src:f,alt:'',loading:'lazy'}):'Sin foto'),
         el('h2',{},titulo(j)),el('p',{},subtitulo(j))));
@@ -213,10 +217,12 @@ function verPieza(id){
   var j=piezas.find(function(x){return String(x.id)===id;})||piezas.find(function(x){return String(x.id).toUpperCase()===id.toUpperCase();});
   var volver=el('a',{class:'boton',href:'#/'},'Volver a la colección');
   if(!j) return el('div',{class:'vacio'},el('p',{},'No hay ninguna camiseta con el ID "'+id+'".'),volver);
-  var fs=fotos(j),t=titulo(j);
+  var fs=fotos(j),t=titulo(j),actual=0,verOrig=false;
   var principal=fs.length?el('img',{src:fs[0],alt:'Camiseta '+t}):null;
   var tiras=fs.length>1?fs.map(function(u,i){return el('button',{type:'button','aria-label':'Ver foto '+(i+1),'aria-pressed':String(i===0),onclick:function(){
-    principal.src=u;tiras.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i));});}},el('img',{src:u,alt:''}));}):null;
+    actual=i;principal.src=(verOrig?originales(j):fs)[i];tiras.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i));});}},el('img',{src:u,alt:''}));}):null;
+  var cambiar=estudio(j)?el('button',{type:'button',class:'boton','aria-pressed':'false',onclick:function(){
+    verOrig=!verOrig;principal.src=(verOrig?originales(j):fs)[actual];this.setAttribute('aria-pressed',String(verOrig));}},'Ver foto original'):null;
   function fila(k,v){return v?el('div',{},el('dt',{},k),el('dd',{},String(v))):null;}
   var fecha=/^\d{4}-\d{2}-\d{2}$/.test(j.fechaPartido||'')?j.fechaPartido.split('-').reverse().join('/'):j.fechaPartido;
   var especial=j.edicionEspecial==='si'?(j.edicionDesc||'Sí'):null;
@@ -229,7 +235,7 @@ function verPieza(id){
     el('div',{},el('h1',{},t),el('p',{class:'sub'},subtitulo(j)),
       el('dl',{class:'datos'},fila('Versión',j.version),fila('Marca',j.modelo),fila('Torneo',j.torneo),fila('Fecha del partido',fecha),fila('Talle',j.talle),fila('Mangas',j.mangas),fila('Estado',j.estado),fila('Edición especial',especial),fila('ID',j.id)),
       reservado,
-      el('div',{class:'acciones'},el('a',{class:'boton',href:APP+'?uid='+encodeURIComponent(j.id),target:'_blank',rel:'noopener'},'Editar en la app')))));
+      el('div',{class:'acciones'},cambiar,el('a',{class:'boton',href:APP+'?uid='+encodeURIComponent(j.id),target:'_blank',rel:'noopener'},'Editar en la app')))));
 }
 
 function verJugadores(){
