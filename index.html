@@ -34,10 +34,7 @@ button,input,select{font:inherit;color:inherit}
 .portada>div,.portada>.aviso{z-index:1}
 .portada h1,.portada .aviso{color:var(--oro)}
 .portada .aviso{font-size:17px;font-weight:600}
-.portada h1{font-family:Poppins,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
-.portada h1 span{display:block}
-.portada .l1{font-size:clamp(46px,7.1vw,128px);line-height:1}
-.portada .l2{margin-left:-.04em;font-size:clamp(130px,21.5vw,390px);line-height:.8}
+.portada h1 img{position:static;display:block;width:min(46vw,760px,74vh);height:auto;object-fit:contain}
 .entrar{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:clamp(28px,3vw,44px)}
 .entrar .boton{min-height:60px;padding:0 34px;font-size:18px;font-weight:700}
 .entrar p{font-size:19px}
@@ -47,7 +44,7 @@ button,input,select{font:inherit;color:inherit}
  .portada .aviso{align-self:flex-start;background:var(--negro);padding:6px 12px;border-radius:3px;font-size:15px}
  .portada img{object-position:50% 0}
  .portada::after{background:linear-gradient(0deg,rgba(5,5,5,.86) 0%,rgba(5,5,5,.8) 50%,rgba(5,5,5,0) 74%)}
- .portada .l1{font-size:13.6vw}.portada .l2{font-size:40.5vw}
+ .portada h1 img{width:100%}
  .entrar .boton{width:100%}.entrar p{order:-1}
 }
 
@@ -55,7 +52,7 @@ button,input,select{font:inherit;color:inherit}
 .raya{height:14px;background:repeating-linear-gradient(90deg,var(--oro) 0 28px,var(--negro) 28px 56px)}
 .marco{max-width:1320px;margin:0 auto;padding:28px clamp(20px,4vw,48px) 72px}
 .cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;margin-bottom:36px}
-.marca{display:block;flex:none}.marca img{display:block;width:234px;height:auto}
+.marca{display:block;flex:none}.marca img{display:block;width:250px;height:auto}
 nav{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}
 nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--texto);text-decoration:none;cursor:pointer;font-weight:600}
 nav a:hover,nav button:hover,nav a[aria-current]{color:var(--oro)}
@@ -114,7 +111,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   </picture>
   <p class="aviso">Colección privada</p>
   <div>
-    <h1><span class="l1">Colección</span><span class="l2">CAP</span></h1>
+    <h1><img src="web/logo-portada.svg" alt="Colección CAP" width="807" height="435"></h1>
     <div class="entrar">
       <button type="button" class="boton lleno" id="entrar" disabled>Cargando…</button>
       <p>Historia aurinegra en camisetas.</p>
@@ -127,7 +124,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <div class="raya" aria-hidden="true"></div>
   <div class="marco">
     <header class="cabeza">
-      <a class="marca" href="#/"><img src="web/logo.svg" alt="Colección CAP" width="234" height="48"></a>
+      <a class="marca" href="#/"><img src="web/logo.svg" alt="Colección CAP" width="250" height="43"></a>
       <nav aria-label="Principal">
         <a href="#/" data-nav="camisetas">Camisetas</a>
         <a href="#/jugadores" data-nav="jugadores">Jugadores</a>
