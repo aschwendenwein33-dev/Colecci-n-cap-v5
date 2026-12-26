@@ -2,137 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#FFCB05">
-<title>Certificado · ColecciónCAP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Poppins:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<style>
-:root{
-  --bg:#0C0B0A;--bg-bar:#0F0E0C;--surface:#141311;--cell:#121110;
-  --border-strong:#24221d;--border:#2b2924;--divider:#201f1b;
-  --gold:#FFCB05;--text:#EDE8DF;--text-2:#cfcabf;--text-3:#9b978d;
-  --label:#7d786d;--muted:#6e6a61;
-  --font-head:'Poppins',sans-serif;--font-mono:'IBM Plex Mono',monospace;--font-body:'Archivo',sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;display:flex;justify-content:center}
-.card{width:100%;max-width:460px;min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
-@media(min-width:520px){.card{min-height:auto;margin:40px 0;border-radius:22px;overflow:hidden;border:1px solid var(--border-strong);box-shadow:0 30px 70px rgba(0,0,0,0.5)}}
-
-.cert-header{flex:none;padding:40px 22px 18px;color:var(--bg);background-image:linear-gradient(180deg,rgba(255,203,5,0.82) 0%,rgba(255,203,5,0.94) 100%),url('assets/estadio.png');background-size:cover,cover;background-position:center,center;background-blend-mode:normal,luminosity}
-.cert-header .k{font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;display:flex;align-items:center;gap:6px}
-.cert-header .t{font-family:var(--font-head);font-weight:900;font-size:34px;line-height:0.98;text-transform:uppercase;margin-top:12px}
-.stripe{flex:none;height:10px;background:repeating-linear-gradient(90deg,#0C0B0A 0 14px,#FFCB05 14px 28px)}
-.cert-body{flex:1;background:var(--bg);padding:22px 22px 30px;display:flex;flex-direction:column;gap:18px}
-.cert-top{display:flex;gap:16px;align-items:flex-start}
-.cert-photo{width:92px;height:116px;border-radius:8px;flex:none;overflow:hidden;background:repeating-linear-gradient(90deg,#201e1a 0 12px,#100f0d 12px 24px);border:1px solid var(--border-strong)}
-.cert-photo img{width:100%;height:100%;object-fit:cover}
-.cert-top .k{font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;color:var(--gold)}
-.cert-top .t{font-family:var(--font-head);font-weight:900;font-size:24px;line-height:1;text-transform:uppercase;margin-top:8px}
-.cert-top .s{font-size:13px;color:var(--text-3);margin-top:6px}
-.cert-table{display:flex;flex-direction:column;gap:11px;font-family:var(--font-mono);font-size:11px;color:var(--text-2)}
-.cert-table .row{display:flex;justify-content:space-between;border-bottom:1px solid var(--divider);padding-bottom:9px}
-.cert-table .row:last-child{border-bottom:none;padding-bottom:0}
-.cert-table .row span:first-child{color:var(--label)}
-.cert-table .row span.gold{color:var(--gold)}
-.cert-prov{border-left:2px solid var(--gold);padding-left:13px;font-size:13px;line-height:1.55;color:var(--text-2)}
-.cert-actions{margin-top:auto;display:flex;flex-direction:column;gap:9px}
-.cert-share{background:var(--gold);color:var(--bg);border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:14px;border:none;cursor:pointer;font-family:var(--font-body);display:flex;align-items:center;justify-content:center;gap:9px}
-.cert-share:hover{background:#ffe066}
-.cert-foot{text-align:center;font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase}
-.state-msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px 24px;text-align:center}
-.state-msg .t{font-family:var(--font-head);font-weight:900;font-size:22px;text-transform:uppercase;color:var(--text)}
-.state-msg p{font-size:13px;color:var(--text-3);font-family:var(--font-mono);line-height:1.6}
-.spinner{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--gold);animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-</style>
-</head>
-<body>
-<div class="card" id="card">
-  <div class="state-msg" id="loading">
-    <div class="spinner"></div>
-    <p>Cargando certificado…</p>
-  </div>
-</div>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Colección CAP</title>
 <script>
-var firebaseConfig = {
-  apiKey: "AIzaSyB5SVHc7ZuW3SfydN5Z3Tkf6QYGmxgugYo",
-  authDomain: "coleccioncap.firebaseapp.com",
-  projectId: "coleccioncap",
-  storageBucket: "coleccioncap.firebasestorage.app",
-  messagingSenderId: "889091701271",
-  appId: "1:889091701271:web:53a8fa07c9d524c2a9fa52"
-};
-firebase.initializeApp(firebaseConfig);
-var fs = firebase.firestore();
-
-function escHtml(str) {
-  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function showState(title, text) {
-  document.getElementById('card').innerHTML = '<div class="state-msg"><div class="t">'+title+'</div><p>'+text+'</p></div>';
-}
-
-function render(j) {
-  var photo = j.photos && j.photos[0] ? '<img src="'+j.photos[0]+'" alt="">' : '';
-  var edEsp = j.edicionEspecial === 'si' ? ('Sí' + (j.edicionDesc ? ' · ' + j.edicionDesc : '')) : 'No';
-  var rows = [
-    ['VERSIÓN', j.version || '—'],
-    ['ESTADO', j.estado || '—'],
-    ['MANGAS', j.mangas || '—'],
-    ['TALLE', j.talle || '—'],
-    ['ED. ESPECIAL', edEsp]
-  ];
-  if (j.valor) rows.push(['VALOR', 'USD ' + j.valor.toLocaleString(), true]);
-  var rowsHtml = rows.map(function(r){
-    return '<div class="row"><span>'+r[0]+'</span><span'+(r[2]?' class="gold"':'')+'>'+escHtml(r[1])+'</span></div>';
-  }).join('');
-  var provHtml = j.comentarios ? '<div class="cert-prov">'+escHtml(j.comentarios)+'</div>' : '';
-  document.getElementById('card').innerHTML =
-    '<div class="cert-header"><div class="k">⌁ CHIP LEÍDO · '+escHtml(j.id)+'</div><div class="t">Certificado<br>de pieza</div></div>'
-    + '<div class="stripe"></div>'
-    + '<div class="cert-body">'
-    +   '<div class="cert-top"><div class="cert-photo">'+photo+'</div><div><div class="k">'+escHtml(j.anio||'—')+(j.torneo?' · '+escHtml(j.torneo.toUpperCase()):'')+'</div><div class="t">'+escHtml(j.jugador||j.version||'Peñarol')+(j.numero?'<br>'+escHtml(j.numero):'')+'</div><div class="s">'+escHtml(j.modelo||'—')+'</div></div></div>'
-    +   '<div class="cert-table">'+rowsHtml+'</div>'
-    +   provHtml
-    +   '<div class="cert-actions"><button class="cert-share" onclick="shareThis()"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Compartir certificado</button>'
-    +     '<div class="cert-foot">Vista pública · sin edición</div></div>'
-    + '</div>';
-  window._currentJersey = j;
-}
-
-function shareThis() {
-  var j = window._currentJersey;
-  if (!j) return;
-  var lines = ['🏆 ColecciónCAP — Peñarol', '', j.id, 'Ver certificado: ' + window.location.href];
-  if (navigator.share) {
-    navigator.share({ title: 'ColecciónCAP', text: lines.join('\n'), url: window.location.href }).catch(function(){});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(window.location.href);
-    alert('Link copiado al portapapeles');
-  }
-}
-
-var uid = new URLSearchParams(window.location.search).get('uid');
-if (!uid) {
-  showState('Sin ID', 'Este enlace no incluye el identificador de la pieza.');
-} else {
-  fs.collection('camisetas').doc(uid).get().then(function(doc) {
-    if (!doc.exists) {
-      showState('No encontrada', 'No existe ninguna pieza registrada con el ID "' + escHtml(uid) + '".');
-      return;
-    }
-    render(doc.data());
-  }).catch(function(e) {
-    showState('No disponible', 'No se pudo cargar el certificado. Si el problema persiste, puede ser un permiso de acceso en Firestore.');
-  });
-}
+// Los chips NFC y links viejos pasan por acá: llevan a la web privada, que pide ingresar.
+location.replace('web/' + location.search);
 </script>
+</head>
+<body style="background:#0C0B0A;color:#EDE8DF;font-family:sans-serif;padding:24px">
+<p><a href="web/" style="color:#FFCB05">Ir a Colección CAP</a></p>
 </body>
 </html>

@@ -903,7 +903,7 @@ function saveJersey() {
       photos: photoUrls,
       created: prevJersey ? prevJersey.created : new Date().toISOString()
     };
-    fs.collection('camisetas').doc(id).set(jersey)
+    fs.collection('camisetas').doc(id).set(jersey, { merge: true })
       .then(function() {
         saveBtn.disabled = false;
         saveBtn.textContent = 'Guardar pieza';
