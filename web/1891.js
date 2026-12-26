@@ -53,14 +53,25 @@ async function buscarJugador(nombre,anio){
   }
   return null;
 }
+// [{nombre,anio}] -> [{nombre,anios:['2003','2012-13']}], de más a menos veces ganado
+function titulos(l){
+  var m={},o=[];(l||[]).forEach(function(t){
+    var n=String(t.nombre||'').replace(/\s+/g,' ').trim(),a=String(t.anio||'').replace(/^(\d{4})\d{2}(\d{2})$/,'$1-$2');if(!n) return;
+    if(!m[n]){m[n]={nombre:n,anios:[]};o.push(m[n]);} if(a&&m[n].anios.indexOf(a)<0) m[n].anios.push(a);
+  });
+  o.forEach(function(t){t.anios.sort();});return o.sort(function(x,y){return y.anios.length-x.anios.length;});
+}
 async function jugador(nombre,anio){
   if(!String(nombre||'').trim()) return null;
-  var k='j2:'+limpio(sinApodo(nombre))+':'+anio,g=guardado(k);if(g!==undefined) return g;
+  var k='j3:'+limpio(sinApodo(nombre))+':'+anio,g=guardado(k);if(g!==undefined) return g;
   var c=await buscarJugador(nombre,anio),d=null;
   if(c){
-    var p=(await consultar('get_player',{id:c.id})).player.perfil,num=function(x){return +x||0;};
+    var ficha=(await consultar('get_player',{id:c.id})).player,p=ficha.perfil,num=function(x){return +x||0;};
     d={id:c.id,nombre:p.nombre,completo:(p.nombre_completo||'').trim(),apodo:p.apodo||'',posicion:p.posicion||'',pais:p.pais||'',debut:(p.fecha_debut||'').slice(0,10),
-      partidos:num(p.ofganados)+num(p.ofempatados)+num(p.ofperdidos)+num(p.ofanulados),goles:num(p.ofgoles),uruguayos:num(p.campeonatosuruguayos),internacionales:num(p.campeonatosinternacionales)};
+      nacimiento:(p.fecha_nacimiento||'').slice(0,10),lugar:p.departamento||'',
+      ganados:num(p.ofganados),empatados:num(p.ofempatados),perdidos:num(p.ofperdidos),partidos:num(p.ofganados)+num(p.ofempatados)+num(p.ofperdidos)+num(p.ofanulados),goles:num(p.ofgoles),
+      clasicos:num(p.clofganados)+num(p.clofempatados)+num(p.clofperdidos)+num(p.clofanulados),clasicosGanados:num(p.clofganados),clasicosGoles:num(p.clofgoles),
+      amistosos:num(p.amganados)+num(p.amempatados)+num(p.amperdidos),amistososGoles:num(p.amgoles),titulos:titulos(ficha.oficiales)};
   }
   guardar(k,d);return d;
 }
@@ -75,26 +86,59 @@ function el(tag,attrs){
   var n=document.createElement(tag);Object.keys(attrs||{}).forEach(function(k){n.setAttribute(k,attrs[k]);});
   for(var i=2;i<arguments.length;i++) if(arguments[i]!=null&&arguments[i]!=='') n.append(arguments[i]);return n;
 }
-// Devuelve una sección que se completa sola; si 1891 no responde o no hay certeza, queda oculta.
-function seccion(j){
-  var s=el('section',{class:'historia'});s.hidden=true;
-  Promise.all([jugador(j.jugador,j.anio).catch(function(){return null;}),partido(j.fechaPartido).catch(function(){return null;})]).then(function(r){
-    var p=r[0],m=r[1];if(!p&&!m) return;
-    s.append(el('h2',{},'En la historia de Peñarol'));
-    if(m){
-      var res='Peñarol '+m.gp+' – '+m.gr+' '+m.rival+(m.pp!=null&&m.pr!=null?' ('+m.pp+'–'+m.pr+' en penales)':'');
-      s.append(el('div',{class:'dato'},el('strong',{},res),el('p',{},[j.fechaPartido.split('-').reverse().join('/'),m.torneo,m.estadio].filter(Boolean).join(', ')),m.goles?el('p',{},'Goles: '+m.goles):null,
-        el('a',{href:'https://1891.uy/partidos/'+m.id+'/ver',target:'_blank',rel:'noopener noreferrer'},'Ver el partido en 1891 BD')));
-    }
-    if(p){
-      var tit=[p.uruguayos?p.uruguayos+(p.uruguayos===1?' Campeonato Uruguayo':' Campeonatos Uruguayos'):'',p.internacionales?p.internacionales+(p.internacionales===1?' título internacional':' títulos internacionales'):''].filter(Boolean).join(' y ');
-      s.append(el('div',{class:'dato'},el('strong',{},p.nombre+(p.apodo?' («'+p.apodo+'»)':'')),el('p',{},[p.posicion,p.pais,p.debut?'debutó el '+p.debut.split('-').reverse().join('/'):''].filter(Boolean).join(', ')),
-        el('p',{},!p.partidos?'Sin partidos oficiales registrados.':p.partidos+(p.partidos===1?' partido oficial y ':' partidos oficiales y ')+p.goles+(p.goles===1?' gol':' goles')+(tit?'. '+tit:'')),
-        el('a',{href:'https://1891.uy/jugadores/'+p.id+'/ver',target:'_blank',rel:'noopener noreferrer'},'Ver su ficha en 1891 BD')));
-    }
-    s.append(el('p',{class:'fuente'},'Fuente: 1891 BD, Comisión de Historia y Patrimonio Histórico del Club Atlético Peñarol.'));
-    s.hidden=false;
-  });
+var CSS='.historia{margin-top:48px;border-top:1px solid #3a372f;padding-top:28px;color:#EDE8DF;font-family:Archivo,sans-serif;max-width:680px}'
++'.historia h2{font:900 24px/1.15 Poppins,sans-serif;margin:0 0 18px;color:#EDE8DF}.historia h3{font:900 27px/1.1 Poppins,sans-serif;margin:0;color:#FFCB05;overflow-wrap:anywhere}'
++'.historia h4{font:700 16px/1.3 Archivo,sans-serif;margin:22px 0 8px;color:#EDE8DF}.historia p{margin:6px 0 0;font-size:16px;line-height:1.5;color:#cfcabf}'
++'.historia .partido{margin-bottom:30px}.historia .partido strong{font-size:20px;color:#EDE8DF}'
++'.historia .cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:18px 0 0;background:#3a372f;border:1px solid #3a372f}.historia .cifras div{background:#141311;padding:14px 12px}'
++'.historia .cifras dt{font-size:14px;line-height:1.3;color:#b3aea3}.historia .cifras dd{margin:0;font:900 30px/1.1 Poppins,sans-serif;color:#EDE8DF}.historia .cifras div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}'
++'.historia ul{list-style:none;margin:0;padding:0}.historia li{padding:9px 0;border-top:1px solid #2b2924;font-size:16px;line-height:1.4;color:#EDE8DF}.historia li span{display:block;color:#b3aea3;font-size:15px}'
++'.historia .fuente{font-size:14px;color:#a39f94;margin-top:20px}.historia button{min-height:44px;padding:0 18px;margin-top:12px;border:1px solid #FFCB05;border-radius:6px;background:none;color:#FFCB05;font:700 15px Archivo,sans-serif;cursor:pointer}';
+function estilos(){ if(document.getElementById('css1891')) return;var e=el('style',{id:'css1891'},CSS);document.head.prepend(e); }
+function fecha(f){return f.split('-').reverse().join('/');}
+function cuantos(n,uno,varios){return n+' '+(n===1?uno:varios);}
+function verPartido(j,m){
+  var res='Peñarol '+m.gp+' – '+m.gr+' '+m.rival+(m.pp!=null&&m.pr!=null?' ('+m.pp+'–'+m.pr+' en penales)':'');
+  return el('div',{class:'partido'},el('strong',{},res),el('p',{},[fecha(j.fechaPartido),m.torneo,m.estadio].filter(Boolean).join(', ')),m.goles?el('p',{},'Goles: '+m.goles):null);
+}
+function verJugador(p){
+  var caja=el('div',{class:'jugador'},el('h3',{},p.nombre+(p.apodo?' «'+p.apodo+'»':''))),cifras=el('dl',{class:'cifras'});
+  if(p.completo&&limpio(p.completo)!==limpio(p.nombre)) caja.append(el('p',{},p.completo));
+  var linea=[p.posicion,p.pais==='Uruguay'&&p.lugar&&p.lugar!=='Uruguay'?p.lugar+', Uruguay':p.pais].filter(Boolean).join(', ');if(linea) caja.append(el('p',{},linea));
+  var fechas=[p.nacimiento?'Nació el '+fecha(p.nacimiento):'',p.debut?(p.nacimiento?'debutó en Peñarol el ':'Debutó en Peñarol el ')+fecha(p.debut):''].filter(Boolean).join(' y ');if(fechas) caja.append(el('p',{},fechas+'.'));
+  if(p.partidos){
+    [['Partidos oficiales',p.partidos],['Goles',p.goles],['Ganados',p.ganados],['Empatados',p.empatados],['Perdidos',p.perdidos],['Clásicos',p.clasicos]].forEach(function(c){cifras.append(el('div',{},el('dt',{},c[0]),el('dd',{},String(c[1]))));});
+    caja.append(cifras);
+  } else caja.append(el('p',{},'Sin partidos oficiales registrados.'));
+  if(p.clasicos) caja.append(el('p',{},'En clásicos oficiales: '+cuantos(p.clasicosGanados,'ganado','ganados')+' y '+cuantos(p.clasicosGoles,'gol','goles')+'.'));
+  if(p.amistosos) caja.append(el('p',{},'Además jugó '+cuantos(p.amistosos,'amistoso','amistosos')+' e hizo '+cuantos(p.amistososGoles,'gol','goles')+'.'));
+  if(p.titulos.length){
+    var ul=el('ul');p.titulos.forEach(function(t){ul.append(el('li',{},t.nombre,t.anios.length?el('span',{},t.anios.join(', ')):null));});
+    caja.append(el('h4',{},'Títulos oficiales'),ul);
+  }
+  return caja;
+}
+// Devuelve una sección que se completa sola, sin salir de la página.
+// Por defecto, si 1891 no responde o no hay certeza, queda oculta. Con avisar=true lo explica.
+function seccion(j,avisar){
+  estilos();
+  var s=el('section',{class:'historia','aria-live':'polite'}),hay=!!(String(j.jugador||'').trim()||j.fechaPartido);s.hidden=!avisar||!hay;
+  function buscar(){
+    var fallo=false,mal=function(){fallo=true;return null;};
+    s.replaceChildren(el('h2',{},'En la historia de Peñarol'),el('p',{},'Buscando los datos…'));
+    Promise.all([jugador(j.jugador,j.anio).catch(mal),partido(j.fechaPartido).catch(mal)]).then(function(r){
+      var p=r[0],m=r[1];s.replaceChildren(el('h2',{},'En la historia de Peñarol'));
+      if(m) s.append(verPartido(j,m));
+      if(p) s.append(verJugador(p));
+      if(p||m) s.append(el('p',{class:'fuente'},'Fuente: 1891 BD, Comisión de Historia y Patrimonio Histórico del Club Atlético Peñarol.'));
+      if(fallo){ var b=el('button',{type:'button'},'Probar de nuevo');b.onclick=buscar;s.append(el('p',{},'No se pudieron traer todos los datos.'),b); }
+      else if(!p&&String(j.jugador||'').trim()) s.append(el('p',{},'No encontramos con certeza a este jugador en 1891 BD. Revisá que el nombre y el año de la camiseta estén bien escritos.'));
+      else if(!p&&!m) s.append(el('p',{},'No encontramos ese partido en 1891 BD. Revisá la fecha.'));
+      s.hidden=!hay||!(p||m||avisar);
+      if(!avisar&&(p||m)) [].slice.call(s.children).forEach(function(n){ if(n.tagName==='BUTTON'||(n.tagName==='P'&&!n.className)) n.remove(); });
+    });
+  }
+  if(hay) buscar();
   return s;
 }
 raiz.Historia1891={jugador:jugador,partido:partido,seccion:seccion};

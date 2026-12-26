@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Poppins:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="../web/1891.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
@@ -307,6 +308,7 @@ input.invalid,select.invalid{border-color:var(--danger-dim)}
 .dupe-card .n{font-family:var(--font-head);font-weight:900;font-size:26px;color:var(--gold);line-height:1}
 .dupe-card .who{font-size:11px;color:var(--text-3);margin-top:6px;line-height:1.4}
 
+.cedula-body .historia{margin-top:8px;padding-top:22px}
 /* ── NFC TAB ── */
 .nfc-panel{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:22px;margin-top:20px}
 .nfc-panel-title{font-family:var(--font-head);font-weight:900;font-size:18px;text-transform:uppercase;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:9px}
@@ -1157,6 +1159,8 @@ function openDetail(id) {
     + '<div class="t">'+escHtml(j.jugador||j.version||'Peñarol')+(j.numero?' · '+escHtml(j.numero):'')+'</div>'
     + '<div class="s">'+escHtml(j.modelo||'—')+(j.mangas?' · Manga '+escHtml(j.mangas.toLowerCase()):'')+'</div></div>'
     + plaqueta + provBox + urlBox;
+  // Partido e historia del jugador, dentro de la app.
+  if (window.Historia1891) document.getElementById('detailBody').appendChild(Historia1891.seccion(j, true));
 
   pintarCompartir(j);
   document.getElementById('detailOverlay').classList.add('open');
