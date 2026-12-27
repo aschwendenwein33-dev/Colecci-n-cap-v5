@@ -336,7 +336,7 @@ input.invalid,select.invalid{border-color:var(--danger-dim)}
 /* ── LOGIN / DENIED ── */
 .login-screen{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
 .login-screen.hidden{display:none}
-.login-bg{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(12,11,10,0.35) 0%,rgba(12,11,10,0.96) 78%,var(--bg) 100%),url('../assets/estadio.png');background-size:cover,cover;background-position:center,center 30%}
+.login-bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,10,0) 30%,var(--bg) 62%),url('../assets/estadio-ingreso.jpg') center calc(56px + env(safe-area-inset-top))/min(122vw,760px) auto no-repeat var(--bg)}
 .login-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;padding:40px 32px 52px;gap:16px;text-align:center}
 .login-content .wordmark{width:290px;max-width:100%}
 .login-sub{font-size:13px;color:var(--text-3);font-family:var(--font-mono);letter-spacing:0.18em;text-transform:uppercase}
@@ -412,7 +412,7 @@ input.invalid,select.invalid{border-color:var(--danger-dim)}
   .f-label{font-size:12px;letter-spacing:.04em;color:var(--text-3)}
   .seg-opt{min-height:46px;padding:0 10px;flex:1 0 auto}
   .photo-del{display:flex;width:32px;height:32px}
-  .cedula-hero{height:min(118vw,62vh)}.cedula-hero img{object-fit:contain;background:#1c1b19}
+  .cedula-hero{height:min(125vw,66vh);background:#3b3937}.cedula-hero img{object-fit:cover;object-position:50% 40%}
   .cedula-hero-bar{top:calc(14px + env(safe-area-inset-top))}
   .cedula-back{width:44px;height:44px}.cedula-idbadge{font-size:11px}
   .cedula-dots{gap:0}.cedula-dots span{width:38px;height:28px;background:none;position:relative}
@@ -701,9 +701,9 @@ var ICONS = {
   whatsapp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
 };
 
-// Logo Tres rayas, en dorado sobre negro. Letras redibujadas del mural de Vilamajó (1930).
+// Nombre en dorado sobre negro. Letras redibujadas del mural de Vilamajó (1930).
 function wordmarkSVG(width){
-  return '<svg viewBox="0 0 1760.5 300" width="'+width+'" style="display:block;max-width:100%;height:auto" role="img" aria-label="Colección CAP"><path d="M57 206.5L116.94 148.82A75 75 0 1 0 137.9 251.85ZM150.75 211A75 75 0 1 1 300.75 211A75 75 0 1 1 150.75 211ZM313.5 136L373.5 136L373.5 232L412.5 232L412.5 286L313.5 286ZM425.25 136L530.25 136L488.25 182.5L518.25 209.5L488.25 235L539.25 286L425.25 286ZM603 206.5L662.94 148.82A75 75 0 1 0 683.9 251.85ZM749.25 206.5L809.19 148.82A75 75 0 1 0 830.15 251.85ZM843 136L900 136L900 286L843 286ZM912.75 211A75 75 0 1 1 1062.75 211A75 75 0 1 1 912.75 211ZM981.75 121L1005.75 85L1047.75 85L1017.75 121ZM1075.5 136L1135.5 136L1156.5 214L1156.5 136L1210.5 136L1210.5 286L1150.5 286L1129.5 208L1129.5 286L1075.5 286Z" fill="#FFCB05" fill-rule="nonzero"/><path d="M1312.5 206.5L1372.44 148.82A75 75 0 1 0 1393.4 251.85Z" fill="#FFCB05" fill-rule="nonzero"/><path d="M1416.5 0h172v300h-172ZM1502.5 136L1577.5 286L1427.5 286Z" fill="#FFCB05" fill-rule="evenodd"/><path d="M1616 136L1676 136L1676 136L1616 136ZM1616 136H1679A54 54 0 0 1 1679 244H1676V286H1616Z" fill="#FFCB05" fill-rule="nonzero"/></svg>';
+  return '<svg viewBox="0 0 1703 206" width="'+width+'" style="display:block;max-width:100%;height:auto" role="img" aria-label="Colección CAP"><path d="M57 124.5L116.94 66.82A75 75 0 1 0 137.9 169.85ZM150.75 129A75 75 0 1 1 300.75 129A75 75 0 1 1 150.75 129ZM313.5 54L373.5 54L373.5 150L412.5 150L412.5 204L313.5 204ZM425.25 54L530.25 54L488.25 100.5L518.25 127.5L488.25 153L539.25 204L425.25 204ZM603 124.5L662.94 66.82A75 75 0 1 0 683.9 169.85ZM749.25 124.5L809.19 66.82A75 75 0 1 0 830.15 169.85ZM843 54L900 54L900 204L843 204ZM912.75 129A75 75 0 1 1 1062.75 129A75 75 0 1 1 912.75 129ZM981.75 39L1005.75 3L1047.75 3L1017.75 39ZM1075.5 54L1135.5 54L1156.5 132L1156.5 54L1210.5 54L1210.5 204L1150.5 204L1129.5 126L1129.5 204L1075.5 204Z" fill="#FFCB05" fill-rule="nonzero"/><path d="M1329.5 124.5L1389.44 66.82A75 75 0 1 0 1410.4 169.85ZM1498.25 54L1573.25 204L1423.25 204ZM1586 54L1646 54L1646 54L1586 54ZM1586 54H1649A54 54 0 0 1 1649 162H1646V204H1586Z" fill="#FFCB05" fill-rule="nonzero"/></svg>';
 }
 
 function paintChrome(){
@@ -769,6 +769,7 @@ function loadDB() {
       renderStats();
       showToast('success', db.length + ' camisetas cargadas');
       checkURLParam();
+      limpiarVencidas();
     })
     .catch(function(e) {
       showToast('error', 'Error conectando: ' + e.message);
@@ -973,7 +974,7 @@ function saveJersey() {
     };
     var previa = db.find(function(j) { return j.id === id; }), lote = fs.batch();
     lote.set(fs.collection('camisetas').doc(id), jersey, { merge: true });
-    if (previa && previa.compartida) lote.set(fs.collection('compartidas').doc(previa.compartida), datosPublicos(Object.assign({}, previa, jersey)));
+    if (previa && linkVigente(previa)) lote.set(fs.collection('compartidas').doc(previa.compartida), copiaPublica(Object.assign({}, previa, jersey)));
     lote.commit()
       .then(function() {
         saveBtn.disabled = false;
@@ -1579,6 +1580,23 @@ function datosPublicos(j) {
     .forEach(function(k) { d[k] = j[k] || ''; });
   return d;
 }
+// El link dura 30 minutos. Las reglas de Firestore lo cierran a esa hora; al volver a compartir se crea otro código.
+var MINUTOS_LINK = 30;
+function linkVigente(j) { return !!(j.compartida && j.compartidaHasta > Date.now()); }
+function copiaPublica(j) { return Object.assign(datosPublicos(j), { vence: new Date(j.compartidaHasta) }); }
+function horaLink(j) { return new Date(j.compartidaHasta).toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit', hour12: false }); }
+// Borra de la nube las copias de links que ya vencieron.
+function limpiarVencidas() {
+  var viejas = db.filter(function(j) { return j.compartida && !linkVigente(j); });
+  if (!viejas.length) return;
+  var lote = fs.batch(), quitar = firebase.firestore.FieldValue.delete();
+  viejas.slice(0, 200).forEach(function(j) {
+    lote.delete(fs.collection('compartidas').doc(j.compartida));
+    lote.update(fs.collection('camisetas').doc(j.id), { compartida: quitar, compartidaHasta: quitar });
+  });
+  lote.commit().then(function() { viejas.forEach(function(j) { delete j.compartida; delete j.compartidaHasta; }); }).catch(function(e) { console.error(e); });
+}
+var relojLink;
 function nuevoCodigo() {
   var b = new Uint8Array(16);
   crypto.getRandomValues(b);
@@ -1586,26 +1604,30 @@ function nuevoCodigo() {
 }
 function pintarCompartir(j) {
   var btn = document.getElementById('SHARE_BTN'), info = document.getElementById('shareInfo');
+  var vigente = linkVigente(j);
+  clearTimeout(relojLink);
+  if (vigente) relojLink = setTimeout(function() { if (currentDetailId === j.id) pintarCompartir(j); }, j.compartidaHasta - Date.now() + 500);
   btn.disabled = false;
-  btn.innerHTML = ICONS.whatsapp + '<span>' + (j.compartida ? 'Enviar por WhatsApp' : 'Compartir ficha') + '</span>';
-  info.style.display = j.compartida ? 'block' : 'none';
-  info.innerHTML = j.compartida
-    ? 'Esta ficha está compartida: quien tenga el link la ve, sin precio ni procedencia.' + (fotosPublicas(j).length ? '' : ' <b>Va sin fotos</b> porque todavía no tiene las de estudio.')
-      + ' <button type="button" onclick="dejarDeCompartir(\'' + escHtml(j.id) + '\')" style="background:none;border:none;padding:8px 0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Dejar de compartir</button>'
+  btn.innerHTML = ICONS.whatsapp + '<span>' + (vigente ? 'Enviar por WhatsApp' : 'Compartir ficha') + '</span>';
+  info.style.display = vigente ? 'block' : 'none';
+  info.innerHTML = vigente
+    ? 'El link funciona hasta las ' + horaLink(j) + '. Muestra la ficha sin precio ni procedencia.' + (fotosPublicas(j).length ? '' : ' <b>Va sin fotos</b> porque todavía no tiene las de estudio.')
+      + ' <button type="button" onclick="dejarDeCompartir(\'' + escHtml(j.id) + '\')" style="background:none;border:none;padding:8px 0;color:var(--gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">Cerrarlo ahora</button>'
     : '';
 }
 function compartir(id) {
   var j = db.find(function(x) { return x.id === id; });
   if (!j) return;
-  if (j.compartida) { shareWhatsApp(j); return; }
-  var codigo = nuevoCodigo(), btn = document.getElementById('SHARE_BTN'), lote = fs.batch();
+  if (linkVigente(j)) { shareWhatsApp(j); return; }
+  var hasta = Date.now() + MINUTOS_LINK * 60000, codigo = nuevoCodigo(), btn = document.getElementById('SHARE_BTN'), lote = fs.batch();
   btn.disabled = true;
   btn.innerHTML = '<span>Preparando link…</span>';
-  lote.set(fs.collection('compartidas').doc(codigo), datosPublicos(j));
-  lote.update(fs.collection('camisetas').doc(id), { compartida: codigo });
+  if (j.compartida) lote.delete(fs.collection('compartidas').doc(j.compartida));
+  lote.set(fs.collection('compartidas').doc(codigo), copiaPublica(Object.assign({}, j, { compartidaHasta: hasta })));
+  lote.update(fs.collection('camisetas').doc(id), { compartida: codigo, compartidaHasta: hasta });
   lote.commit().then(function() {
-    j.compartida = codigo;
-    showToast('success', 'Link listo');
+    j.compartida = codigo; j.compartidaHasta = hasta;
+    showToast('success', 'Link listo por ' + MINUTOS_LINK + ' minutos');
   }).catch(function(e) {
     showToast('error', 'No se pudo compartir: ' + e.message);
   }).then(function() { if (currentDetailId === id) pintarCompartir(j); });
@@ -1615,15 +1637,15 @@ function dejarDeCompartir(id) {
   if (!j || !j.compartida) return;
   var lote = fs.batch();
   lote.delete(fs.collection('compartidas').doc(j.compartida));
-  lote.update(fs.collection('camisetas').doc(id), { compartida: firebase.firestore.FieldValue.delete() });
+  lote.update(fs.collection('camisetas').doc(id), { compartida: firebase.firestore.FieldValue.delete(), compartidaHasta: firebase.firestore.FieldValue.delete() });
   lote.commit().then(function() {
-    delete j.compartida;
+    delete j.compartida; delete j.compartidaHasta;
     showToast('info', 'El link dejó de funcionar');
     if (currentDetailId === id) pintarCompartir(j);
   }).catch(function(e) { showToast('error', 'No se pudo quitar: ' + e.message); });
 }
 function shareWhatsApp(j) {
-  var lines = ['🏆 ColecciónCAP — Peñarol', ''];
+  var lines = ['🏆 Colección CAP — Peñarol', ''];
   if (j.anio) lines.push('Año: ' + j.anio);
   if (j.modelo) lines.push('Marca: ' + j.modelo);
   if (j.version) lines.push('Versión: ' + j.version);
@@ -1631,10 +1653,10 @@ function shareWhatsApp(j) {
   if (j.jugador) lines.push('Jugador: ' + (j.numero ? '#' + j.numero + ' ' : '') + j.jugador);
   if (j.talle) lines.push('Talle: ' + j.talle + (j.mangas ? ' · ' + j.mangas : ''));
   if (j.estado) lines.push('Estado: ' + j.estado);
-  lines.push('', 'Ver ficha: ' + BASE_URL + 'web/ficha.html?f=' + j.compartida);
+  lines.push('', 'Ver ficha: ' + BASE_URL + 'web/ficha.html?f=' + j.compartida, '(funciona hasta las ' + horaLink(j) + ')');
   window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
   // Se actualiza la copia por si la ficha o las fotos cambiaron desde la última vez.
-  fs.collection('compartidas').doc(j.compartida).set(datosPublicos(j)).catch(function(e) { console.error(e); });
+  fs.collection('compartidas').doc(j.compartida).set(copiaPublica(j)).catch(function(e) { console.error(e); });
 }
 
 // ── INIT ──

@@ -75,12 +75,13 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
 .cabeza{margin-bottom:0}
+.vence{margin:28px 0 0;font-size:16px;color:#cfcabf}
 </style>
 </head>
 <body>
 <div class="raya" aria-hidden="true"></div>
 <div class="marco">
-  <header class="cabeza"><span class="marca"><img src="logo.svg" alt="Colección CAP" width="250" height="43"></span></header>
+  <header class="cabeza"><span class="marca"><img src="logo.svg" alt="Colección CAP" width="250" height="30"></span></header>
   <main id="vista"><p class="vacio" role="status">Cargando la ficha…</p></main>
 </div>
 <script src="1891.js"></script>
@@ -96,6 +97,7 @@ function el(tag,attrs){
   for(var i=2;i<arguments.length;i++) [].concat(arguments[i]).forEach(function(h){ if(h!=null&&h!=='') n.append(h); });
   return n;
 }
+var VENCIDO='Este link ya venció. Pedí que te envíen uno nuevo.';
 function aviso(t){ vista.replaceChildren(el('p',{class:'vacio',role:'alert'},t)); }
 function mostrar(j){
   var fs=(j.fotos||[]).filter(function(u){return /^https:\/\//.test(u);});
@@ -110,6 +112,8 @@ function mostrar(j){
     el('div',{},el('div',{class:'grande'},principal||'Sin foto'),tiras?el('div',{class:'tiras'},tiras):null),
     el('div',{},el('h1',{},t),el('p',{class:'sub'},[j.anio,j.jugador?j.torneo:null,j.modelo].filter(Boolean).join(', ')),
       el('dl',{class:'datos'},fila('Versión',j.version),fila('Marca',j.modelo),fila('Torneo',j.torneo),fila('Fecha del partido',fecha),fila('Talle',j.talle),fila('Mangas',j.mangas),fila('Estado',j.estado),fila('Edición especial',j.edicionEspecial==='si'?(j.edicionDesc||'Sí'):null)))));
+  var vence=j.vence&&j.vence.toDate?j.vence.toDate():null;
+  if(vence){ vista.append(el('p',{class:'vence'},'Este link funciona hasta las '+vence.toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit',hour12:false})+'.'));setTimeout(function(){aviso(VENCIDO);},Math.max(0,vence-Date.now())); }
   if(window.Historia1891) vista.append(Historia1891.seccion(j));
 }
 var f=new URLSearchParams(location.search).get('f')||'';
@@ -117,8 +121,8 @@ if(!/^[0-9a-f]{32}$/.test(f)){ aviso('Este link no es válido. Pedí que te lo e
 if(!window.firebase||!firebase.firestore){ aviso('No se pudo cargar la ficha. Revisá la conexión y probá de nuevo.'); return; }
 firebase.initializeApp({apiKey:"AIzaSyB5SVHc7ZuW3SfydN5Z3Tkf6QYGmxgugYo",authDomain:"coleccioncap.firebaseapp.com",projectId:"coleccioncap"});
 firebase.firestore().collection('compartidas').doc(f).get().then(function(d){
-  if(d.exists) mostrar(d.data()); else aviso('Esta ficha ya no está compartida.');
-}).catch(function(){ aviso('No se pudo cargar la ficha. Revisá la conexión y probá de nuevo.'); });
+  var j=d.exists&&d.data();if(j&&j.vence&&j.vence.toDate()>new Date()) mostrar(j); else aviso(VENCIDO);
+}).catch(function(e){ aviso(e.code==='permission-denied'?VENCIDO:'No se pudo cargar la ficha. Revisá la conexión y probá de nuevo.'); });
 })();
 </script>
 </body>

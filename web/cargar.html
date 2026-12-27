@@ -60,8 +60,8 @@ async function foto(e){
   var c=new DataView(await e.f.slice(e.h,e.h+30).arrayBuffer()),i=e.h+30+c.getUint16(26,true)+c.getUint16(28,true);
   return e.f.slice(i,i+e.s,'image/webp');
 }
-async function subir(id,parte,e){
-  var ref=firebase.storage().ref('camisetas/'+id+'/estudio-'+VERSION+'-'+parte+'.webp');
+async function subir(id,parte,e,version){
+  var ref=firebase.storage().ref('camisetas/'+id+'/estudio-'+version+'-'+parte+'.webp');
   for(var n=1;;n++){ try{ await ref.put(await foto(e),{contentType:'image/webp',cacheControl:'private, max-age=31536000'});return await ref.getDownloadURL(); }catch(x){ if(n===3) throw x; await new Promise(function(r){setTimeout(r,1500*n);}); } }
 }
 var trabajando=false;
@@ -70,15 +70,16 @@ $('zips').onchange=async function(){
   var archivos=[].slice.call(this.files);this.value='';if(!archivos.length||trabajando) return;
   trabajando=true;$('zona').hidden=true;$('barra').hidden=false;$('barra').value=0;decir('Leyendo los archivos…');
   try{
-    var g={};for(var f of archivos) for(var e of await indice(f)){var m=e.nombre.match(/^(.+)__(0|1|2|mini)\.webp$/);if(m)(g[m[1]]=g[m[1]]||{})[m[2]]=e;}
+    var g={},ver={};for(var f of archivos) for(var e of await indice(f)){var m=e.nombre.match(/^(.+)__(0|1|2|mini)\.webp$/);if(m){(g[m[1]]=g[m[1]]||{})[m[2]]=e;}else{var v=e.nombre.match(/^(grafito-\d+)\.version$/);if(v) ver[f.name]=v[1];}}
+    function version(i){return ver[g[i][0].f.name]||VERSION;} // un zip puede traer una versión más nueva de las fotos
     var col=firebase.firestore().collection('camisetas'),docs={};(await col.get()).forEach(function(d){docs[d.id]=d.data();});
-    var ids=Object.keys(g),faltan=ids.filter(function(i){return !docs[i];}),cola=ids.filter(function(i){var d=docs[i];return d&&g[i][0]&&g[i][1]&&g[i][2]&&g[i].mini&&!(d.estudio&&d.estudio.version===VERSION);});
+    var ids=Object.keys(g),faltan=ids.filter(function(i){return !docs[i];}),cola=ids.filter(function(i){var d=docs[i];return d&&g[i][0]&&g[i][1]&&g[i][2]&&g[i].mini&&!(d.estudio&&d.estudio.version>=version(i));});
     var total=cola.length,listas=0,errores=[];
     async function obrero(){
       for(var id;(id=cola.shift());){
         try{
-          var u=await Promise.all(['0','1','2','mini'].map(function(p){return subir(id,p,g[id][p]);}));
-          await col.doc(id).update({estudio:{version:VERSION,fotos:u.slice(0,3),mini:u[3],originales:docs[id].photos||[]}});
+          var u=await Promise.all(['0','1','2','mini'].map(function(p){return subir(id,p,g[id][p],version(id));}));
+          await col.doc(id).update({estudio:{version:version(id),fotos:u.slice(0,3),mini:u[3],originales:docs[id].photos||[]}});
         }catch(x){errores.push(id+' ('+(x.code||x.message)+')');}
         listas++;$('barra').value=listas/total;decir('Camisetas cargadas: '+(listas-errores.length)+' de '+total+'. No cierres esta página.');
       }
